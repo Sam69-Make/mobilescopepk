@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MobileScopePk — Verified Mobile Prices, Specs, PTA & Guides in Pakistan</title>
+  <meta name="description" content="Verified mobile phone specifications, Pakistan market prices, price history, multi-store comparisons, PTA tax guides, SIM packages, and troubleshooting." />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./" class="brand" aria-label="MobileScopePk Home">
+        <span class="brand-mark">MS</span>
+        <span>MobileScopePk</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="./" aria-current="page">Phones</a>
+        <a href="compare/">Compare (2–4)</a>
+        <a href="guides/pta-imei.html">PTA &amp; IMEI</a>
+        <a href="guides/sim-packages.html">SIM Packages</a>
+        <a href="guides/troubleshooting.html">Troubleshooting</a>
+        <a href="updates/">Latest Updates</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn-outline-light" id="openDrawerBtn" aria-controls="filterDrawer" aria-expanded="false">
+          Filters
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-search">
+      <div class="container">
+        <h1 class="hero-title">Verified Mobile Prices, Specs &amp; Guides in Pakistan</h1>
+        <p class="hero-subtitle">Transparent PKR pricing, price history, multi-store offers, PTA/used market context, and practical mobile utilities.</p>
+
+        <div class="search-bar-row">
+          <input type="search" id="searchInput" class="search-input" placeholder="Search phone model, brand, or topic..." aria-label="Search mobile phones" />
+          <button type="button" class="btn-primary" id="openDrawerBtnSecondary">Advanced Filters</button>
+        </div>
+
+        <div class="filter-pills" role="group" aria-label="Quick Categories">
+          <button type="button" class="pill is-active">All</button>
+          <button type="button" class="pill">Under 30,000 PKR</button>
+          <button type="button" class="pill">Under 50,000 PKR</button>
+          <button type="button" class="pill">Under 100,000 PKR</button>
+          <button type="button" class="pill">PTA Approved</button>
+          <button type="button" class="pill">Used / Kit Market</button>
+          <button type="button" class="pill">5G &amp; eSIM</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Verified Phone Database</h2>
+          <span class="section-note">Zero fake prices — entries appear as verified</span>
+        </div>
+
+        <div class="grid-cards" id="phoneGrid">
+          <article class="card">
+            <span class="badge badge-pta">Ready for Verified Data</span>
+            <h3 class="card-title">First Verified Phone Entry</h3>
+            <p class="card-meta">Har phone card par sirf verified PKR price, last updated date, RAM/storage variant, PTA status, aur detail page link dikhaya jayega.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Mobile Hubs &amp; Utilities</h2>
+          <span class="section-note">6 Core Search-Intent Categories</span>
+        </div>
+
+        <div class="grid-cards">
+          <article class="card">
+            <h3 class="card-title">1. Phones, Specs &amp; Price History</h3>
+            <p class="card-meta">Verified PKR rates, purani vs. current price record, multi-store comparison, pros &amp; cons, aur Editor's Take.</p>
+          </article>
+          <article class="card">
+            <h3 class="card-title">2. SIM Cards &amp; Network Packages</h3>
+            <p class="card-meta">Jazz, Zong, Ufone aur Telenor bundles (dial codes + last verified date), CNIC SIM check, aur APN/MNP guides.</p>
+          </article>
+          <article class="card">
+            <h3 class="card-title">3. Security, IMEI &amp; PTA Guides</h3>
+            <p class="card-meta">IMEI format/TAC check, official PTA tax aur DIRBS verification guidance, aur lost/stolen SIM blocking steps.</p>
+          </article>
+          <article class="card">
+            <h3 class="card-title">4. Troubleshooting &amp; Repair</h3>
+            <p class="card-meta">Phone hang, slow charging, battery drain, software updates, aur safe backup/reset solutions.</p>
+          </article>
+          <article class="card">
+            <h3 class="card-title">5. Apps, Software &amp; Tips</h3>
+            <p class="card-meta">Safe app practices, battery optimization, privacy controls, aur Android/iOS practical settings.</p>
+          </article>
+          <article class="card">
+            <h3 class="card-title">6. eSIM, 5G &amp; Latest Updates</h3>
+            <p class="card-meta">eSIM supported devices, setup guides, 5G/next-gen updates, aur trending mobile news.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Clean Sliding Filter Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="filter-drawer" id="filterDrawer" aria-label="Advanced Search Filters">
+    <div class="drawer-header">
+      <strong>Advanced Filters</strong>
+      <button type="button" class="pill" id="closeDrawerBtn">Close</button>
+    </div>
+    <div class="drawer-body">
+      <div>
+        <h3 class="drawer-group-title">Brands</h3>
+        <div class="chip-grid">
+          <button type="button" class="pill">Samsung</button>
+          <button type="button" class="pill">Xiaomi</button>
+          <button type="button" class="pill">Vivo</button>
+          <button type="button" class="pill">Oppo</button>
+          <button type="button" class="pill">Infinix</button>
+          <button type="button" class="pill">Tecno</button>
+          <button type="button" class="pill">Realme</button>
+          <button type="button" class="pill">Apple</button>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="drawer-group-title">RAM</h3>
+        <div class="chip-grid">
+          <button type="button" class="pill">4GB</button>
+          <button type="button" class="pill">6GB</button>
+          <button type="button" class="pill">8GB</button>
+          <button type="button" class="pill">12GB+</button>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="drawer-group-title">Price Bracket (PKR)</h3>
+        <div class="chip-grid">
+          <button type="button" class="pill">Under 30k</button>
+          <button type="button" class="pill">30k – 50k</button>
+          <button type="button" class="pill">50k – 100k</button>
+          <button type="button" class="pill">Above 100k</button>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="drawer-group-title">PTA &amp; Network</h3>
+        <div class="chip-grid">
+          <button type="button" class="pill">PTA Approved</button>
+          <button type="button" class="pill">Non-PTA</button>
+          <button type="button" class="pill">5G</button>
+          <button type="button" class="pill">eSIM</button>
+        </div>
+      </div>
+    </div>
+    <div class="drawer-footer">
+      <button type="button" class="pill" id="resetFiltersBtn">Reset</button>
+      <button type="button" class="btn-primary" id="applyFiltersBtn">Apply Filters</button>
+    </div>
+  </aside>
+
+  <footer class="site-footer">
+    <div class="container">
+      <nav class="footer-links" aria-label="Legal and Info Links">
+        <a href="legal/about.html">About Us</a>
+        <a href="legal/contact.html">Contact</a>
+        <a href="legal/privacy-policy.html">Privacy Policy</a>
+        <a href="legal/terms.html">Terms &amp; Conditions</a>
+        <a href="legal/disclaimer.html">Disclaimer</a>
+        <a href="legal/editorial-policy.html">Editorial Policy</a>
+      </nav>
+      <p style="margin:0;">&copy; 2026 MobileScopePk. Independent mobile specs, prices, and technology guides for Pakistan.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
