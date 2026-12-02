@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PTA &amp; IMEI Verification Guide Pakistan — MobileScopePk</title>
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <style>
+    .hub-hero {
+      background: #ffffff;
+      border: 1px solid #d5dde8;
+      border-radius: 12px;
+      padding: 20px;
+      margin: 18px 0 22px;
+    }
+    .hub-hero h1 {
+      margin: 0 0 8px;
+      font-size: 24px;
+      color: #0b1f3a;
+    }
+    .hub-hero p {
+      margin: 0;
+      font-size: 14px;
+      color: #3c5068;
+      line-height: 1.5;
+    }
+    .hub-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .hub-card {
+      background: #ffffff;
+      border: 1px solid #d5dde8;
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .hub-card h2 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      color: #0b1f3a;
+    }
+    .hub-card p, .hub-card li {
+      font-size: 13.5px;
+      color: #3c5068;
+      line-height: 1.5;
+    }
+    .hub-card ul {
+      padding-left: 18px;
+      margin: 8px 0 0;
+    }
+    .code-pill {
+      display: inline-block;
+      background: #e6eef8;
+      color: #0b1f3a;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-family: monospace;
+      font-size: 13px;
+    }
+    .checker-box {
+      background: #f9fbfe;
+      border: 1px solid #dce4ee;
+      border-radius: 10px;
+      padding: 14px;
+      margin-top: 12px;
+    }
+    .checker-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .checker-row input {
+      flex: 1;
+      min-width: 190px;
+      padding: 8px 10px;
+      border: 1px solid #b8c4d4;
+      border-radius: 8px;
+      font-size: 13.5px;
+    }
+    .checker-btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid #0b1f3a;
+      background: #0b1f3a;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .checker-result {
+      margin-top: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #0b1f3a;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="brand-logo">MobileScopePk</a>
+      <nav class="main-nav">
+        <a href="index.html">Phones</a>
+        <a href="compare/index.html">Compare (2–4)</a>
+        <a href="pta-imei.html" class="active">PTA &amp; IMEI</a>
+        <a href="sim-packages.html">SIM Packages</a>
+        <a href="troubleshooting.html">Troubleshooting</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page-content">
+    <section class="hub-hero">
+      <h1>PTA &amp; DIRBS IMEI Verification Guide (Pakistan)</h1>
+      <p>Verify whether a box-pack, used, or imported kit smartphone is PTA-approved, Non-PTA, or compliant before paying in local markets.</p>
+    </section>
+
+    <div class="hub-grid">
+      <article class="hub-card">
+        <h2>1. Check 15-Digit IMEI Number</h2>
+        <p>Dial <span class="code-pill">*#06#</span> on the phone keypad to view IMEI 1 and IMEI 2.</p>
+        <ul>
+          <li>For Dual-SIM or eSIM phones, verify <strong>both IMEI numbers</strong> separately.</li>
+          <li>Match the on-screen IMEI with the box sticker and SIM tray (where printed).</li>
+        </ul>
+
+        <div class="checker-box">
+          <strong>Quick 15-Digit IMEI Format Validator</strong>
+          <div class="checker-row">
+            <input type="text" id="imeiInput" maxlength="15" placeholder="Enter 15-digit IMEI..." />
+            <button type="button" id="validateImeiBtn" class="checker-btn">Validate Format</button>
+          </div>
+          <div id="imeiResult" class="checker-result">Checks 15-digit Luhn checksum locally before you SMS 8484.</div>
+        </div>
+      </article>
+
+      <article class="hub-card">
+        <h2>2. Official PTA DIRBS Verification Methods</h2>
+        <ul>
+          <li><strong>SMS Method:</strong> Send the 15-digit IMEI to <span class="code-pill">8484</span> from any Pakistani SIM.</li>
+          <li><strong>Web Portal:</strong> Visit <strong>dirbs.pta.gov.pk</strong> and enter the IMEI.</li>
+          <li><strong>Android App:</strong> Use the official <em>PTA DVS (Device Verification System)</em> app on Google Play.</li>
+        </ul>
+      </article>
+
+      <article class="hub-card">
+        <h2>3. Status Meanings Explained</h2>
+        <ul>
+          <li><strong>Compliant / Approved:</strong> Valid and approved for all Pakistani mobile networks.</li>
+          <li><strong>Valid (Not Registered):</strong> Genuine IMEI; works during the 60-day grace window after first SIM insertion, then requires PTA tax payment.</li>
+          <li><strong>Non-Compliant / Blocked:</strong> Cloned, duplicate, or invalid IMEI—avoid buying.</li>
+        </ul>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-links">
+        <a href="legal/about.html">About</a>
+        <a href="legal/contact.html">Contact</a>
+        <a href="legal/privacy-policy.html">Privacy Policy</a>
+        <a href="legal/terms.html">Terms</a>
+        <a href="legal/disclaimer.html">Disclaimer</a>
+      </div>
+      <p>MobileScopePk — Verified Mobile Specs &amp; Guides in Pakistan</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("validateImeiBtn").addEventListener("click", function () {
+      const val = (document.getElementById("imeiInput").value || "").trim();
+      const res = document.getElementById("imeiResult");
+      if (!/^\d{15}$/.test(val)) {
+        res.textContent = "Invalid format: IMEI must be exactly 15 numeric digits.";
+        res.style.color = "#c5221f";
+        return;
+      }
+      let sum = 0;
+      for (let i = 0; i < 15; i++) {
+        let digit = parseInt(val[i], 10);
+        if (i % 2 === 1) {
+          digit *= 2;
+          if (digit > 9) digit -= 9;
+        }
+        sum += digit;
+      }
+      if (sum % 10 === 0) {
+        res.textContent = "Valid 15-digit IMEI checksum. Now send this IMEI via SMS to 8484 for official PTA status.";
+        res.style.color = "#137333";
+      } else {
+        res.textContent = "Warning: Checksum failed. Double-check the digits dialed via *#06#.";
+        res.style.color = "#c5221f";
+      }
+    });
+  </script>
+</body>
+</html>
