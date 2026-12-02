@@ -4,9 +4,11 @@
   const state = {
     search: "",
     quickMaxPrice: null,
+    quickTag: null,
     brands: new Set(),
     brackets: new Set(),
-    processors: new Set()
+    processors: new Set(),
+    cameras: new Set()
   };
 
   function getDrawer() {
@@ -51,9 +53,61 @@
     }
   }
 
+  function extractMaxMp(cameraText) {
+    const matches = String(cameraText || "").match(/(\d+)\s*MP/gi);
+    if (!matches) return 0;
+    let maxMp = 0;
+    for (const m of matches) {
+      const num = parseInt(m, 10);
+      if (!Number.isNaN(num) && num > maxMp) maxMp = num;
+    }
+    return maxMp;
+  }
+
   function matchesQuickPrice(phone) {
     if (!state.quickMaxPrice) return true;
     return phone.priceNum <= state.quickMaxPrice;
+  }
+
+  function matchesQuickTag(phone) {
+    if (!state.quickTag) return true;
+
+    const pta = String(phone.ptaStatus || "").toLowerCase();
+    const priceLbl = String(phone.priceLabel || "").toLowerCase();
+    const name = String(phone.name || "").toLowerCase();
+    const chip = String(phone.chipsetText || "").toLowerCase();
+    const proc = String(phone.processor || "").toLowerCase();
+    const net = String(phone.network || "").toLowerCase();
+    const esimFlag = Boolean(phone.esim);
+
+    if (state.quickTag === "pta") {
+      return pta.includes("pta") || pta.includes("approved");
+    }
+
+    if (state.quickTag === "kit") {
+      return (
+        pta.includes("kit") ||
+        pta.includes("used") ||
+        pta.includes("refurb") ||
+        priceLbl.includes("kit") ||
+        priceLbl.includes("used") ||
+        name.includes("kit") ||
+        name.includes("used")
+      );
+    }
+
+    if (state.quickTag === "5g-esim") {
+      return (
+        esimFlag ||
+        net.includes("5g") ||
+        name.includes("5g") ||
+        chip.includes("5g") ||
+        chip.includes("dimensity") ||
+        proc.includes("dimensity")
+      );
+    }
+
+    return true;
   }
 
   function matchesDrawerFilters(phone) {
@@ -79,6 +133,15 @@
       );
       if (!pMatch) return false;
     }
+    if (state.cameras.size > 0) {
+      const phoneMp = extractMaxMp(phone.camera);
+      const cMatch = Array.from(state.cameras).some((req) => {
+        const minMp = parseInt(req, 10);
+        if (Number.isNaN(minMp)) return phone.camera.toLowerCase().includes(req);
+        return phoneMp >= minMp;
+      });
+      if (!cMatch) return false;
+    }
     return true;
   }
 
@@ -93,8 +156,14 @@
         phone.name.toLowerCase().includes(q) ||
         phone.brand.toLowerCase().includes(q) ||
         phone.chipsetText.toLowerCase().includes(q) ||
+        phone.camera.toLowerCase().includes(q) ||
         phone.ptaStatus.toLowerCase().includes(q);
-      return textMatch && matchesQuickPrice(phone) && matchesDrawerFilters(phone);
+      return (
+        textMatch &&
+        matchesQuickPrice(phone) &&
+        matchesQuickTag(phone) &&
+        matchesDrawerFilters(phone)
+      );
     });
 
     if (filtered.length === 0) {
@@ -216,8 +285,11 @@
               el.classList.remove("active");
             }
           });
+
+          state.quickMaxPrice = null;
+          state.quickTag = null;
+
           if (txt.includes("all")) {
-            state.quickMaxPrice = null;
             pill.classList.add("active");
           } else if (txt.includes("10,000")) {
             state.quickMaxPrice = 10000;
@@ -234,7 +306,17 @@
           } else if (txt.includes("100,000")) {
             state.quickMaxPrice = 100000;
             pill.classList.add("active");
+          } else if (txt.includes("pta approved")) {
+            state.quickTag = "pta";
+            pill.classList.add("active");
+          } else if (txt.includes("used") || txt.includes("kit")) {
+            state.quickTag = "kit";
+            pill.classList.add("active");
+          } else if (txt.includes("5g") || txt.includes("esim")) {
+            state.quickTag = "5g-esim";
+            pill.classList.add("active");
           }
+
           renderPhones();
         }
       }
@@ -244,12 +326,12 @@
         state.brands.clear();
         state.brackets.clear();
         state.processors.clear();
+        state.cameras.clear();
 
         document
           .querySelectorAll("#filterDrawer .pill.active, .filter-drawer .pill.active, .filters-drawer .pill.active")
           .forEach((activePill) => {
             const val = (activePill.textContent || "").trim().toLowerCase();
-            const sectionText = (activePill.closest("div, section")?.textContent || "").toLowerCase();
             if (
               [
                 "samsung",
@@ -285,9 +367,9 @@
               val.includes("100k")
             ) {
               state.brackets.add(val);
+            } else if (val.includes("mp")) {
+              state.cameras.add(val);
             } else if (val) {
-              state.processors.add(val);
-            } else if (sectionText.includes("processor")) {
               state.processors.add(val);
             }
           });
@@ -304,7 +386,9 @@
         state.brands.clear();
         state.brackets.clear();
         state.processors.clear();
+        state.cameras.clear();
         state.quickMaxPrice = null;
+        state.quickTag = null;
         state.search = "";
         if (searchInput) searchInput.value = "";
         renderPhones();
