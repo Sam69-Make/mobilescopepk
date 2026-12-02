@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mobile Troubleshooting &amp; Fixes Guide — MobileScopePk</title>
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <style>
+    .hub-hero {
+      background: #ffffff;
+      border: 1px solid #d5dde8;
+      border-radius: 12px;
+      padding: 20px;
+      margin: 18px 0 22px;
+    }
+    .hub-hero h1 {
+      margin: 0 0 8px;
+      font-size: 24px;
+      color: #0b1f3a;
+    }
+    .hub-hero p {
+      margin: 0;
+      font-size: 14px;
+      color: #3c5068;
+      line-height: 1.5;
+    }
+    .issue-search {
+      width: 100%;
+      max-width: 420px;
+      padding: 9px 12px;
+      border: 1px solid #b8c4d4;
+      border-radius: 8px;
+      font-size: 13.5px;
+      margin-top: 12px;
+    }
+    .fix-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .fix-card {
+      background: #ffffff;
+      border: 1px solid #d5dde8;
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .fix-tag {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #e6eef8;
+      color: #0b1f3a;
+      margin-bottom: 8px;
+    }
+    .fix-card h2 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      color: #0b1f3a;
+    }
+    .fix-card ol {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+      color: #3c5068;
+      line-height: 1.55;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="brand-logo">MobileScopePk</a>
+      <nav class="main-nav">
+        <a href="index.html">Phones</a>
+        <a href="compare/index.html">Compare (2–4)</a>
+        <a href="pta-imei.html">PTA &amp; IMEI</a>
+        <a href="sim-packages.html">SIM Packages</a>
+        <a href="troubleshooting.html" class="active">Troubleshooting</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page-content">
+    <section class="hub-hero">
+      <h1>Smartphone Troubleshooting &amp; Quick Fixes</h1>
+      <p>Step-by-step solutions for SIM signal drops, slow 4G internet, battery drain, overheating, and storage lag on Android and iPhone.</p>
+      <input type="search" id="issueSearchInput" class="issue-search" placeholder="Search issue (e.g. SIM, 4G, battery, heating, storage)..." />
+    </section>
+
+    <div class="fix-grid" id="fixGrid">
+      <article class="fix-card">
+        <span class="fix-tag">Network &amp; SIM</span>
+        <h2>SIM "No Service" or "Emergency Calls Only"</h2>
+        <ol>
+          <li>Toggle <strong>Airplane Mode ON</strong> for 15 seconds, then turn it OFF.</li>
+          <li>Verify IMEI status via <strong>8484</strong> to ensure the slot is not PTA-blocked.</li>
+          <li>Test the SIM in Slot 1 vs Slot 2; if old/scratched, request a duplicate SIM from your franchise.</li>
+          <li>Go to <em>Settings &rarr; Mobile Network &rarr; Network Operators</em> and toggle Automatic selection.</li>
+        </ol>
+      </article>
+
+      <article class="fix-card">
+        <span class="fix-tag">Mobile Data</span>
+        <h2>4G Internet Slow or Not Connecting</h2>
+        <ol>
+          <li>Ensure <strong>Preferred Network Type</strong> is set to <em>4G/LTE Auto</em> (not 2G/3G only).</li>
+          <li>Open <em>Access Point Names (APN)</em> and tap <strong>Reset to Default</strong>.</li>
+          <li>Turn off active VPNs or Private DNS temporarily to test raw network speed.</li>
+          <li>Check remaining data MBs using your network's USSD code on the SIM Packages page.</li>
+        </ol>
+      </article>
+
+      <article class="fix-card">
+        <span class="fix-tag">Battery &amp; Thermals</span>
+        <h2>Fast Battery Drain &amp; Overheating</h2>
+        <ol>
+          <li>Check <em>Settings &rarr; Battery &rarr; Battery Usage</em> to spot background-draining apps.</li>
+          <li>Lower screen brightness outdoors and switch refresh rate from 120Hz to 60Hz/Auto when low on battery.</li>
+          <li>Avoid gaming or video calls while fast-charging, and remove thick cases if the phone gets warm.</li>
+          <li>Use an original or certified PD/QC charger matching your phone's wattage.</li>
+        </ol>
+      </article>
+
+      <article class="fix-card">
+        <span class="fix-tag">Performance</span>
+        <h2>Phone Lagging or "Storage Almost Full"</h2>
+        <ol>
+          <li>Keep at least <strong>10–15% free internal storage</strong> so Android/iOS can cache smoothly.</li>
+          <li>Clear WhatsApp forwarded media and browser cache instead of installing third-party "RAM cleaner" apps.</li>
+          <li>Restart the device once every 4–5 days to clear stuck background processes.</li>
+          <li>Disable unused pre-installed apps and auto-sync for secondary accounts.</li>
+        </ol>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-links">
+        <a href="legal/about.html">About</a>
+        <a href="legal/contact.html">Contact</a>
+        <a href="legal/privacy-policy.html">Privacy Policy</a>
+        <a href="legal/terms.html">Terms</a>
+        <a href="legal/disclaimer.html">Disclaimer</a>
+      </div>
+      <p>MobileScopePk — Verified Mobile Specs &amp; Guides in Pakistan</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("issueSearchInput").addEventListener("input", function (e) {
+      const q = (e.target.value || "").trim().toLowerCase();
+      document.querySelectorAll("#fixGrid .fix-card").forEach((card) => {
+        const text = (card.textContent || "").toLowerCase();
+        card.style.display = !q || text.includes(q) ? "block" : "none";
+      });
+    });
+  </script>
+</body>
+</html>
