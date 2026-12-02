@@ -201,6 +201,122 @@
       color: #0b1f3a;
       background: #f5f8fc;
     }
+    .price-history-section {
+      border: 1px solid #d5dde8;
+      border-radius: 12px;
+      background: #ffffff;
+      padding: 18px;
+      margin-bottom: 24px;
+    }
+    .price-history-section h2 {
+      margin: 0 0 6px;
+      font-size: 18px;
+      color: #0b1f3a;
+    }
+    .history-subtext {
+      margin: 0 0 14px;
+      font-size: 13px;
+      color: #4a5e75;
+    }
+    .history-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 760px) {
+      .history-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .history-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    .history-table th,
+    .history-table td {
+      padding: 9px 12px;
+      border-bottom: 1px solid #e6ecf3;
+      text-align: left;
+    }
+    .history-table th {
+      background: #f5f8fc;
+      color: #0b1f3a;
+      font-weight: 700;
+    }
+    .trend-tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .trend-down {
+      background: #e6f4ea;
+      color: #137333;
+    }
+    .trend-up {
+      background: #fce8e6;
+      color: #c5221f;
+    }
+    .trend-flat {
+      background: #e8eef5;
+      color: #0b1f3a;
+    }
+    .price-alert-box {
+      border: 1px solid #dce4ee;
+      border-radius: 10px;
+      padding: 14px;
+      background: #f9fbfe;
+    }
+    .price-alert-box h3 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      color: #0b1f3a;
+    }
+    .alert-field-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+    .alert-field-row input {
+      flex: 1;
+      min-width: 150px;
+      padding: 8px 10px;
+      border: 1px solid #b8c4d4;
+      border-radius: 8px;
+      font-size: 13px;
+      color: #0b1f3a;
+      background: #ffffff;
+    }
+    .alert-save-btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid #0b1f3a;
+      background: #0b1f3a;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .alert-clear-btn {
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid #c6d2e0;
+      background: #ffffff;
+      color: #0b1f3a;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .alert-status-msg {
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: #1f334d;
+      font-weight: 600;
+    }
     .related-section {
       border: 1px solid #d5dde8;
       border-radius: 12px;
@@ -325,6 +441,37 @@
       </table>
     </div>
 
+    <section class="price-history-section" aria-label="Price History and Price Drop Alert">
+      <h2>Price History &amp; Price-Drop Alert</h2>
+      <p class="history-subtext">Track recent verified PKR price movements and set a personal target price alert for <strong id="alertModelLabel">this model</strong>.</p>
+
+      <div class="history-grid">
+        <div style="overflow-x:auto;">
+          <table class="history-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Recorded PKR Price</th>
+                <th>Change</th>
+              </tr>
+            </thead>
+            <tbody id="priceHistoryBody"></tbody>
+          </table>
+        </div>
+
+        <div class="price-alert-box">
+          <h3>Set Price-Drop Target (PKR)</h3>
+          <p style="margin:0;font-size:12.5px;color:#4a5e75;">Enter the PKR price at which you want to buy. Saved locally in your browser for quick checking.</p>
+          <div class="alert-field-row">
+            <input type="number" id="targetPriceInput" placeholder="e.g. 42000" min="1000" step="100" />
+            <button type="button" id="saveAlertBtn" class="alert-save-btn">Save Alert</button>
+            <button type="button" id="clearAlertBtn" class="alert-clear-btn">Clear</button>
+          </div>
+          <div id="alertStatusMsg" class="alert-status-msg">No active target price set yet.</div>
+        </div>
+      </div>
+    </section>
+
     <section class="related-section" aria-label="Related Models">
       <h2>Related Models in Pakistan</h2>
       <div class="related-cards" id="relatedModelsGrid"></div>
@@ -388,7 +535,12 @@
           sensors: "Fingerprint (side-mounted), accelerometer, gyro, proximity, compass",
           audio: "Loudspeaker, 3.5mm jack",
           batteryCap: "5000 mAh, non-removable",
-          charging: "25W wired"
+          charging: "25W wired",
+          priceHistory: [
+            { date: "Dec 2026", price: "Rs. 44,999", change: "Current", type: "flat" },
+            { date: "Nov 2026", price: "Rs. 46,499", change: "-Rs. 1,500", type: "down" },
+            { date: "Oct 2026", price: "Rs. 45,999", change: "+Rs. 500", type: "up" }
+          ]
         },
         {
           id: "infinix-hot-40i",
@@ -426,7 +578,12 @@
           sensors: "Fingerprint (side-mounted), accelerometer, proximity, compass",
           audio: "Loudspeaker, 3.5mm jack",
           batteryCap: "5000 mAh, non-removable",
-          charging: "18W wired"
+          charging: "18W wired",
+          priceHistory: [
+            { date: "Dec 2026", price: "Rs. 27,999", change: "Current", type: "flat" },
+            { date: "Nov 2026", price: "Rs. 28,999", change: "-Rs. 1,000", type: "down" },
+            { date: "Oct 2026", price: "Rs. 28,999", change: "Steady", type: "flat" }
+          ]
         },
         {
           id: "itel-a70",
@@ -464,7 +621,12 @@
           sensors: "Fingerprint (side-mounted), accelerometer",
           audio: "Loudspeaker, 3.5mm jack",
           batteryCap: "5000 mAh, non-removable",
-          charging: "10W wired"
+          charging: "10W wired",
+          priceHistory: [
+            { date: "Dec 2026", price: "Rs. 14,999", change: "Current", type: "flat" },
+            { date: "Nov 2026", price: "Rs. 15,499", change: "-Rs. 500", type: "down" },
+            { date: "Oct 2026", price: "Rs. 15,499", change: "Steady", type: "flat" }
+          ]
         },
         {
           id: "google-pixel-6a-kit",
@@ -502,7 +664,12 @@
           sensors: "Fingerprint (under display, optical), accelerometer, gyro, proximity, compass, barometer",
           audio: "Stereo speakers, no 3.5mm jack",
           batteryCap: "4410 mAh, non-removable",
-          charging: "18W wired, PD3.0"
+          charging: "18W wired, PD3.0",
+          priceHistory: [
+            { date: "Dec 2026", price: "Rs. 54,000 – 68,000", change: "Kit Range", type: "flat" },
+            { date: "Nov 2026", price: "Rs. 56,000 – 70,000", change: "-Rs. 2,000", type: "down" },
+            { date: "Oct 2026", price: "Rs. 55,000 – 69,000", change: "+Rs. 1,000", type: "up" }
+          ]
         },
         {
           id: "xiaomi-redmi-13c",
@@ -540,7 +707,12 @@
           sensors: "Fingerprint (side-mounted), accelerometer, virtual proximity sensing, compass",
           audio: "Loudspeaker, 3.5mm jack",
           batteryCap: "5000 mAh, non-removable",
-          charging: "18W wired, PD"
+          charging: "18W wired, PD",
+          priceHistory: [
+            { date: "Dec 2026", price: "Rs. 32,999", change: "Current", type: "flat" },
+            { date: "Nov 2026", price: "Rs. 33,999", change: "-Rs. 1,000", type: "down" },
+            { date: "Oct 2026", price: "Rs. 33,499", change: "+Rs. 500", type: "up" }
+          ]
         }
       ];
 
@@ -693,6 +865,56 @@
           "</div>";
       }
 
+      function getAlertStorageKey(modelId) {
+        return "mobilescopepk_price_alert_" + modelId;
+      }
+
+      function renderPriceHistoryAndAlert(phone) {
+        const labelEl = document.getElementById("alertModelLabel");
+        const tbodyEl = document.getElementById("priceHistoryBody");
+        const inputEl = document.getElementById("targetPriceInput");
+        const statusEl = document.getElementById("alertStatusMsg");
+
+        if (labelEl) labelEl.textContent = phone.name;
+
+        if (tbodyEl) {
+          const rows = Array.isArray(phone.priceHistory) ? phone.priceHistory : [];
+          tbodyEl.innerHTML = rows
+            .map((item) => {
+              const badgeClass =
+                item.type === "down"
+                  ? "trend-tag trend-down"
+                  : item.type === "up"
+                  ? "trend-tag trend-up"
+                  : "trend-tag trend-flat";
+              return (
+                "<tr>" +
+                "<td>" + item.date + "</td>" +
+                "<td><strong>" + item.price + "</strong></td>" +
+                '<td><span class="' + badgeClass + '">' + item.change + "</span></td>" +
+                "</tr>"
+              );
+            })
+            .join("");
+        }
+
+        const savedTarget = localStorage.getItem(getAlertStorageKey(phone.id));
+        if (inputEl) {
+          inputEl.value = savedTarget ? savedTarget : "";
+        }
+        if (statusEl) {
+          if (savedTarget) {
+            statusEl.textContent =
+              "Saved target for " +
+              phone.name +
+              ": Rs. " +
+              Number(savedTarget).toLocaleString("en-PK");
+          } else {
+            statusEl.textContent = "No active target price set yet.";
+          }
+        }
+      }
+
       function renderPhone() {
         const phone = getCurrentPhone();
         document.title = phone.name + " Specs & Price — MobileScopePk";
@@ -738,6 +960,8 @@
           });
         });
 
+        renderPriceHistoryAndAlert(phone);
+
         relatedGridEl.innerHTML = "";
         PHONES.filter((p) => p.id !== phone.id).forEach((rel) => {
           const link = document.createElement("a");
@@ -759,6 +983,37 @@
           relatedGridEl.appendChild(link);
         });
       }
+
+      document.getElementById("saveAlertBtn").addEventListener("click", () => {
+        const phone = getCurrentPhone();
+        const inputEl = document.getElementById("targetPriceInput");
+        const statusEl = document.getElementById("alertStatusMsg");
+        const rawVal = (inputEl && inputEl.value ? inputEl.value : "").trim();
+        const numVal = Number(rawVal);
+
+        if (!rawVal || Number.isNaN(numVal) || numVal <= 0) {
+          if (statusEl) statusEl.textContent = "Please enter a valid target price in PKR.";
+          return;
+        }
+
+        localStorage.setItem(getAlertStorageKey(phone.id), String(Math.round(numVal)));
+        if (statusEl) {
+          statusEl.textContent =
+            "Saved target for " +
+            phone.name +
+            ": Rs. " +
+            Math.round(numVal).toLocaleString("en-PK");
+        }
+      });
+
+      document.getElementById("clearAlertBtn").addEventListener("click", () => {
+        const phone = getCurrentPhone();
+        const inputEl = document.getElementById("targetPriceInput");
+        const statusEl = document.getElementById("alertStatusMsg");
+        localStorage.removeItem(getAlertStorageKey(phone.id));
+        if (inputEl) inputEl.value = "";
+        if (statusEl) statusEl.textContent = "Target price cleared.";
+      });
 
       document.querySelectorAll(".view-thumb-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
