@@ -80,6 +80,37 @@
     processors: new Set()
   };
 
+  function getDrawer() {
+    return (
+      document.getElementById("filterDrawer") ||
+      document.getElementById("advancedFilterDrawer") ||
+      document.querySelector(".filter-drawer, .filters-drawer, [data-filter-drawer]")
+    );
+  }
+
+  function getBackdrop() {
+    return (
+      document.getElementById("filterBackdrop") ||
+      document.querySelector(".filter-backdrop, .drawer-backdrop")
+    );
+  }
+
+  function setDrawerOpen(isOpen) {
+    const drawer = getDrawer();
+    const backdrop = getBackdrop();
+    if (!drawer) return;
+
+    drawer.classList.toggle("open", isOpen);
+    drawer.classList.toggle("active", isOpen);
+    drawer.classList.toggle("is-open", isOpen);
+    drawer.setAttribute("aria-hidden", String(!isOpen));
+
+    if (backdrop) {
+      backdrop.classList.toggle("open", isOpen);
+      backdrop.classList.toggle("active", isOpen);
+    }
+  }
+
   function matchesQuickPrice(phone) {
     if (!state.quickMaxPrice) return true;
     return phone.priceNum <= state.quickMaxPrice;
@@ -102,8 +133,9 @@
       if (!bMatch) return false;
     }
     if (state.processors.size > 0) {
-      const pMatch = Array.from(state.processors).some((proc) =>
-        phone.processor.toLowerCase().includes(proc) || phone.chipsetText.toLowerCase().includes(proc)
+      const pMatch = Array.from(state.processors).some(
+        (proc) =>
+          phone.processor.toLowerCase().includes(proc) || phone.chipsetText.toLowerCase().includes(proc)
       );
       if (!pMatch) return false;
     }
@@ -128,7 +160,7 @@
     if (filtered.length === 0) {
       container.innerHTML =
         '<div style="padding:18px;border:1px solid #d5dde8;border-radius:10px;background:#ffffff;">' +
-        '<strong>No matching phones found.</strong> Try resetting filters or searching another model.' +
+        "<strong>No matching phones found.</strong> Try resetting filters or searching another model." +
         "</div>";
       return;
     }
@@ -179,16 +211,64 @@
       });
     }
 
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        setDrawerOpen(false);
+      }
+    });
+
     document.addEventListener("click", function (e) {
+      const backdrop = getBackdrop();
+      if (backdrop && e.target === backdrop) {
+        setDrawerOpen(false);
+        return;
+      }
+
+      const openTrigger = e.target.closest(
+        "#openFilterBtn, #advancedFiltersBtn, [data-open-filters], button, a"
+      );
+      if (openTrigger) {
+        const txt = (openTrigger.textContent || "").trim().toLowerCase();
+        const isFilterToggle =
+          openTrigger.id === "openFilterBtn" ||
+          openTrigger.id === "advancedFiltersBtn" ||
+          openTrigger.hasAttribute("data-open-filters") ||
+          txt.includes("advanced filter") ||
+          txt === "filters";
+
+        if (isFilterToggle) {
+          e.preventDefault();
+          const drawer = getDrawer();
+          const isCurrentlyOpen =
+            drawer &&
+            (drawer.classList.contains("open") ||
+              drawer.classList.contains("active") ||
+              drawer.classList.contains("is-open"));
+          setDrawerOpen(!isCurrentlyOpen);
+          return;
+        }
+      }
+
+      const closeTrigger = e.target.closest(
+        "#closeFilterBtn, [data-close-filters], .close-drawer"
+      );
+      if (closeTrigger) {
+        e.preventDefault();
+        setDrawerOpen(false);
+        return;
+      }
+
       const pill = e.target.closest(".pill");
       if (pill) {
-        const drawer = pill.closest("#filterDrawer");
+        const drawer = pill.closest("#filterDrawer, .filter-drawer, .filters-drawer");
         if (drawer) {
           pill.classList.toggle("active");
         } else {
           const txt = (pill.textContent || "").toLowerCase();
           document.querySelectorAll("button.pill, a.pill").forEach((el) => {
-            if (!el.closest("#filterDrawer")) el.classList.remove("active");
+            if (!el.closest("#filterDrawer, .filter-drawer, .filters-drawer")) {
+              el.classList.remove("active");
+            }
           });
           if (txt.includes("all")) {
             state.quickMaxPrice = null;
@@ -219,32 +299,60 @@
         state.brackets.clear();
         state.processors.clear();
 
-        document.querySelectorAll("#filterDrawer .pill.active").forEach((activePill) => {
-          const val = (activePill.textContent || "").trim().toLowerCase();
-          const sectionText = (activePill.closest("div, section")?.textContent || "").toLowerCase();
-          if (
-            ["samsung", "vivo", "tecno", "nokia", "vgotel", "apple", "oppo", "itel", "sony", "qmobile", "google", "realme", "sparx", "zte", "xiaomi", "infinix", "oneplus", "honor", "dcode", "huawei"].includes(
-              val
-            )
-          ) {
-            state.brands.add(val);
-          } else if (val.includes("10k") || val.includes("15k") || val.includes("30k") || val.includes("50k") || val.includes("100k")) {
-            state.brackets.add(val);
-          } else if (val) {
-            state.processors.add(val);
-          } else if (sectionText.includes("processor")) {
-            state.processors.add(val);
-          }
-        });
+        document
+          .querySelectorAll("#filterDrawer .pill.active, .filter-drawer .pill.active, .filters-drawer .pill.active")
+          .forEach((activePill) => {
+            const val = (activePill.textContent || "").trim().toLowerCase();
+            const sectionText = (activePill.closest("div, section")?.textContent || "").toLowerCase();
+            if (
+              [
+                "samsung",
+                "vivo",
+                "tecno",
+                "nokia",
+                "vgotel",
+                "apple",
+                "oppo",
+                "itel",
+                "sony",
+                "qmobile",
+                "google",
+                "realme",
+                "sparx",
+                "zte",
+                "xiaomi",
+                "infinix",
+                "oneplus",
+                "honor",
+                "dcode",
+                "huawei"
+              ].includes(val)
+            ) {
+              state.brands.add(val);
+            } else if (
+              val.includes("10k") ||
+              val.includes("15k") ||
+              val.includes("30k") ||
+              val.includes("50k") ||
+              val.includes("100k")
+            ) {
+              state.brackets.add(val);
+            } else if (val) {
+              state.processors.add(val);
+            } else if (sectionText.includes("processor")) {
+              state.processors.add(val);
+            }
+          });
 
         renderPhones();
-        const drawer = document.getElementById("filterDrawer");
-        if (drawer) drawer.classList.remove("open");
+        setDrawerOpen(false);
       }
 
       const resetBtn = e.target.closest("#resetFiltersBtn, button");
       if (resetBtn && (resetBtn.textContent || "").trim().toLowerCase() === "reset") {
-        document.querySelectorAll("#filterDrawer .pill.active").forEach((el) => el.classList.remove("active"));
+        document
+          .querySelectorAll("#filterDrawer .pill.active, .filter-drawer .pill.active, .filters-drawer .pill.active")
+          .forEach((el) => el.classList.remove("active"));
         state.brands.clear();
         state.brackets.clear();
         state.processors.clear();
