@@ -361,3 +361,13 @@ select {
 .footer-links a:hover {
   color: var(--text-on-navy);
 }
+#filterDrawer .pill {
+  cursor: pointer;
+  user-select: none;
+}
+
+#filterDrawer .pill.active {
+  background-color: #0b1f3a;
+  color: #ffffff;
+  border-color: #0b1f3a;
+}
