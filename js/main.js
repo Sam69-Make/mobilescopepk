@@ -24,6 +24,17 @@
     );
   }
 
+  function isDrawerOpen() {
+    const drawer = getDrawer();
+    if (!drawer) return false;
+    return (
+      drawer.classList.contains("open") ||
+      drawer.classList.contains("active") ||
+      drawer.classList.contains("is-open") ||
+      drawer.getAttribute("aria-hidden") === "false"
+    );
+  }
+
   function setDrawerOpen(isOpen) {
     const drawer = getDrawer();
     const backdrop = getBackdrop();
@@ -153,6 +164,27 @@
         return;
       }
 
+      const closeTrigger = e.target.closest(
+        "#closeFilterBtn, [data-close-filters], .close-drawer, button, a"
+      );
+      if (closeTrigger) {
+        const txt = (closeTrigger.textContent || "").trim().toLowerCase();
+        const isCloseBtn =
+          closeTrigger.id === "closeFilterBtn" ||
+          closeTrigger.hasAttribute("data-close-filters") ||
+          closeTrigger.classList.contains("close-drawer") ||
+          txt === "close" ||
+          txt === "×" ||
+          txt === "&times;";
+
+        if (isCloseBtn) {
+          e.preventDefault();
+          e.stopPropagation();
+          setDrawerOpen(false);
+          return;
+        }
+      }
+
       const openTrigger = e.target.closest(
         "#openFilterBtn, #advancedFiltersBtn, [data-open-filters], button, a"
       );
@@ -167,24 +199,9 @@
 
         if (isFilterToggle) {
           e.preventDefault();
-          const drawer = getDrawer();
-          const isCurrentlyOpen =
-            drawer &&
-            (drawer.classList.contains("open") ||
-              drawer.classList.contains("active") ||
-              drawer.classList.contains("is-open"));
-          setDrawerOpen(!isCurrentlyOpen);
+          setDrawerOpen(!isDrawerOpen());
           return;
         }
-      }
-
-      const closeTrigger = e.target.closest(
-        "#closeFilterBtn, [data-close-filters], .close-drawer"
-      );
-      if (closeTrigger) {
-        e.preventDefault();
-        setDrawerOpen(false);
-        return;
       }
 
       const pill = e.target.closest(".pill");
@@ -254,7 +271,9 @@
                 "oneplus",
                 "honor",
                 "dcode",
-                "huawei"
+                "huawei",
+                "motorola",
+                "nothing"
               ].includes(val)
             ) {
               state.brands.add(val);
