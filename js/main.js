@@ -517,3 +517,101 @@
     renderPhones();
   });
 })();
+(function () {
+  const phones = window.MOBILESCOPE_PHONES || [];
+  const grid = document.getElementById("phonesDisplayGrid");
+  const titleEl = document.getElementById("activeSectionTitle");
+  const countEl = document.getElementById("modelCountLabel");
+  const searchInput = document.getElementById("phoneSearch");
+  const tabButtons = document.querySelectorAll(".tab-btn");
+
+  let currentTab = "prices";
+  let searchText = "";
+
+  const tabTitles = {
+    "prices": "Samsung Mobile Prices in Pakistan",
+    "latest": "Latest Samsung Phones Price in Pakistan",
+    "coming-soon": "Coming Soon Samsung Phones Price in Pakistan"
+  };
+
+  function getFilteredPhones() {
+    const q = searchText.trim().toLowerCase();
+
+    return phones.filter((phone) => {
+      let matchesTab = true;
+      if (currentTab === "latest") {
+        matchesTab = Boolean(phone.isLatest);
+      } else if (currentTab === "coming-soon") {
+        matchesTab = Boolean(phone.isComingSoon);
+      }
+
+      const matchesSearch =
+        !q ||
+        phone.name.toLowerCase().includes(q) ||
+        phone.priceLabel.toLowerCase().includes(q);
+
+      return matchesTab && matchesSearch;
+    });
+  }
+
+  function renderDisplay() {
+    if (!grid) return;
+    const list = getFilteredPhones();
+
+    if (titleEl) {
+      titleEl.textContent = tabTitles[currentTab] || "Samsung Mobile Prices in Pakistan";
+    }
+    if (countEl) {
+      countEl.textContent = `${list.length} Models`;
+    }
+
+    if (!list.length) {
+      grid.innerHTML = `<div class="empty-state">Koi model nahi mila.</div>`;
+      return;
+    }
+
+    grid.innerHTML = list
+      .map((phone) => {
+        const imgMarkup = phone.image
+          ? `<img src="${phone.image}" alt="${phone.name}" loading="lazy" onerror="this.outerHTML='<div class=\\'wm-phone-placeholder\\'>${phone.brand}</div>';" />`
+          : `<div class="wm-phone-placeholder">${phone.brand}</div>`;
+
+        return `
+          <article class="wm-phone-card" data-model="${phone.name.replace(/"/g, "&quot;")}">
+            <div class="wm-phone-img-wrap">
+              ${imgMarkup}
+            </div>
+            <div class="wm-phone-name">${phone.name}</div>
+            <div class="wm-phone-price">${phone.priceLabel}</div>
+          </article>
+        `;
+      })
+      .join("");
+  }
+
+  tabButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      currentTab = btn.dataset.tab;
+      tabButtons.forEach((b) => b.classList.toggle("active", b === btn));
+      renderDisplay();
+    });
+  });
+
+  if (searchInput) {
+    searchInput.addEventListener("input", (e) => {
+      searchText = e.target.value;
+      renderDisplay();
+    });
+  }
+
+  if (grid) {
+    grid.addEventListener("click", (e) => {
+      const card = e.target.closest(".wm-phone-card");
+      if (!card) return;
+      const modelName = card.dataset.model;
+      console.log("Selected model:", modelName);
+    });
+  }
+
+  renderDisplay();
+})();
