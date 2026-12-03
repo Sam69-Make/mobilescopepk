@@ -2,6 +2,7 @@
   const PHONE_DATA = Array.isArray(window.MOBILESCOPE_PHONES) ? window.MOBILESCOPE_PHONES : [];
 
   const state = {
+    viewTab: "prices",
     search: "",
     quickMaxPrice: null,
     quickTag: null,
@@ -78,6 +79,19 @@
       if (!Number.isNaN(num) && num > maxMp) maxMp = num;
     }
     return maxMp;
+  }
+
+  function matchesViewTab(phone) {
+    if (state.viewTab === "latest") {
+      return Boolean(phone.isLatest);
+    }
+    if (state.viewTab === "coming-soon") {
+      return (
+        Boolean(phone.isComingSoon) ||
+        String(phone.status || "").toLowerCase().includes("coming")
+      );
+    }
+    return !Boolean(phone.isComingSoon);
   }
 
   function matchesQuickPrice(phone) {
@@ -176,6 +190,7 @@
         phone.ptaStatus.toLowerCase().includes(q);
       return (
         textMatch &&
+        matchesViewTab(phone) &&
         matchesQuickPrice(phone) &&
         matchesQuickTag(phone) &&
         matchesDrawerFilters(phone)
@@ -185,14 +200,19 @@
     if (filtered.length === 0) {
       container.innerHTML =
         '<div style="padding:18px;border:1px solid #d5dde8;border-radius:10px;background:#ffffff;">' +
-        "<strong>No matching phones found.</strong> Try resetting filters or searching another model." +
+        "<strong>No matching phones found.</strong> Try switching tabs, resetting filters, or searching another model." +
         "</div>";
       return;
     }
 
     container.innerHTML = filtered
-      .map(
-        (p) =>
+      .map((p) => {
+        const displayPrice =
+          state.viewTab === "coming-soon" && !p.priceNum
+            ? "Expected / Price TBA"
+            : p.priceLabel || "Price on Verification";
+
+        return (
           '<article class="phone-result-card" style="border:1px solid #d5dde8;border-radius:10px;padding:14px;background:#ffffff;display:flex;flex-direction:column;gap:8px;">' +
           '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">' +
           '<h3 style="margin:0;font-size:16px;color:#0b1f3a;">' +
@@ -205,7 +225,7 @@
           p.ptaStatus +
           "</span></div>" +
           '<div style="font-size:15px;font-weight:700;color:#0b1f3a;">' +
-          p.priceLabel +
+          displayPrice +
           "</div>" +
           '<div style="font-size:13px;color:#3c5068;">' +
           p.chipsetText +
@@ -223,7 +243,8 @@
           '" style="padding:6px 12px;border-radius:7px;background:#0b1f3a;color:#ffffff;text-decoration:none;font-size:12.5px;font-weight:600;">Specs &amp; Gallery</a>' +
           '<a href="compare/index.html" style="padding:6px 12px;border-radius:7px;border:1px solid #0b1f3a;color:#0b1f3a;text-decoration:none;font-size:12.5px;font-weight:600;">Compare</a>' +
           "</div></article>"
-      )
+        );
+      })
       .join("");
   }
 
@@ -285,6 +306,20 @@
   }
 
   function handleActionClick(e) {
+    const viewTabBtn = e.target.closest("[data-view-tab]");
+    if (viewTabBtn) {
+      e.preventDefault();
+      const selectedTab = viewTabBtn.getAttribute("data-view-tab") || "prices";
+      state.viewTab = selectedTab;
+
+      document.querySelectorAll("[data-view-tab]").forEach((btn) => {
+        btn.classList.toggle("active", btn === viewTabBtn);
+      });
+
+      renderPhones();
+      return;
+    }
+
     const backdrop = getBackdrop();
     if (backdrop && e.target === backdrop) {
       setDrawerOpen(false);
@@ -337,7 +372,7 @@
       e.preventDefault();
       const txt = (pill.textContent || "").toLowerCase();
       document.querySelectorAll("button.pill, a.pill").forEach((el) => {
-        if (!el.closest("#filterDrawer, .filter-drawer, .filters-drawer")) {
+        if (!el.closest("#filterDrawer, .filter-drawer, .filters-drawer") && !el.hasAttribute("data-view-tab")) {
           el.classList.remove("active");
         }
       });
@@ -448,6 +483,10 @@
       state.cameras.clear();
       state.quickMaxPrice = null;
       state.quickTag = null;
+      state.viewTab = "prices";
+      document.querySelectorAll("[data-view-tab]").forEach((btn) => {
+        btn.classList.toggle("active", btn.getAttribute("data-view-tab") === "prices");
+      });
       state.search = "";
       const searchInput = document.querySelector('input[type="search"], input[placeholder*="Search"]');
       if (searchInput) searchInput.value = "";
