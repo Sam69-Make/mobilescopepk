@@ -227,6 +227,63 @@
       .join("");
   }
 
+  function toggleDrawerPill(pill) {
+    if (!pill) return;
+    const now = Date.now();
+    const lastToggle = Number(pill.dataset.lastToggle || 0);
+    if (now - lastToggle < 250) return;
+    pill.dataset.lastToggle = String(now);
+    pill.classList.toggle("active");
+  }
+
+  function bindDrawerPills() {
+    const drawer = getDrawer();
+    if (!drawer) return;
+
+    drawer.querySelectorAll(".pill").forEach((pill) => {
+      if (pill.dataset.boundToggle === "1") return;
+      pill.dataset.boundToggle = "1";
+
+      let startX = 0;
+      let startY = 0;
+      let moved = false;
+
+      pill.addEventListener(
+        "touchstart",
+        function (e) {
+          if (!e.touches || !e.touches[0]) return;
+          startX = e.touches[0].clientX;
+          startY = e.touches[0].clientY;
+          moved = false;
+        },
+        { passive: true }
+      );
+
+      pill.addEventListener(
+        "touchmove",
+        function (e) {
+          if (!e.touches || !e.touches[0]) return;
+          const dx = Math.abs(e.touches[0].clientX - startX);
+          const dy = Math.abs(e.touches[0].clientY - startY);
+          if (dx > 10 || dy > 10) moved = true;
+        },
+        { passive: true }
+      );
+
+      pill.addEventListener("touchend", function (e) {
+        if (moved) return;
+        e.preventDefault();
+        toggleDrawerPill(pill);
+      });
+
+      pill.addEventListener("click", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        toggleDrawerPill(pill);
+      });
+    });
+  }
+
   function handleActionClick(e) {
     const backdrop = getBackdrop();
     if (backdrop && e.target === backdrop) {
@@ -269,61 +326,55 @@
 
       if (isFilterToggle) {
         e.preventDefault();
+        bindDrawerPills();
         setDrawerOpen(!isDrawerOpen());
         return;
       }
     }
 
     const pill = e.target.closest(".pill");
-    if (pill) {
-      const drawer = pill.closest("#filterDrawer, .filter-drawer, .filters-drawer");
-      if (drawer) {
-        e.preventDefault();
-        pill.classList.toggle("active");
-        return;
-      } else {
-        e.preventDefault();
-        const txt = (pill.textContent || "").toLowerCase();
-        document.querySelectorAll("button.pill, a.pill").forEach((el) => {
-          if (!el.closest("#filterDrawer, .filter-drawer, .filters-drawer")) {
-            el.classList.remove("active");
-          }
-        });
-
-        state.quickMaxPrice = null;
-        state.quickTag = null;
-
-        if (txt.includes("all")) {
-          pill.classList.add("active");
-        } else if (txt.includes("10,000")) {
-          state.quickMaxPrice = 10000;
-          pill.classList.add("active");
-        } else if (txt.includes("15,000")) {
-          state.quickMaxPrice = 15000;
-          pill.classList.add("active");
-        } else if (txt.includes("30,000")) {
-          state.quickMaxPrice = 30000;
-          pill.classList.add("active");
-        } else if (txt.includes("50,000")) {
-          state.quickMaxPrice = 50000;
-          pill.classList.add("active");
-        } else if (txt.includes("100,000")) {
-          state.quickMaxPrice = 100000;
-          pill.classList.add("active");
-        } else if (txt.includes("pta approved")) {
-          state.quickTag = "pta";
-          pill.classList.add("active");
-        } else if (txt.includes("used") || txt.includes("kit")) {
-          state.quickTag = "kit";
-          pill.classList.add("active");
-        } else if (txt.includes("5g") || txt.includes("esim")) {
-          state.quickTag = "5g-esim";
-          pill.classList.add("active");
+    if (pill && !pill.closest("#filterDrawer, .filter-drawer, .filters-drawer")) {
+      e.preventDefault();
+      const txt = (pill.textContent || "").toLowerCase();
+      document.querySelectorAll("button.pill, a.pill").forEach((el) => {
+        if (!el.closest("#filterDrawer, .filter-drawer, .filters-drawer")) {
+          el.classList.remove("active");
         }
+      });
 
-        renderPhones();
-        return;
+      state.quickMaxPrice = null;
+      state.quickTag = null;
+
+      if (txt.includes("all")) {
+        pill.classList.add("active");
+      } else if (txt.includes("10,000")) {
+        state.quickMaxPrice = 10000;
+        pill.classList.add("active");
+      } else if (txt.includes("15,000")) {
+        state.quickMaxPrice = 15000;
+        pill.classList.add("active");
+      } else if (txt.includes("30,000")) {
+        state.quickMaxPrice = 30000;
+        pill.classList.add("active");
+      } else if (txt.includes("50,000")) {
+        state.quickMaxPrice = 50000;
+        pill.classList.add("active");
+      } else if (txt.includes("100,000")) {
+        state.quickMaxPrice = 100000;
+        pill.classList.add("active");
+      } else if (txt.includes("pta approved")) {
+        state.quickTag = "pta";
+        pill.classList.add("active");
+      } else if (txt.includes("used") || txt.includes("kit")) {
+        state.quickTag = "kit";
+        pill.classList.add("active");
+      } else if (txt.includes("5g") || txt.includes("esim")) {
+        state.quickTag = "5g-esim";
+        pill.classList.add("active");
       }
+
+      renderPhones();
+      return;
     }
 
     const applyBtn = e.target.closest("#applyFiltersBtn, button");
@@ -406,6 +457,7 @@
 
   document.addEventListener("DOMContentLoaded", function () {
     injectMobileTouchStyles();
+    bindDrawerPills();
 
     const searchInput = document.querySelector('input[type="search"], input[placeholder*="Search"]');
     if (searchInput) {
