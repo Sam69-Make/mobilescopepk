@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mobilescopepk.miansameer11000.workers.dev/sitemap.xml
