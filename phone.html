@@ -3,823 +3,341 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Phone Specifications &amp; Price — MobileScopePk</title>
+  <title id="pageTitle">Phone Specs &amp; Price in Pakistan — MobileScopePk</title>
+  <meta name="description" id="pageDesc" content="Verified mobile specifications, Pakistan market price, PTA status, pros &amp; cons, and buying verdict on MobileScopePk." />
   <link rel="stylesheet" href="css/tokens.css" />
   <link rel="stylesheet" href="css/base.css" />
   <style>
-    .detail-breadcrumb {
-      font-size: 13px;
-      color: #4a5e75;
-      margin: 16px 0 10px;
-    }
-    .detail-breadcrumb a {
-      color: #0b1f3a;
-      text-decoration: none;
-      font-weight: 600;
+    .detail-wrap {
+      padding: 24px 0 40px;
+      display: grid;
+      gap: 20px;
     }
     .detail-top-grid {
       display: grid;
       grid-template-columns: minmax(240px, 340px) 1fr;
       gap: 20px;
-      background: #ffffff;
-      border: 1px solid #d5dde8;
-      border-radius: 12px;
-      padding: 18px;
-      margin-bottom: 24px;
+      align-items: start;
     }
-    @media (max-width: 760px) {
+    @media (max-width: 768px) {
       .detail-top-grid {
         grid-template-columns: 1fr;
       }
     }
-    .gallery-panel {
+    .media-box {
+      background: #ffffff;
+      border: 1px solid #d5dde8;
+      border-radius: 12px;
+      padding: 18px;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 12px;
-      background: #f6f8fb;
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      padding: 16px;
     }
-    .device-stage {
-      width: 136px;
-      height: 212px;
-      border-radius: 18px;
-      padding: 10px;
-      background: #ffffff;
-      border: 2px solid #0b1f3a;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .device-artwork {
+    .phone-frame {
       width: 100%;
-      height: 100%;
+      height: 240px;
       display: flex;
       align-items: center;
       justify-content: center;
+      background: #f6f9fc;
+      border-radius: 10px;
+      overflow: hidden;
+      padding: 10px;
     }
-    .view-thumbs {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      justify-content: center;
+    .phone-frame img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      display: block;
     }
-    .view-thumb-btn {
-      padding: 6px 10px;
-      border-radius: 7px;
-      border: 1px solid #c6d2e0;
+    .specs-panel, .verdict-panel {
       background: #ffffff;
-      color: #0b1f3a;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
+      border: 1px solid #d5dde8;
+      border-radius: 12px;
+      padding: 20px;
     }
-    .view-thumb-btn.active {
+    .price-pill {
+      display: inline-block;
       background: #0b1f3a;
       color: #ffffff;
-      border-color: #0b1f3a;
-    }
-    .summary-panel h1 {
-      margin: 0 0 8px;
-      font-size: 24px;
-      color: #0b1f3a;
-    }
-    .price-callout {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-    .pkr-badge {
-      font-size: 18px;
-      font-weight: 700;
-      color: #0b1f3a;
-      background: #e6eef8;
       padding: 6px 12px;
       border-radius: 8px;
+      font-weight: 700;
+      font-size: 16px;
+      margin: 8px 0 12px;
     }
-    .market-badge {
-      font-size: 13px;
-      font-weight: 600;
-      color: #1f334d;
-      background: #f3f6fa;
-      border: 1px solid #d5dde8;
-      padding: 6px 10px;
-      border-radius: 8px;
+    .pta-badge {
+      display: inline-block;
+      background: #e6eef8;
+      color: #0b1f3a;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-left: 8px;
     }
-    .quick-facts-grid {
+    .highlights-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 10px;
-      margin: 14px 0 18px;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
     }
-    .quick-fact-card {
+    .highlight-item {
       border: 1px solid #e2e8f0;
       border-radius: 8px;
       padding: 10px 12px;
-      background: #fafbfd;
+      background: #f9fbfd;
     }
-    .quick-fact-label {
-      display: block;
-      font-size: 11px;
-      text-transform: uppercase;
-      color: #566a82;
-      font-weight: 700;
-      margin-bottom: 3px;
-    }
-    .quick-fact-value {
-      font-size: 13.5px;
-      font-weight: 600;
-      color: #0b1f3a;
-    }
-    .detail-actions-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-    }
-    .action-link-btn {
-      display: inline-block;
-      padding: 9px 14px;
-      border-radius: 8px;
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 600;
-      border: 1px solid #0b1f3a;
-      background: #0b1f3a;
-      color: #ffffff;
-    }
-    .action-link-btn.secondary {
-      background: #ffffff;
-      color: #0b1f3a;
-    }
-    .model-switcher {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-left: auto;
-      font-size: 13px;
-    }
-    .model-switcher select {
-      padding: 7px 10px;
-      border-radius: 8px;
-      border: 1px solid #b8c4d4;
-      color: #0b1f3a;
-      background: #ffffff;
-    }
-    .specs-table-wrap {
-      overflow-x: auto;
-      border: 1px solid #d5dde8;
-      border-radius: 12px;
-      background: #ffffff;
-      margin-bottom: 24px;
-    }
-    .specs-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 14px;
-    }
-    .specs-table th,
-    .specs-table td {
-      padding: 10px 14px;
-      border-bottom: 1px solid #e6ecf3;
-      text-align: left;
-      vertical-align: top;
-    }
-    .specs-table tr.sec-head td {
-      background: #0b1f3a;
-      color: #ffffff;
-      font-weight: 700;
-      font-size: 13px;
-    }
-    .specs-table td.sec-key {
-      width: 190px;
-      font-weight: 600;
-      color: #0b1f3a;
-      background: #f5f8fc;
-    }
-    .price-history-section {
-      border: 1px solid #d5dde8;
-      border-radius: 12px;
-      background: #ffffff;
-      padding: 18px;
-      margin-bottom: 24px;
-    }
-    .price-history-section h2 {
-      margin: 0 0 6px;
-      font-size: 18px;
-      color: #0b1f3a;
-    }
-    .history-subtext {
-      margin: 0 0 14px;
-      font-size: 13px;
-      color: #4a5e75;
-    }
-    .history-grid {
-      display: grid;
-      grid-template-columns: 1.3fr 1fr;
-      gap: 18px;
-      align-items: start;
-    }
-    @media (max-width: 760px) {
-      .history-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-    .history-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13.5px;
-    }
-    .history-table th,
-    .history-table td {
-      padding: 9px 12px;
-      border-bottom: 1px solid #e6ecf3;
-      text-align: left;
-    }
-    .history-table th {
-      background: #f5f8fc;
-      color: #0b1f3a;
-      font-weight: 700;
-    }
-    .trend-tag {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 999px;
+    .highlight-label {
       font-size: 11.5px;
+      color: #5a6e85;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .highlight-val {
+      font-size: 14px;
       font-weight: 700;
-    }
-    .trend-down {
-      background: #e6f4ea;
-      color: #137333;
-    }
-    .trend-up {
-      background: #fce8e6;
-      color: #c5221f;
-    }
-    .trend-flat {
-      background: #e8eef5;
       color: #0b1f3a;
+      margin-top: 3px;
     }
-    .price-alert-box {
-      border: 1px solid #dce4ee;
+    .pros-cons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+    .pc-box {
+      border: 1px solid #e2e8f0;
       border-radius: 10px;
       padding: 14px;
-      background: #f9fbfe;
+      background: #fafcff;
     }
-    .price-alert-box h3 {
-      margin: 0 0 6px;
+    .pc-box h3 {
+      margin: 0 0 8px;
       font-size: 15px;
       color: #0b1f3a;
     }
-    .alert-field-row {
-      display: flex;
-      gap: 8px;
-      margin-top: 10px;
-      flex-wrap: wrap;
-    }
-    .alert-field-row input {
-      flex: 1;
-      min-width: 150px;
-      padding: 8px 10px;
-      border: 1px solid #b8c4d4;
-      border-radius: 8px;
-      font-size: 13px;
-      color: #0b1f3a;
-      background: #ffffff;
-    }
-    .alert-save-btn {
-      padding: 8px 14px;
-      border-radius: 8px;
-      border: 1px solid #0b1f3a;
-      background: #0b1f3a;
-      color: #ffffff;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .alert-clear-btn {
-      padding: 8px 10px;
-      border-radius: 8px;
-      border: 1px solid #c6d2e0;
-      background: #ffffff;
-      color: #0b1f3a;
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .alert-status-msg {
-      margin-top: 10px;
-      font-size: 12.5px;
-      color: #1f334d;
-      font-weight: 600;
-    }
-    .related-section {
-      border: 1px solid #d5dde8;
-      border-radius: 12px;
-      background: #ffffff;
-      padding: 18px;
-      margin-bottom: 24px;
-    }
-    .related-section h2 {
-      margin: 0 0 12px;
-      font-size: 18px;
-      color: #0b1f3a;
-    }
-    .related-cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 12px;
-    }
-    .related-card {
-      border: 1px solid #dce4ee;
-      border-radius: 10px;
-      padding: 12px;
-      background: #f9fbfe;
-      text-decoration: none;
-      color: #0b1f3a;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-    .related-card strong {
+    .pc-box ul {
+      margin: 0;
+      padding-left: 18px;
+      color: #3c5068;
       font-size: 14px;
+      line-height: 1.6;
     }
-    .related-card span {
-      font-size: 12.5px;
-      color: #465a72;
-    }
-    .detail-disclaimer {
-      border: 1px solid #d5dde8;
-      border-radius: 10px;
-      padding: 14px 16px;
-      background: #f9fbfe;
-      font-size: 13px;
-      color: #36485e;
-      margin-bottom: 24px;
+    .action-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 16px;
     }
   </style>
 </head>
 <body>
   <header class="site-header">
-    <div class="container">
-      <a href="index.html" class="brand-logo">MobileScopePk</a>
-      <nav class="main-nav">
-        <a href="index.html" class="active">Phones</a>
-        <a href="compare/index.html">Compare (2–4)</a>
+    <div class="container header-inner">
+      <a href="./" class="brand" aria-label="MobileScopePk Home">
+        <span class="brand-mark">MS</span>
+        <span>MobileScopePk</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="./">Phones</a>
+        <a href="compare/">Compare (2–4)</a>
         <a href="pta-imei.html">PTA &amp; IMEI</a>
         <a href="sim-packages.html">SIM Packages</a>
         <a href="troubleshooting.html">Troubleshooting</a>
+        <a href="updates.html">Latest Updates</a>
       </nav>
+
+      <div class="header-actions">
+        <a href="./" class="btn-outline-light">All Phones</a>
+      </div>
     </div>
   </header>
 
-  <main class="container page-content">
-    <div class="detail-breadcrumb">
-      <a href="index.html">Home</a> &rsaquo; <a href="index.html">Phones</a> &rsaquo; <span id="crumbModel">Phone</span>
-    </div>
-
-    <section class="detail-top-grid">
-      <div class="gallery-panel">
-        <div class="device-stage" id="deviceStage">
-          <div id="deviceArtwork" class="device-artwork"></div>
-        </div>
-        <div class="view-thumbs" id="viewThumbs">
-          <button type="button" class="view-thumb-btn active" data-view="Front View">Front</button>
-          <button type="button" class="view-thumb-btn" data-view="Back &amp; Camera">Back / Cam</button>
-          <button type="button" class="view-thumb-btn" data-view="Side &amp; Ports">Side / Ports</button>
-        </div>
+  <main class="container detail-wrap">
+    <div id="phoneDetailRoot">
+      <div class="specs-panel">
+        <h1>Loading Phone Details...</h1>
+        <p>Please wait while verified specifications are loaded.</p>
       </div>
-
-      <div class="summary-panel">
-        <h1 id="phoneTitle">Loading Model...</h1>
-        <div class="price-callout">
-          <span class="pkr-badge" id="phonePrice">PKR —</span>
-          <span class="market-badge" id="phoneMarketStatus">PTA / Market Status</span>
-        </div>
-        <p id="phoneSummaryText">Detailed specifications, Pakistani market context, and comparison tools.</p>
-
-        <div class="quick-facts-grid">
-          <div class="quick-fact-card">
-            <span class="quick-fact-label">Processor</span>
-            <span class="quick-fact-value" id="qfChipset">—</span>
-          </div>
-          <div class="quick-fact-card">
-            <span class="quick-fact-label">Display</span>
-            <span class="quick-fact-value" id="qfDisplay">—</span>
-          </div>
-          <div class="quick-fact-card">
-            <span class="quick-fact-label">RAM / Storage</span>
-            <span class="quick-fact-value" id="qfMemory">—</span>
-          </div>
-          <div class="quick-fact-card">
-            <span class="quick-fact-label">Main Camera</span>
-            <span class="quick-fact-value" id="qfCamera">—</span>
-          </div>
-          <div class="quick-fact-card">
-            <span class="quick-fact-label">Battery</span>
-            <span class="quick-fact-value" id="qfBattery">—</span>
-          </div>
-        </div>
-
-        <div class="detail-actions-row">
-          <a href="compare/index.html" id="compareThisBtn" class="action-link-btn">Compare Side by Side</a>
-          <a href="index.html" class="action-link-btn secondary">Browse More Phones</a>
-          <div class="model-switcher">
-            <label for="switchModelSelect"><strong>Switch Model:</strong></label>
-            <select id="switchModelSelect"></select>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <div class="specs-table-wrap">
-      <table class="specs-table">
-        <tbody id="detailedSpecsBody"></tbody>
-      </table>
-    </div>
-
-    <section class="price-history-section" aria-label="Price History and Price Drop Alert">
-      <h2>Price History &amp; Price-Drop Alert</h2>
-      <p class="history-subtext">Track recent verified PKR price movements and set a personal target price alert for <strong id="alertModelLabel">this model</strong>.</p>
-
-      <div class="history-grid">
-        <div style="overflow-x:auto;">
-          <table class="history-table">
-            <thead>
-              <tr>
-                <th>Date</th>
-                <th>Recorded PKR Price</th>
-                <th>Change</th>
-              </tr>
-            </thead>
-            <tbody id="priceHistoryBody"></tbody>
-          </table>
-        </div>
-
-        <div class="price-alert-box">
-          <h3>Set Price-Drop Target (PKR)</h3>
-          <p style="margin:0;font-size:12.5px;color:#4a5e75;">Enter the PKR price at which you want to buy. Saved locally in your browser for quick checking.</p>
-          <div class="alert-field-row">
-            <input type="number" id="targetPriceInput" placeholder="e.g. 42000" min="1000" step="100" />
-            <button type="button" id="saveAlertBtn" class="alert-save-btn">Save Alert</button>
-            <button type="button" id="clearAlertBtn" class="alert-clear-btn">Clear</button>
-          </div>
-          <div id="alertStatusMsg" class="alert-status-msg">No active target price set yet.</div>
-        </div>
-      </div>
-    </section>
-
-    <section class="related-section" aria-label="Related Models">
-      <h2>Related Models in Pakistan</h2>
-      <div class="related-cards" id="relatedModelsGrid"></div>
-    </section>
-
-    <div class="detail-disclaimer">
-      <strong>Market &amp; Verification Note:</strong> Retail, box-pack, used, and kit mobile prices in Pakistan fluctuate with local market demand, currency movement, and PTA regulations. Always check live IMEI status and verify variant pricing before buying.
     </div>
   </main>
 
   <footer class="site-footer">
     <div class="container">
-      <div class="footer-links">
-        <a href="legal/about.html">About</a>
+      <nav class="footer-links" aria-label="Legal and Info Links">
+        <a href="legal/about.html">About Us</a>
         <a href="legal/contact.html">Contact</a>
         <a href="legal/privacy-policy.html">Privacy Policy</a>
-        <a href="legal/terms.html">Terms</a>
+        <a href="legal/terms.html">Terms &amp; Conditions</a>
         <a href="legal/disclaimer.html">Disclaimer</a>
         <a href="legal/editorial-policy.html">Editorial Policy</a>
-      </div>
-      <p>MobileScopePk — Verified Mobile Specs &amp; Guides in Pakistan</p>
+      </nav>
+      <p style="margin:0;">&copy; 2026 MobileScopePk. Independent mobile specs, prices, and technology guides for Pakistan.</p>
     </div>
   </footer>
 
   <script src="js/phones-data.js"></script>
   <script>
     (function () {
-      const PHONES = Array.isArray(window.MOBILESCOPE_PHONES) ? window.MOBILESCOPE_PHONES : [];
+      const phones = Array.isArray(window.MOBILESCOPE_PHONES) ? window.MOBILESCOPE_PHONES : [];
+      const params = new URLSearchParams(window.location.search);
+      const modelParam = (params.get("model") || params.get("id") || "").trim().toLowerCase();
 
-      const SECTIONS = [
-        {
-          heading: "Build",
-          rows: [
-            ["OS", "os"],
-            ["UI", "ui"],
-            ["Dimensions", "dimensions"],
-            ["Weight", "weight"],
-            ["SIM", "sim"],
-            ["Colors", "colors"]
-          ]
-        },
-        {
-          heading: "Frequency",
-          rows: [
-            ["2G Band", "band2g"],
-            ["3G Band", "band3g"],
-            ["4G Band", "band4g"],
-            ["5G Band", "band5g"]
-          ]
-        },
-        {
-          heading: "Processor",
-          rows: [
-            ["CPU", "cpu"],
-            ["Chipset", "chipset"],
-            ["GPU", "gpu"]
-          ]
-        },
-        {
-          heading: "Display",
-          rows: [
-            ["Technology", "displayTech"],
-            ["Size", "displaySize"],
-            ["Resolution", "displayRes"]
-          ]
-        },
-        {
-          heading: "Memory",
-          rows: [
-            ["Built-in", "builtIn"],
-            ["RAM", "ram"],
-            ["Card", "card"]
-          ]
-        },
-        {
-          heading: "Camera",
-          rows: [
-            ["Main", "mainCamera"],
-            ["Front", "frontCamera"]
-          ]
-        },
-        {
-          heading: "Connectivity & Features",
-          rows: [
-            ["WLAN", "wlan"],
-            ["Bluetooth", "bluetooth"],
-            ["GPS", "gps"],
-            ["NFC", "nfc"],
-            ["USB", "usb"],
-            ["Sensors", "sensors"],
-            ["Audio", "audio"]
-          ]
-        },
-        {
-          heading: "Battery & Market Context",
-          rows: [
-            ["Capacity", "batteryCap"],
-            ["Charging", "charging"],
-            ["PTA / Market Status", "marketStatus"],
-            ["Price (PKR)", "price"]
-          ]
-        }
-      ];
+      const phone =
+        phones.find((p) => String(p.id || "").toLowerCase() === modelParam) ||
+        phones.find((p) => String(p.name || "").toLowerCase().includes(modelParam)) ||
+        phones[0];
 
-      function getInitialModelId() {
-        const params = new URLSearchParams(window.location.search);
-        const requested = params.get("model");
-        if (requested && PHONES.some((p) => p.id === requested)) return requested;
-        return PHONES[0].id;
-      }
+      const root = document.getElementById("phoneDetailRoot");
+      if (!root) return;
 
-      let currentId = getInitialModelId();
-      let currentView = "Front View";
-
-      const switcherEl = document.getElementById("switchModelSelect");
-      const specsBodyEl = document.getElementById("detailedSpecsBody");
-      const relatedGridEl = document.getElementById("relatedModelsGrid");
-
-      function getCurrentPhone() {
-        return PHONES.find((p) => p.id === currentId) || PHONES[0];
-      }
-
-      function populateSwitcher() {
-        switcherEl.innerHTML = "";
-        PHONES.forEach((p) => {
-          const opt = document.createElement("option");
-          opt.value = p.id;
-          opt.textContent = p.name;
-          if (p.id === currentId) opt.selected = true;
-          switcherEl.appendChild(opt);
-        });
-      }
-
-      function renderDeviceArtwork(phone, viewName) {
-        const artEl = document.getElementById("deviceArtwork");
-        if (!artEl) return;
-
-        const v = (viewName || "").toLowerCase();
-        if (v.includes("side")) {
-          artEl.innerHTML =
-            '<div style="width:28px;height:182px;border-radius:8px;border:2px solid #0b1f3a;background:linear-gradient(180deg,#1c3d6e 0%,#0b1f3a 100%);position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;">' +
-            '<span style="width:4px;height:24px;background:#dce7f5;border-radius:4px;position:absolute;right:-6px;top:46px;"></span>' +
-            '<span style="width:4px;height:14px;background:#dce7f5;border-radius:4px;position:absolute;right:-6px;top:82px;"></span>' +
-            '<span style="color:#ffffff;font-size:9px;font-weight:700;writing-mode:vertical-rl;transform:rotate(180deg);">' +
-            phone.brand +
-            "</span></div>";
-          return;
-        }
-
-        if (v.includes("back")) {
-          artEl.innerHTML =
-            '<div style="width:112px;height:186px;border-radius:14px;border:2px solid #0b1f3a;background:linear-gradient(155deg,#f4f7fb 0%,#e2eaf4 100%);position:relative;padding:10px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;">' +
-            '<div style="width:38px;padding:6px;border-radius:10px;background:#0b1f3a;display:flex;flex-direction:column;gap:6px;align-items:center;">' +
-            '<span style="width:14px;height:14px;border-radius:50%;background:#1f2d3d;border:2px solid #6b9ed4;display:inline-block;"></span>' +
-            '<span style="width:14px;height:14px;border-radius:50%;background:#1f2d3d;border:2px solid #6b9ed4;display:inline-block;"></span>' +
-            '<span style="width:10px;height:10px;border-radius:50%;background:#fff3b0;display:inline-block;"></span>' +
-            "</div>" +
-            '<div style="text-align:center;color:#0b1f3a;font-size:10px;font-weight:700;">' +
-            phone.name +
-            '<div style="font-size:9px;font-weight:600;color:#4a5e75;margin-top:2px;">BACK CAMERA</div>' +
-            "</div></div>";
-          return;
-        }
-
-        artEl.innerHTML =
-          '<div style="width:112px;height:186px;border-radius:14px;border:2px solid #0b1f3a;background:linear-gradient(160deg,#0b1f3a 0%,#1d4276 100%);position:relative;padding:10px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:space-between;color:#ffffff;">' +
-          '<span style="width:8px;height:8px;border-radius:50%;background:#9fc2f5;display:inline-block;"></span>' +
-          '<div style="text-align:center;">' +
-          '<div style="font-size:9px;letter-spacing:0.05em;text-transform:uppercase;color:#b7d2f8;">' +
-          phone.brand +
-          "</div>" +
-          '<div style="font-size:12px;font-weight:700;line-height:1.25;margin-top:4px;">' +
-          phone.name +
-          "</div></div>" +
-          '<span style="font-size:9px;background:rgba(255,255,255,0.16);padding:2px 7px;border-radius:999px;">FRONT VIEW</span>' +
+      if (!phone) {
+        root.innerHTML =
+          '<div class="specs-panel">' +
+          "<h1>Model Not Found</h1>" +
+          "<p>Selected phone model data is not available right now. Return to the main catalog to browse verified phones.</p>" +
+          '<div class="action-row"><a href="./" class="btn-primary">Back to Phones</a></div>' +
           "</div>";
+        return;
       }
 
-      function getAlertStorageKey(modelId) {
-        return "mobilescopepk_price_alert_" + modelId;
-      }
+      const fullTitle = phone.name + " Price in Pakistan & Specs — MobileScopePk";
+      const descText =
+        phone.name +
+        " (" +
+        phone.priceLabel +
+        ") in Pakistan. " +
+        phone.ptaStatus +
+        ". Specs: " +
+        phone.chipsetText +
+        ", " +
+        phone.ramStorage +
+        ", " +
+        phone.camera +
+        ".";
 
-      function renderPriceHistoryAndAlert(phone) {
-        const labelEl = document.getElementById("alertModelLabel");
-        const tbodyEl = document.getElementById("priceHistoryBody");
-        const inputEl = document.getElementById("targetPriceInput");
-        const statusEl = document.getElementById("alertStatusMsg");
+      document.title = fullTitle;
+      const metaDesc = document.getElementById("pageDesc");
+      if (metaDesc) metaDesc.setAttribute("content", descText);
 
-        if (labelEl) labelEl.textContent = phone.name;
-
-        if (tbodyEl) {
-          const rows = Array.isArray(phone.priceHistory) ? phone.priceHistory : [];
-          tbodyEl.innerHTML = rows
-            .map((item) => {
-              const badgeClass =
-                item.type === "down"
-                  ? "trend-tag trend-down"
-                  : item.type === "up"
-                  ? "trend-tag trend-up"
-                  : "trend-tag trend-flat";
-              return (
-                "<tr>" +
-                "<td>" + item.date + "</td>" +
-                "<td><strong>" + item.price + "</strong></td>" +
-                '<td><span class="' + badgeClass + '">' + item.change + "</span></td>" +
-                "</tr>"
-              );
-            })
-            .join("");
-        }
-
-        const savedTarget = localStorage.getItem(getAlertStorageKey(phone.id));
-        if (inputEl) {
-          inputEl.value = savedTarget ? savedTarget : "";
-        }
-        if (statusEl) {
-          if (savedTarget) {
-            statusEl.textContent =
-              "Saved target for " +
-              phone.name +
-              ": Rs. " +
-              Number(savedTarget).toLocaleString("en-PK");
-          } else {
-            statusEl.textContent = "No active target price set yet.";
-          }
-        }
-      }
-
-      function renderPhone() {
-        const phone = getCurrentPhone();
-        document.title = phone.name + " Specs & Price — MobileScopePk";
-        document.getElementById("crumbModel").textContent = phone.name;
-        document.getElementById("phoneTitle").textContent = phone.name;
-        document.getElementById("phonePrice").textContent = phone.price;
-        document.getElementById("phoneMarketStatus").textContent = phone.marketStatus;
-        document.getElementById("phoneSummaryText").textContent = phone.summary;
-
-        document.getElementById("qfChipset").textContent = phone.chipset;
-        document.getElementById("qfDisplay").textContent =
-          phone.displaySize + " (" + phone.displayTech.split(",")[0] + ")";
-        document.getElementById("qfMemory").textContent =
-          phone.ram + " / " + phone.builtIn.replace(" Built-in", "");
-        document.getElementById("qfCamera").textContent = phone.mainCamera.split(",")[0];
-        document.getElementById("qfBattery").textContent =
-          phone.batteryCap.split(",")[0] + " (" + phone.charging + ")";
-
-        renderDeviceArtwork(phone, currentView);
-
-        specsBodyEl.innerHTML = "";
-        SECTIONS.forEach((sec) => {
-          const headTr = document.createElement("tr");
-          headTr.className = "sec-head";
-          const headTd = document.createElement("td");
-          headTd.colSpan = 2;
-          headTd.textContent = sec.heading;
-          headTr.appendChild(headTd);
-          specsBodyEl.appendChild(headTr);
-
-          sec.rows.forEach(([label, key]) => {
-            const tr = document.createElement("tr");
-            const tdKey = document.createElement("td");
-            tdKey.className = "sec-key";
-            tdKey.textContent = label;
-
-            const tdVal = document.createElement("td");
-            tdVal.textContent = phone[key] || "—";
-
-            tr.appendChild(tdKey);
-            tr.appendChild(tdVal);
-            specsBodyEl.appendChild(tr);
-          });
-        });
-
-        renderPriceHistoryAndAlert(phone);
-
-        relatedGridEl.innerHTML = "";
-        PHONES.filter((p) => p.id !== phone.id).forEach((rel) => {
-          const link = document.createElement("a");
-          link.className = "related-card";
-          link.href = "phone.html?model=" + encodeURIComponent(rel.id);
-
-          const strong = document.createElement("strong");
-          strong.textContent = rel.name;
-
-          const priceSpan = document.createElement("span");
-          priceSpan.textContent = rel.price;
-
-          const statusSpan = document.createElement("span");
-          statusSpan.textContent = rel.marketStatus;
-
-          link.appendChild(strong);
-          link.appendChild(priceSpan);
-          link.appendChild(statusSpan);
-          relatedGridEl.appendChild(link);
-        });
-      }
-
-      document.getElementById("saveAlertBtn").addEventListener("click", () => {
-        const phone = getCurrentPhone();
-        const inputEl = document.getElementById("targetPriceInput");
-        const statusEl = document.getElementById("alertStatusMsg");
-        const rawVal = (inputEl && inputEl.value ? inputEl.value : "").trim();
-        const numVal = Number(rawVal);
-
-        if (!rawVal || Number.isNaN(numVal) || numVal <= 0) {
-          if (statusEl) statusEl.textContent = "Please enter a valid target price in PKR.";
-          return;
-        }
-
-        localStorage.setItem(getAlertStorageKey(phone.id), String(Math.round(numVal)));
-        if (statusEl) {
-          statusEl.textContent =
-            "Saved target for " +
-            phone.name +
-            ": Rs. " +
-            Math.round(numVal).toLocaleString("en-PK");
+      const schemaEl = document.createElement("script");
+      schemaEl.type = "application/ld+json";
+      schemaEl.textContent = JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": phone.name,
+        "brand": {
+          "@type": "Brand",
+          "name": phone.brand || "Mobile"
+        },
+        "description": descText,
+        "offers": {
+          "@type": "Offer",
+          "priceCurrency": "PKR",
+          "price": phone.priceNum || undefined,
+          "availability": "https://schema.org/InStock"
         }
       });
+      document.head.appendChild(schemaEl);
 
-      document.getElementById("clearAlertBtn").addEventListener("click", () => {
-        const phone = getCurrentPhone();
-        const inputEl = document.getElementById("targetPriceInput");
-        const statusEl = document.getElementById("alertStatusMsg");
-        localStorage.removeItem(getAlertStorageKey(phone.id));
-        if (inputEl) inputEl.value = "";
-        if (statusEl) statusEl.textContent = "Target price cleared.";
-      });
+      const hasSafeImage = Boolean(phone.image && /^https?:\/\//i.test(phone.image) || (phone.image && !phone.image.includes("placeholder")));
+      const mediaBlock = hasSafeImage
+        ? '<div class="phone-frame"><img src="' +
+          phone.image +
+          '" alt="' +
+          phone.name +
+          ' product image" loading="lazy" /></div>'
+        : '<div class="phone-frame" style="flex-direction:column;gap:6px;text-align:center;">' +
+          '<strong style="font-size:16px;color:#0b1f3a;">' +
+          phone.name +
+          "</strong>" +
+          '<span style="font-size:12px;color:#5a6e85;">Official brand image pending verification</span>' +
+          "</div>";
 
-      document.querySelectorAll(".view-thumb-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          document.querySelectorAll(".view-thumb-btn").forEach((b) => b.classList.remove("active"));
-          btn.classList.add("active");
-          currentView = btn.getAttribute("data-view") || "Front View";
-          renderDeviceArtwork(getCurrentPhone(), currentView);
-        });
-      });
+      const verdictText =
+        phone.verdict ||
+        phone.name +
+          " Pakistan market mein " +
+          phone.priceLabel +
+          " ke bracket mein " +
+          phone.ptaStatus +
+          " ke saath aata hai. Daily tasks, social media, aur " +
+          phone.chipsetText +
+          " performance ke lehaz se buyers ko kharidne se pehle apna budget, PTA status, aur local warranty/market rate zaroor verify karna chahiye.";
 
-      switcherEl.addEventListener("change", (e) => {
-        currentId = e.target.value;
-        const url = new URL(window.location.href);
-        url.searchParams.set("model", currentId);
-        window.history.replaceState({}, "", url.toString());
-        renderPhone();
-      });
+      const prosList = Array.isArray(phone.pros) && phone.pros.length
+        ? phone.pros
+        : [
+            "Clear pricing and PTA status visibility (" + phone.ptaStatus + ")",
+            "Practical daily configuration: " + phone.ramStorage,
+            "Camera setup rated at " + phone.camera
+          ];
 
-      populateSwitcher();
-      renderPhone();
+      const consList = Array.isArray(phone.cons) && phone.cons.length
+        ? phone.cons
+        : [
+            "Local street/shop prices in Pakistan can vary by city and stock",
+            "Always verify IMEI via PTA/DIRBS before final payment"
+          ];
+
+      root.innerHTML =
+        '<div class="detail-top-grid">' +
+        '<div class="media-box">' +
+        mediaBlock +
+        '<div style="font-size:12px;color:#5a6e85;text-align:center;">Last verified: ' +
+        (phone.updated || "Dec 2026") +
+        "</div>" +
+        "</div>" +
+        '<div class="specs-panel">' +
+        '<div style="font-size:12.5px;color:#5a6e85;margin-bottom:4px;"><a href="./" style="color:inherit;text-decoration:none;">Phones</a> / ' +
+        (phone.brand || "Model") +
+        "</div>" +
+        '<h1 style="margin:0;font-size:24px;color:#0b1f3a;">' +
+        phone.name +
+        '<span class="pta-badge">' +
+        (phone.ptaStatus || "Status Unspecified") +
+        "</span></h1>" +
+        '<div class="price-pill">' +
+        (phone.priceLabel || "Price on Verification") +
+        "</div>" +
+        '<div class="highlights-grid">' +
+        '<div class="highlight-item"><div class="highlight-label">Processor</div><div class="highlight-val">' +
+        (phone.chipsetText || "—") +
+        "</div></div>" +
+        '<div class="highlight-item"><div class="highlight-label">Memory / Storage</div><div class="highlight-val">' +
+        (phone.ramStorage || "—") +
+        "</div></div>" +
+        '<div class="highlight-item"><div class="highlight-label">Camera</div><div class="highlight-val">' +
+        (phone.camera || "—") +
+        "</div></div>" +
+        '<div class="highlight-item"><div class="highlight-label">Brand</div><div class="highlight-val">' +
+        (phone.brand || "—") +
+        "</div></div>" +
+        "</div>" +
+        '<div class="action-row">' +
+        '<a href="compare/index.html" class="btn-primary">Compare Models</a>' +
+        '<a href="pta-imei.html" class="btn-outline-dark">PTA &amp; IMEI Guide</a>' +
+        '<a href="./" class="btn-outline-dark">Back to List</a>' +
+        "</div>" +
+        "</div>" +
+        "</div>" +
+        '<section class="verdict-panel">' +
+        '<h2 style="margin:0 0 8px;font-size:18px;color:#0b1f3a;">Pakistan Market Verdict &amp; Buying Notes</h2>' +
+        '<p style="margin:0;color:#2c3e52;line-height:1.65;">' +
+        verdictText +
+        "</p>" +
+        '<div class="pros-cons-grid">' +
+        '<div class="pc-box"><h3>Key Strengths</h3><ul>' +
+        prosList.map((item) => "<li>" + item + "</li>").join("") +
+        "</ul></div>" +
+        '<div class="pc-box"><h3>Things to Check</h3><ul>' +
+        consList.map((item) => "<li>" + item + "</li>").join("") +
+        "</ul></div>" +
+        "</div>" +
+        "</section>";
     })();
   </script>
 </body>
