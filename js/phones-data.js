@@ -974,6 +974,42 @@ window.MOBILESCOPE_PHONES = [
     image: "",
     updated: "Dec 2026"
   },
+  {
+    id: "samsung-galaxy-z-flip-lite-coming-soon-153999",
+    name: "Samsung Galaxy Z Flip Lite (Coming Soon)",
+    brand: "Samsung",
+    priceNum: 153999,
+    priceLabel: "Expected PKR 153,999",
+    ptaStatus: "Expected PTA",
+    chipsetText: "Verify Official Spec",
+    processor: "Samsung",
+    ramStorage: "Verify Variant",
+    camera: "Verify Camera",
+    network: "5G / eSIM",
+    esim: true,
+    isLatest: false,
+    isComingSoon: true,
+    image: "",
+    updated: "Dec 2026"
+  },
+  {
+    id: "samsung-galaxy-s30-ultra-coming-soon-224999",
+    name: "Samsung Galaxy S30 Ultra (Coming Soon)",
+    brand: "Samsung",
+    priceNum: 224999,
+    priceLabel: "Expected PKR 224,999",
+    ptaStatus: "Expected PTA",
+    chipsetText: "Verify Official Spec",
+    processor: "Samsung",
+    ramStorage: "Verify Variant",
+    camera: "Verify Camera",
+    network: "5G / eSIM",
+    esim: true,
+    isLatest: false,
+    isComingSoon: true,
+    image: "",
+    updated: "Dec 2026"
+  },
 
   // ================= SAMSUNG - OLDER / DISCONTINUED =================
   {
