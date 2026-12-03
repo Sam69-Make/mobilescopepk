@@ -11,6 +11,22 @@
     cameras: new Set()
   };
 
+  function injectMobileTouchStyles() {
+    if (document.getElementById("mobilescope-touch-fix")) return;
+    const style = document.createElement("style");
+    style.id = "mobilescope-touch-fix";
+    style.textContent =
+      ".pill, .filter-drawer button, .close-drawer, #applyFiltersBtn, #resetFiltersBtn {" +
+      "  touch-action: manipulation;" +
+      "  -webkit-tap-highlight-color: transparent;" +
+      "  user-select: none;" +
+      "}" +
+      ".filter-drawer, .drawer-body {" +
+      "  -webkit-overflow-scrolling: touch;" +
+      "}";
+    document.head.appendChild(style);
+  }
+
   function getDrawer() {
     return (
       document.getElementById("filterDrawer") ||
@@ -211,7 +227,186 @@
       .join("");
   }
 
+  function handleActionClick(e) {
+    const backdrop = getBackdrop();
+    if (backdrop && e.target === backdrop) {
+      setDrawerOpen(false);
+      return;
+    }
+
+    const closeTrigger = e.target.closest(
+      "#closeFilterBtn, [data-close-filters], .close-drawer, button, a"
+    );
+    if (closeTrigger) {
+      const txt = (closeTrigger.textContent || "").trim().toLowerCase();
+      const isCloseBtn =
+        closeTrigger.id === "closeFilterBtn" ||
+        closeTrigger.hasAttribute("data-close-filters") ||
+        closeTrigger.classList.contains("close-drawer") ||
+        txt === "close" ||
+        txt === "×" ||
+        txt === "&times;";
+
+      if (isCloseBtn) {
+        e.preventDefault();
+        e.stopPropagation();
+        setDrawerOpen(false);
+        return;
+      }
+    }
+
+    const openTrigger = e.target.closest(
+      "#openFilterBtn, #advancedFiltersBtn, [data-open-filters], button, a"
+    );
+    if (openTrigger) {
+      const txt = (openTrigger.textContent || "").trim().toLowerCase();
+      const isFilterToggle =
+        openTrigger.id === "openFilterBtn" ||
+        openTrigger.id === "advancedFiltersBtn" ||
+        openTrigger.hasAttribute("data-open-filters") ||
+        txt.includes("advanced filter") ||
+        txt === "filters";
+
+      if (isFilterToggle) {
+        e.preventDefault();
+        setDrawerOpen(!isDrawerOpen());
+        return;
+      }
+    }
+
+    const pill = e.target.closest(".pill");
+    if (pill) {
+      const drawer = pill.closest("#filterDrawer, .filter-drawer, .filters-drawer");
+      if (drawer) {
+        e.preventDefault();
+        pill.classList.toggle("active");
+        return;
+      } else {
+        e.preventDefault();
+        const txt = (pill.textContent || "").toLowerCase();
+        document.querySelectorAll("button.pill, a.pill").forEach((el) => {
+          if (!el.closest("#filterDrawer, .filter-drawer, .filters-drawer")) {
+            el.classList.remove("active");
+          }
+        });
+
+        state.quickMaxPrice = null;
+        state.quickTag = null;
+
+        if (txt.includes("all")) {
+          pill.classList.add("active");
+        } else if (txt.includes("10,000")) {
+          state.quickMaxPrice = 10000;
+          pill.classList.add("active");
+        } else if (txt.includes("15,000")) {
+          state.quickMaxPrice = 15000;
+          pill.classList.add("active");
+        } else if (txt.includes("30,000")) {
+          state.quickMaxPrice = 30000;
+          pill.classList.add("active");
+        } else if (txt.includes("50,000")) {
+          state.quickMaxPrice = 50000;
+          pill.classList.add("active");
+        } else if (txt.includes("100,000")) {
+          state.quickMaxPrice = 100000;
+          pill.classList.add("active");
+        } else if (txt.includes("pta approved")) {
+          state.quickTag = "pta";
+          pill.classList.add("active");
+        } else if (txt.includes("used") || txt.includes("kit")) {
+          state.quickTag = "kit";
+          pill.classList.add("active");
+        } else if (txt.includes("5g") || txt.includes("esim")) {
+          state.quickTag = "5g-esim";
+          pill.classList.add("active");
+        }
+
+        renderPhones();
+        return;
+      }
+    }
+
+    const applyBtn = e.target.closest("#applyFiltersBtn, button");
+    if (applyBtn && (applyBtn.textContent || "").trim().toLowerCase() === "apply filters") {
+      e.preventDefault();
+      state.brands.clear();
+      state.brackets.clear();
+      state.processors.clear();
+      state.cameras.clear();
+
+      document
+        .querySelectorAll("#filterDrawer .pill.active, .filter-drawer .pill.active, .filters-drawer .pill.active")
+        .forEach((activePill) => {
+          const val = (activePill.textContent || "").trim().toLowerCase();
+          if (
+            [
+              "samsung",
+              "vivo",
+              "tecno",
+              "nokia",
+              "vgotel",
+              "apple",
+              "oppo",
+              "itel",
+              "sony",
+              "qmobile",
+              "google",
+              "realme",
+              "sparx",
+              "zte",
+              "xiaomi",
+              "infinix",
+              "oneplus",
+              "honor",
+              "dcode",
+              "huawei",
+              "motorola",
+              "nothing"
+            ].includes(val)
+          ) {
+            state.brands.add(val);
+          } else if (
+            val.includes("10k") ||
+            val.includes("15k") ||
+            val.includes("30k") ||
+            val.includes("50k") ||
+            val.includes("100k")
+          ) {
+            state.brackets.add(val);
+          } else if (val.includes("mp")) {
+            state.cameras.add(val);
+          } else if (val) {
+            state.processors.add(val);
+          }
+        });
+
+      renderPhones();
+      setDrawerOpen(false);
+      return;
+    }
+
+    const resetBtn = e.target.closest("#resetFiltersBtn, button");
+    if (resetBtn && (resetBtn.textContent || "").trim().toLowerCase() === "reset") {
+      e.preventDefault();
+      document
+        .querySelectorAll("#filterDrawer .pill.active, .filter-drawer .pill.active, .filters-drawer .pill.active")
+        .forEach((el) => el.classList.remove("active"));
+      state.brands.clear();
+      state.brackets.clear();
+      state.processors.clear();
+      state.cameras.clear();
+      state.quickMaxPrice = null;
+      state.quickTag = null;
+      state.search = "";
+      const searchInput = document.querySelector('input[type="search"], input[placeholder*="Search"]');
+      if (searchInput) searchInput.value = "";
+      renderPhones();
+    }
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
+    injectMobileTouchStyles();
+
     const searchInput = document.querySelector('input[type="search"], input[placeholder*="Search"]');
     if (searchInput) {
       searchInput.addEventListener("input", function (e) {
@@ -226,174 +421,7 @@
       }
     });
 
-    document.addEventListener("click", function (e) {
-      const backdrop = getBackdrop();
-      if (backdrop && e.target === backdrop) {
-        setDrawerOpen(false);
-        return;
-      }
-
-      const closeTrigger = e.target.closest(
-        "#closeFilterBtn, [data-close-filters], .close-drawer, button, a"
-      );
-      if (closeTrigger) {
-        const txt = (closeTrigger.textContent || "").trim().toLowerCase();
-        const isCloseBtn =
-          closeTrigger.id === "closeFilterBtn" ||
-          closeTrigger.hasAttribute("data-close-filters") ||
-          closeTrigger.classList.contains("close-drawer") ||
-          txt === "close" ||
-          txt === "×" ||
-          txt === "&times;";
-
-        if (isCloseBtn) {
-          e.preventDefault();
-          e.stopPropagation();
-          setDrawerOpen(false);
-          return;
-        }
-      }
-
-      const openTrigger = e.target.closest(
-        "#openFilterBtn, #advancedFiltersBtn, [data-open-filters], button, a"
-      );
-      if (openTrigger) {
-        const txt = (openTrigger.textContent || "").trim().toLowerCase();
-        const isFilterToggle =
-          openTrigger.id === "openFilterBtn" ||
-          openTrigger.id === "advancedFiltersBtn" ||
-          openTrigger.hasAttribute("data-open-filters") ||
-          txt.includes("advanced filter") ||
-          txt === "filters";
-
-        if (isFilterToggle) {
-          e.preventDefault();
-          setDrawerOpen(!isDrawerOpen());
-          return;
-        }
-      }
-
-      const pill = e.target.closest(".pill");
-      if (pill) {
-        const drawer = pill.closest("#filterDrawer, .filter-drawer, .filters-drawer");
-        if (drawer) {
-          pill.classList.toggle("active");
-        } else {
-          const txt = (pill.textContent || "").toLowerCase();
-          document.querySelectorAll("button.pill, a.pill").forEach((el) => {
-            if (!el.closest("#filterDrawer, .filter-drawer, .filters-drawer")) {
-              el.classList.remove("active");
-            }
-          });
-
-          state.quickMaxPrice = null;
-          state.quickTag = null;
-
-          if (txt.includes("all")) {
-            pill.classList.add("active");
-          } else if (txt.includes("10,000")) {
-            state.quickMaxPrice = 10000;
-            pill.classList.add("active");
-          } else if (txt.includes("15,000")) {
-            state.quickMaxPrice = 15000;
-            pill.classList.add("active");
-          } else if (txt.includes("30,000")) {
-            state.quickMaxPrice = 30000;
-            pill.classList.add("active");
-          } else if (txt.includes("50,000")) {
-            state.quickMaxPrice = 50000;
-            pill.classList.add("active");
-          } else if (txt.includes("100,000")) {
-            state.quickMaxPrice = 100000;
-            pill.classList.add("active");
-          } else if (txt.includes("pta approved")) {
-            state.quickTag = "pta";
-            pill.classList.add("active");
-          } else if (txt.includes("used") || txt.includes("kit")) {
-            state.quickTag = "kit";
-            pill.classList.add("active");
-          } else if (txt.includes("5g") || txt.includes("esim")) {
-            state.quickTag = "5g-esim";
-            pill.classList.add("active");
-          }
-
-          renderPhones();
-        }
-      }
-
-      const applyBtn = e.target.closest("#applyFiltersBtn, button");
-      if (applyBtn && (applyBtn.textContent || "").trim().toLowerCase() === "apply filters") {
-        state.brands.clear();
-        state.brackets.clear();
-        state.processors.clear();
-        state.cameras.clear();
-
-        document
-          .querySelectorAll("#filterDrawer .pill.active, .filter-drawer .pill.active, .filters-drawer .pill.active")
-          .forEach((activePill) => {
-            const val = (activePill.textContent || "").trim().toLowerCase();
-            if (
-              [
-                "samsung",
-                "vivo",
-                "tecno",
-                "nokia",
-                "vgotel",
-                "apple",
-                "oppo",
-                "itel",
-                "sony",
-                "qmobile",
-                "google",
-                "realme",
-                "sparx",
-                "zte",
-                "xiaomi",
-                "infinix",
-                "oneplus",
-                "honor",
-                "dcode",
-                "huawei",
-                "motorola",
-                "nothing"
-              ].includes(val)
-            ) {
-              state.brands.add(val);
-            } else if (
-              val.includes("10k") ||
-              val.includes("15k") ||
-              val.includes("30k") ||
-              val.includes("50k") ||
-              val.includes("100k")
-            ) {
-              state.brackets.add(val);
-            } else if (val.includes("mp")) {
-              state.cameras.add(val);
-            } else if (val) {
-              state.processors.add(val);
-            }
-          });
-
-        renderPhones();
-        setDrawerOpen(false);
-      }
-
-      const resetBtn = e.target.closest("#resetFiltersBtn, button");
-      if (resetBtn && (resetBtn.textContent || "").trim().toLowerCase() === "reset") {
-        document
-          .querySelectorAll("#filterDrawer .pill.active, .filter-drawer .pill.active, .filters-drawer .pill.active")
-          .forEach((el) => el.classList.remove("active"));
-        state.brands.clear();
-        state.brackets.clear();
-        state.processors.clear();
-        state.cameras.clear();
-        state.quickMaxPrice = null;
-        state.quickTag = null;
-        state.search = "";
-        if (searchInput) searchInput.value = "";
-        renderPhones();
-      }
-    });
+    document.addEventListener("click", handleActionClick);
 
     renderPhones();
   });
