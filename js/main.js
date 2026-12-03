@@ -81,6 +81,38 @@
     return maxMp;
   }
 
+  function matchesCameraFilter(cameraText, reqFilter) {
+    const camLower = String(cameraText || "").toLowerCase().trim();
+    const reqLower = String(reqFilter || "").toLowerCase().trim();
+    const phoneMp = extractMaxMp(cameraText);
+
+    if (reqLower === "without camera" || reqLower === "no camera") {
+      return (
+        phoneMp === 0 &&
+        (camLower.includes("without camera") ||
+          camLower.includes("no camera") ||
+          camLower === "none" ||
+          camLower === "n/a")
+      );
+    }
+
+    if (reqLower.includes("vga")) {
+      const isVga = camLower.includes("vga") || camLower.includes("qcif") || camLower.includes("cif");
+      const isLowMp = phoneMp > 0 && phoneMp <= 2;
+      return isVga || isLowMp;
+    }
+
+    const minMp = parseInt(reqLower, 10);
+    if (!Number.isNaN(minMp)) {
+      if (reqLower.includes("+")) {
+        return phoneMp >= minMp;
+      }
+      return phoneMp === minMp;
+    }
+
+    return camLower.includes(reqLower);
+  }
+
   function matchesViewTab(phone) {
     if (state.viewTab === "latest") {
       return Boolean(phone.isLatest);
@@ -159,17 +191,13 @@
     if (state.processors.size > 0) {
       const pMatch = Array.from(state.processors).some(
         (proc) =>
-          phone.processor.toLowerCase().includes(proc) || phone.chipsetText.toLowerCase().includes(proc)
+          String(phone.processor || "").toLowerCase().includes(proc) ||
+          String(phone.chipsetText || "").toLowerCase().includes(proc)
       );
       if (!pMatch) return false;
     }
     if (state.cameras.size > 0) {
-      const phoneMp = extractMaxMp(phone.camera);
-      const cMatch = Array.from(state.cameras).some((req) => {
-        const minMp = parseInt(req, 10);
-        if (Number.isNaN(minMp)) return phone.camera.toLowerCase().includes(req);
-        return phoneMp >= minMp;
-      });
+      const cMatch = Array.from(state.cameras).some((req) => matchesCameraFilter(phone.camera, req));
       if (!cMatch) return false;
     }
     return true;
@@ -459,7 +487,12 @@
             val.includes("100k")
           ) {
             state.brackets.add(val);
-          } else if (val.includes("mp")) {
+          } else if (
+            val.includes("mp") ||
+            val.includes("vga") ||
+            val.includes("without camera") ||
+            val.includes("no camera")
+          ) {
             state.cameras.add(val);
           } else if (val) {
             state.processors.add(val);
