@@ -6,6 +6,7 @@
     search: "",
     quickMaxPrice: null,
     quickTag: null,
+    keypadOnly: false,
     brands: new Set(),
     brackets: new Set(),
     processors: new Set(),
@@ -113,6 +114,70 @@
     return camLower.includes(reqLower);
   }
 
+  function isKeypadPhone(phone) {
+    const combined = [
+      phone.name,
+      phone.brand,
+      phone.ramStorage,
+      phone.chipsetText,
+      phone.camera,
+      phone.status
+    ]
+      .join(" ")
+      .toLowerCase();
+
+    return (
+      combined.includes("keypad") ||
+      combined.includes("feature") ||
+      combined.includes("vga") ||
+      combined.includes("without camera") ||
+      (Number(phone.priceNum || 0) > 0 && Number(phone.priceNum) <= 9500)
+    );
+  }
+
+  function getPhoneBadge(phone) {
+    const statusText = String(phone.status || "").toLowerCase();
+    const updatedText = String(phone.updated || "").toLowerCase();
+
+    if (
+      Boolean(phone.isComingSoon) ||
+      statusText.includes("coming") ||
+      statusText.includes("expected")
+    ) {
+      return { label: "EXPECTED", cssClass: "ms-badge-expected" };
+    }
+
+    if (Boolean(phone.isLatest)) {
+      return { label: "LATEST", cssClass: "ms-badge-latest" };
+    }
+
+    if (
+      statusText.includes("new") ||
+      updatedText.includes("dec 2026") ||
+      updatedText.includes("nov 2026")
+    ) {
+      return { label: "NEW", cssClass: "ms-badge-new" };
+    }
+
+    if (
+      statusText.includes("old") ||
+      updatedText.includes("2023") ||
+      updatedText.includes("2024")
+    ) {
+      return { label: "OLD", cssClass: "ms-badge-old" };
+    }
+
+    return { label: "NEW", cssClass: "ms-badge-new" };
+  }
+
+  function escapeAttr(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/"/g, "&quot;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+  }
+
   function matchesViewTab(phone) {
     if (state.viewTab === "latest") {
       return Boolean(phone.isLatest);
@@ -128,7 +193,7 @@
 
   function matchesQuickPrice(phone) {
     if (!state.quickMaxPrice) return true;
-    return phone.priceNum <= state.quickMaxPrice;
+    return Number(phone.priceNum || 0) <= state.quickMaxPrice;
   }
 
   function matchesQuickTag(phone) {
@@ -141,6 +206,10 @@
     const proc = String(phone.processor || "").toLowerCase();
     const net = String(phone.network || "").toLowerCase();
     const esimFlag = Boolean(phone.esim);
+
+    if (state.quickTag === "flagship") {
+      return Number(phone.priceNum || 0) >= 120000;
+    }
 
     if (state.quickTag === "pta") {
       return pta.includes("pta") || pta.includes("approved");
@@ -173,17 +242,21 @@
   }
 
   function matchesDrawerFilters(phone) {
-    if (state.brands.size > 0 && !state.brands.has(phone.brand.toLowerCase())) {
+    if (state.keypadOnly && !isKeypadPhone(phone)) {
+      return false;
+    }
+    if (state.brands.size > 0 && !state.brands.has(String(phone.brand || "").toLowerCase())) {
       return false;
     }
     if (state.brackets.size > 0) {
+      const priceVal = Number(phone.priceNum || 0);
       const bMatch = Array.from(state.brackets).some((b) => {
-        if (b.includes("under 10k") || b.includes("under 10,000")) return phone.priceNum <= 10000;
-        if (b.includes("under 15k") || b.includes("under 15,000")) return phone.priceNum <= 15000;
-        if (b.includes("15k - 30k") || b.includes("under 30")) return phone.priceNum <= 30000;
-        if (b.includes("30k - 50k") || b.includes("under 50")) return phone.priceNum > 30000 && phone.priceNum <= 50000;
-        if (b.includes("50k - 100k") || b.includes("under 100")) return phone.priceNum > 50000 && phone.priceNum <= 100000;
-        if (b.includes("above 100k")) return phone.priceNum > 100000;
+        if (b.includes("under 10k") || b.includes("under 10,000")) return priceVal <= 10000;
+        if (b.includes("under 15k") || b.includes("under 15,000")) return priceVal <= 15000;
+        if (b.includes("15k - 30k") || b.includes("under 30")) return priceVal <= 30000;
+        if (b.includes("30k - 50k") || b.includes("under 50")) return priceVal > 30000 && priceVal <= 50000;
+        if (b.includes("50k - 100k") || b.includes("under 100")) return priceVal > 50000 && priceVal <= 100000;
+        if (b.includes("above 100k")) return priceVal > 100000;
         return true;
       });
       if (!bMatch) return false;
@@ -211,11 +284,11 @@
     const filtered = PHONE_DATA.filter((phone) => {
       const textMatch =
         !q ||
-        phone.name.toLowerCase().includes(q) ||
-        phone.brand.toLowerCase().includes(q) ||
-        phone.chipsetText.toLowerCase().includes(q) ||
-        phone.camera.toLowerCase().includes(q) ||
-        phone.ptaStatus.toLowerCase().includes(q);
+        String(phone.name || "").toLowerCase().includes(q) ||
+        String(phone.brand || "").toLowerCase().includes(q) ||
+        String(phone.chipsetText || "").toLowerCase().includes(q) ||
+        String(phone.camera || "").toLowerCase().includes(q) ||
+        String(phone.ptaStatus || "").toLowerCase().includes(q);
       return (
         textMatch &&
         matchesViewTab(phone) &&
@@ -227,7 +300,7 @@
 
     if (filtered.length === 0) {
       container.innerHTML =
-        '<div style="padding:18px;border:1px solid #d5dde8;border-radius:10px;background:#ffffff;">' +
+        '<div style="grid-column:1/-1;padding:18px;border:1px solid #d5dde8;border-radius:12px;background:#ffffff;">' +
         "<strong>No matching phones found.</strong> Try switching tabs, resetting filters, or searching another model." +
         "</div>";
       return;
@@ -235,45 +308,143 @@
 
     container.innerHTML = filtered
       .map((p) => {
+        const badge = getPhoneBadge(p);
         const displayPrice =
           state.viewTab === "coming-soon" && !p.priceNum
             ? "Expected / Price TBA"
             : p.priceLabel || "Price on Verification";
 
+        const imgHtml = p.image
+          ? `<img src="${escapeAttr(p.image)}" alt="${escapeAttr(p.name)}" loading="lazy" onerror="this.outerHTML='<div class=\\'ms-card-img-fallback\\'>${escapeAttr(p.brand)}<span>Image Coming Soon</span></div>';" />`
+          : `<div class="ms-card-img-fallback">${escapeAttr(p.brand)}<span>${escapeAttr(p.name)}</span></div>`;
+
+        const shortSpecs = [
+          p.ramStorage || "Variant TBA",
+          p.chipsetText || "Chipset TBA",
+          p.camera || "Camera TBA",
+          p.battery || ""
+        ]
+          .filter(Boolean)
+          .join(" • ");
+
+        const detailUrl = `phone.html?model=${encodeURIComponent(p.id)}`;
+
         return (
-          '<article class="phone-result-card" style="border:1px solid #d5dde8;border-radius:10px;padding:14px;background:#ffffff;display:flex;flex-direction:column;gap:8px;">' +
-          '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">' +
-          '<h3 style="margin:0;font-size:16px;color:#0b1f3a;">' +
-          '<a href="phone.html?model=' +
-          encodeURIComponent(p.id) +
-          '" style="text-decoration:none;color:#0b1f3a;">' +
-          p.name +
-          "</a></h3>" +
-          '<span style="font-size:12px;font-weight:700;background:#e6eef8;color:#0b1f3a;padding:3px 8px;border-radius:999px;">' +
-          p.ptaStatus +
-          "</span></div>" +
-          '<div style="font-size:15px;font-weight:700;color:#0b1f3a;">' +
-          displayPrice +
-          "</div>" +
-          '<div style="font-size:13px;color:#3c5068;">' +
-          p.chipsetText +
-          " • " +
-          p.ramStorage +
-          " • " +
-          p.camera +
-          "</div>" +
-          '<div style="font-size:12px;color:#5a6e85;">Last verified: ' +
-          p.updated +
-          "</div>" +
-          '<div style="display:flex;gap:8px;margin-top:6px;flex-wrap:wrap;">' +
-          '<a href="phone.html?model=' +
-          encodeURIComponent(p.id) +
-          '" style="padding:6px 12px;border-radius:7px;background:#0b1f3a;color:#ffffff;text-decoration:none;font-size:12.5px;font-weight:600;">Specs &amp; Gallery</a>' +
-          '<a href="compare/index.html" style="padding:6px 12px;border-radius:7px;border:1px solid #0b1f3a;color:#0b1f3a;text-decoration:none;font-size:12.5px;font-weight:600;">Compare</a>' +
-          "</div></article>"
+          `<article class="ms-showcase-card">` +
+          `<span class="ms-status-badge ${badge.cssClass}">${badge.label}</span>` +
+          `<div class="ms-card-img-box"><a href="${detailUrl}" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;">${imgHtml}</a></div>` +
+          `<h3 class="ms-card-title"><a href="${detailUrl}">${escapeAttr(p.name)}</a></h3>` +
+          `<div class="ms-price-row">` +
+          `<span class="ms-card-price">${escapeAttr(displayPrice)}</span>` +
+          `<span class="ms-pta-tag">${escapeAttr(p.ptaStatus || "PTA Info")}</span>` +
+          `</div>` +
+          `<div class="ms-short-specs">${escapeAttr(shortSpecs)}</div>` +
+          `<div class="ms-card-actions">` +
+          `<a href="${detailUrl}" class="ms-btn-specs">View Specs &amp; Gallery</a>` +
+          `<a href="compare/index.html" class="ms-btn-compare">Compare</a>` +
+          `</div>` +
+          `</article>`
         );
       })
       .join("");
+  }
+
+  function renderPriceLists() {
+    const latestBody = document.getElementById("latestModelsPriceBody");
+    const comingSoonBody = document.getElementById("comingSoonPriceBody");
+
+    if (latestBody) {
+      const latestModels = PHONE_DATA.filter((p) => Boolean(p.isLatest) && !Boolean(p.isComingSoon)).slice(0, 10);
+      const sourceList = latestModels.length > 0 ? latestModels : PHONE_DATA.filter((p) => !Boolean(p.isComingSoon)).slice(0, 10);
+
+      if (sourceList.length === 0) {
+        latestBody.innerHTML = '<tr><td colspan="2">Verified models will appear here.</td></tr>';
+      } else {
+        latestBody.innerHTML = sourceList
+          .map((p) => {
+            const url = `phone.html?model=${encodeURIComponent(p.id)}`;
+            return (
+              `<tr>` +
+              `<td><a href="${url}">${escapeAttr(p.name)}</a></td>` +
+              `<td class="ms-list-price-val">${escapeAttr(p.priceLabel || "TBA")}</td>` +
+              `</tr>`
+            );
+          })
+          .join("");
+      }
+    }
+
+    if (comingSoonBody) {
+      const comingList = PHONE_DATA.filter(
+        (p) => Boolean(p.isComingSoon) || String(p.status || "").toLowerCase().includes("coming")
+      ).slice(0, 10);
+
+      if (comingList.length === 0) {
+        comingSoonBody.innerHTML = '<tr><td colspan="2">Upcoming models will appear here as verified.</td></tr>';
+      } else {
+        comingSoonBody.innerHTML = comingList
+          .map((p) => {
+            const url = `phone.html?model=${encodeURIComponent(p.id)}`;
+            const priceText = p.priceLabel || "Expected Price TBA";
+            return (
+              `<tr>` +
+              `<td><a href="${url}">${escapeAttr(p.name)}</a></td>` +
+              `<td class="ms-list-price-val">${escapeAttr(priceText)}</td>` +
+              `</tr>`
+            );
+          })
+          .join("");
+      }
+    }
+  }
+
+  function renderFallbackNewsWithPics() {
+    const newsContainer = document.getElementById("trendingNewsCards");
+    if (!newsContainer) return;
+
+    const sampleItems = [
+      {
+        title: "Latest Smartphone Launches & Pakistan Price Updates",
+        meta: "Mobile News • Dec 2026",
+        href: "updates.html",
+        badge: "MOBILE NEWS"
+      },
+      {
+        title: "PTA Tax, DIRBS Check & Used/Kit Phone Buying Tips",
+        meta: "PTA & IMEI Guide",
+        href: "pta-imei.html",
+        badge: "PTA GUIDE"
+      },
+      {
+        title: "Jazz, Zong, Ufone & Telenor SIM Codes + 4G APN Fix",
+        meta: "Network & SIM Hub",
+        href: "sim-packages.html",
+        badge: "SIM & APN"
+      },
+      {
+        title: "Fix Slow Charging, Phone Hang & Battery Drain Easily",
+        meta: "Troubleshooting Hub",
+        href: "troubleshooting.html",
+        badge: "TECH TIPS"
+      }
+    ];
+
+    setTimeout(() => {
+      if (newsContainer.children.length === 0) {
+        newsContainer.innerHTML = sampleItems
+          .map(
+            (item) =>
+              `<article class="ms-news-media-card">` +
+              `<div class="ms-news-media-thumb">${escapeAttr(item.badge)}</div>` +
+              `<div class="ms-news-media-body">` +
+              `<h3 class="ms-news-media-title"><a href="${item.href}">${escapeAttr(item.title)}</a></h3>` +
+              `<div class="ms-news-media-meta">${escapeAttr(item.meta)}</div>` +
+              `</div>` +
+              `</article>`
+          )
+          .join("");
+      }
+    }, 120);
   }
 
   function toggleDrawerPill(pill) {
@@ -334,6 +505,24 @@
   }
 
   function handleActionClick(e) {
+    const brandNavLink = e.target.closest("#navSearchByBrand");
+    if (brandNavLink) {
+      e.preventDefault();
+      bindDrawerPills();
+      setDrawerOpen(true);
+      return;
+    }
+
+    const keypadNavLink = e.target.closest("#navKeypadPhones");
+    if (keypadNavLink) {
+      e.preventDefault();
+      state.keypadOnly = !state.keypadOnly;
+      renderPhones();
+      const catEl = document.getElementById("catalogSection");
+      if (catEl) catEl.scrollIntoView({ behavior: "smooth" });
+      return;
+    }
+
     const viewTabBtn = e.target.closest("[data-view-tab]");
     if (viewTabBtn) {
       e.preventDefault();
@@ -407,8 +596,15 @@
 
       state.quickMaxPrice = null;
       state.quickTag = null;
+      state.keypadOnly = false;
 
       if (txt.includes("all")) {
+        pill.classList.add("active");
+      } else if (txt.includes("20k") || txt.includes("20,000")) {
+        state.quickMaxPrice = 20000;
+        pill.classList.add("active");
+      } else if (txt.includes("35k") || txt.includes("35,000")) {
+        state.quickMaxPrice = 35000;
         pill.classList.add("active");
       } else if (txt.includes("10,000")) {
         state.quickMaxPrice = 10000;
@@ -416,14 +612,20 @@
       } else if (txt.includes("15,000")) {
         state.quickMaxPrice = 15000;
         pill.classList.add("active");
-      } else if (txt.includes("30,000")) {
+      } else if (txt.includes("30k") || txt.includes("30,000")) {
         state.quickMaxPrice = 30000;
         pill.classList.add("active");
-      } else if (txt.includes("50,000")) {
+      } else if (txt.includes("50k") || txt.includes("50,000")) {
         state.quickMaxPrice = 50000;
         pill.classList.add("active");
-      } else if (txt.includes("100,000")) {
+      } else if (txt.includes("70k") || txt.includes("70,000")) {
+        state.quickMaxPrice = 70000;
+        pill.classList.add("active");
+      } else if (txt.includes("100k") || txt.includes("100,000")) {
         state.quickMaxPrice = 100000;
+        pill.classList.add("active");
+      } else if (txt.includes("flagship")) {
+        state.quickTag = "flagship";
         pill.classList.add("active");
       } else if (txt.includes("pta approved")) {
         state.quickTag = "pta";
@@ -516,6 +718,7 @@
       state.cameras.clear();
       state.quickMaxPrice = null;
       state.quickTag = null;
+      state.keypadOnly = false;
       state.viewTab = "prices";
       document.querySelectorAll("[data-view-tab]").forEach((btn) => {
         btn.classList.toggle("active", btn.getAttribute("data-view-tab") === "prices");
@@ -548,103 +751,7 @@
     document.addEventListener("click", handleActionClick);
 
     renderPhones();
+    renderPriceLists();
+    renderFallbackNewsWithPics();
   });
-})();
-(function () {
-  const phones = window.MOBILESCOPE_PHONES || [];
-  const grid = document.getElementById("phonesDisplayGrid");
-  const titleEl = document.getElementById("activeSectionTitle");
-  const countEl = document.getElementById("modelCountLabel");
-  const searchInput = document.getElementById("phoneSearch");
-  const tabButtons = document.querySelectorAll(".tab-btn");
-
-  let currentTab = "prices";
-  let searchText = "";
-
-  const tabTitles = {
-    "prices": "Samsung Mobile Prices in Pakistan",
-    "latest": "Latest Samsung Phones Price in Pakistan",
-    "coming-soon": "Coming Soon Samsung Phones Price in Pakistan"
-  };
-
-  function getFilteredPhones() {
-    const q = searchText.trim().toLowerCase();
-
-    return phones.filter((phone) => {
-      let matchesTab = true;
-      if (currentTab === "latest") {
-        matchesTab = Boolean(phone.isLatest);
-      } else if (currentTab === "coming-soon") {
-        matchesTab = Boolean(phone.isComingSoon);
-      }
-
-      const matchesSearch =
-        !q ||
-        phone.name.toLowerCase().includes(q) ||
-        phone.priceLabel.toLowerCase().includes(q);
-
-      return matchesTab && matchesSearch;
-    });
-  }
-
-  function renderDisplay() {
-    if (!grid) return;
-    const list = getFilteredPhones();
-
-    if (titleEl) {
-      titleEl.textContent = tabTitles[currentTab] || "Samsung Mobile Prices in Pakistan";
-    }
-    if (countEl) {
-      countEl.textContent = `${list.length} Models`;
-    }
-
-    if (!list.length) {
-      grid.innerHTML = `<div class="empty-state">Koi model nahi mila.</div>`;
-      return;
-    }
-
-    grid.innerHTML = list
-      .map((phone) => {
-        const imgMarkup = phone.image
-          ? `<img src="${phone.image}" alt="${phone.name}" loading="lazy" onerror="this.outerHTML='<div class=\\'wm-phone-placeholder\\'>${phone.brand}</div>';" />`
-          : `<div class="wm-phone-placeholder">${phone.brand}</div>`;
-
-        return `
-          <article class="wm-phone-card" data-model="${phone.name.replace(/"/g, "&quot;")}">
-            <div class="wm-phone-img-wrap">
-              ${imgMarkup}
-            </div>
-            <div class="wm-phone-name">${phone.name}</div>
-            <div class="wm-phone-price">${phone.priceLabel}</div>
-          </article>
-        `;
-      })
-      .join("");
-  }
-
-  tabButtons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      currentTab = btn.dataset.tab;
-      tabButtons.forEach((b) => b.classList.toggle("active", b === btn));
-      renderDisplay();
-    });
-  });
-
-  if (searchInput) {
-    searchInput.addEventListener("input", (e) => {
-      searchText = e.target.value;
-      renderDisplay();
-    });
-  }
-
-  if (grid) {
-    grid.addEventListener("click", (e) => {
-      const card = e.target.closest(".wm-phone-card");
-      if (!card) return;
-      const modelName = card.dataset.model;
-      console.log("Selected model:", modelName);
-    });
-  }
-
-  renderDisplay();
 })();
