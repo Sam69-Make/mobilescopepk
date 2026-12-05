@@ -24,7 +24,7 @@
     const style = document.createElement("style");
     style.id = "mobilescope-touch-fix";
     style.textContent =
-      ".pill, #applyFiltersBtn, #resetFiltersBtn {" +
+      ".pill, .ms-shortcut-chip, #applyFiltersBtn, #resetFiltersBtn {" +
       "  touch-action: manipulation;" +
       "  -webkit-tap-highlight-color: transparent;" +
       "  user-select: none;" +
@@ -639,6 +639,22 @@
   }
 
   function handleActionClick(e) {
+    const fakeCloneBtn = e.target.closest("#fakeCloneGuideBtn");
+    if (fakeCloneBtn) {
+      e.preventDefault();
+      const box = document.getElementById("fakeCloneGuideBox");
+      if (box) box.classList.toggle("open");
+      return;
+    }
+
+    const closeFakeCloneBtn = e.target.closest("#closeFakeCloneGuideBtn");
+    if (closeFakeCloneBtn) {
+      e.preventDefault();
+      const box = document.getElementById("fakeCloneGuideBox");
+      if (box) box.classList.remove("open");
+      return;
+    }
+
     const brandNavLink = e.target.closest("#navSearchByBrand");
     if (brandNavLink) {
       const box = document.getElementById("rightInlineFilters");
