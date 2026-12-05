@@ -10,7 +10,13 @@
     brands: new Set(),
     brackets: new Set(),
     processors: new Set(),
-    cameras: new Set()
+    cameras: new Set(),
+    wmNetwork: null,
+    wmPriceFilter: null,
+    wmRamFilter: null,
+    wmScreenFilter: null,
+    wmTypeFilter: null,
+    wmOsFilter: null
   };
 
   function injectMobileTouchStyles() {
@@ -18,57 +24,12 @@
     const style = document.createElement("style");
     style.id = "mobilescope-touch-fix";
     style.textContent =
-      ".pill, .filter-drawer button, .close-drawer, #applyFiltersBtn, #resetFiltersBtn {" +
+      ".pill, .ms-wm-list button, #applyFiltersBtn, #resetFiltersBtn {" +
       "  touch-action: manipulation;" +
       "  -webkit-tap-highlight-color: transparent;" +
       "  user-select: none;" +
-      "}" +
-      ".filter-drawer, .drawer-body {" +
-      "  -webkit-overflow-scrolling: touch;" +
       "}";
     document.head.appendChild(style);
-  }
-
-  function getDrawer() {
-    return (
-      document.getElementById("filterDrawer") ||
-      document.getElementById("advancedFilterDrawer") ||
-      document.querySelector(".filter-drawer, .filters-drawer, [data-filter-drawer]")
-    );
-  }
-
-  function getBackdrop() {
-    return (
-      document.getElementById("filterBackdrop") ||
-      document.querySelector(".filter-backdrop, .drawer-backdrop")
-    );
-  }
-
-  function isDrawerOpen() {
-    const drawer = getDrawer();
-    if (!drawer) return false;
-    return (
-      drawer.classList.contains("open") ||
-      drawer.classList.contains("active") ||
-      drawer.classList.contains("is-open") ||
-      drawer.getAttribute("aria-hidden") === "false"
-    );
-  }
-
-  function setDrawerOpen(isOpen) {
-    const drawer = getDrawer();
-    const backdrop = getBackdrop();
-    if (!drawer) return;
-
-    drawer.classList.toggle("open", isOpen);
-    drawer.classList.toggle("active", isOpen);
-    drawer.classList.toggle("is-open", isOpen);
-    drawer.setAttribute("aria-hidden", String(!isOpen));
-
-    if (backdrop) {
-      backdrop.classList.toggle("open", isOpen);
-      backdrop.classList.toggle("active", isOpen);
-    }
   }
 
   function extractMaxMp(cameraText) {
@@ -82,12 +43,25 @@
     return maxMp;
   }
 
+  function extractRamGb(ramText) {
+    const combined = String(ramText || "");
+    const match = combined.match(/(\d+)\s*GB/i);
+    if (!match) return 0;
+    return parseInt(match[1], 10) || 0;
+  }
+
+  function extractScreenInches(screenText) {
+    const match = String(screenText || "").match(/(\d+(?:\.\d+)?)\s*(?:inch|in|")/i);
+    if (!match) return 0;
+    return parseFloat(match[1]) || 0;
+  }
+
   function matchesCameraFilter(cameraText, reqFilter) {
     const camLower = String(cameraText || "").toLowerCase().trim();
     const reqLower = String(reqFilter || "").toLowerCase().trim();
     const phoneMp = extractMaxMp(cameraText);
 
-    if (reqLower === "without camera" || reqLower === "no camera") {
+    if (reqLower === "without camera" || reqLower === "no camera" || reqLower === "none") {
       return (
         phoneMp === 0 &&
         (camLower.includes("without camera") ||
@@ -133,6 +107,81 @@
       combined.includes("without camera") ||
       (Number(phone.priceNum || 0) > 0 && Number(phone.priceNum) <= 9500)
     );
+  }
+
+  function matchesWmFilters(phone) {
+    const pVal = Number(phone.priceNum || 0);
+    const allText = [
+      phone.name,
+      phone.brand,
+      phone.ramStorage,
+      phone.chipsetText,
+      phone.processor,
+      phone.camera,
+      phone.network,
+      phone.display,
+      phone.os,
+      phone.features
+    ]
+      .filter(Boolean)
+      .join(" ")
+      .toLowerCase();
+
+    if (state.wmNetwork === "5g") {
+      const has5g =
+        Boolean(phone.esim) ||
+        allText.includes("5g") ||
+        allText.includes("dimensity");
+      if (!has5g) return false;
+    } else if (state.wmNetwork === "4g") {
+      if (isKeypadPhone(phone) && !allText.includes("4g")) return false;
+    }
+
+    if (state.wmPriceFilter) {
+      const pf = state.wmPriceFilter;
+      if (pf.type === "min" && !(pVal >= pf.min)) return false;
+      if (pf.type === "max" && !(pVal > 0 && pVal <= pf.max)) return false;
+      if (pf.type === "range" && !(pVal >= pf.min && pVal <= pf.max)) return false;
+    }
+
+    if (state.wmRamFilter) {
+      const ramGb = extractRamGb(phone.ramStorage || allText);
+      if (state.wmRamFilter === "12gb+" && !(ramGb >= 12)) return false;
+      if (["2gb", "3gb", "4gb", "6gb", "8gb"].includes(state.wmRamFilter)) {
+        const target = parseInt(state.wmRamFilter, 10);
+        if (ramGb !== target) return false;
+      }
+    }
+
+    if (state.wmScreenFilter) {
+      const inch = extractScreenInches(phone.display || allText);
+      if (state.wmScreenFilter === "under-3" && !(inch > 0 && inch < 3)) return false;
+      if (state.wmScreenFilter === "3-4" && !(inch >= 3 && inch <= 4)) return false;
+      if (state.wmScreenFilter === "4.1-4.9" && !(inch >= 4.1 && inch <= 4.9)) return false;
+      if (state.wmScreenFilter === "5-6.9" && !(inch >= 5 && inch <= 6.9)) return false;
+      if (state.wmScreenFilter === "7-8.9" && !(inch >= 7 && inch <= 8.9)) return false;
+    }
+
+    if (state.wmTypeFilter) {
+      const tf = state.wmTypeFilter;
+      if (tf === "camera" && extractMaxMp(phone.camera) === 0) return false;
+      if (tf === "video" && !allText.includes("video") && extractMaxMp(phone.camera) === 0) return false;
+      if (tf === "bluetooth" && !allText.includes("bluetooth") && isKeypadPhone(phone)) return false;
+      if (tf === "dual-sim" && !allText.includes("dual") && !allText.includes("sim")) return false;
+      if (tf === "wlan" && !allText.includes("wi-fi") && !allText.includes("wifi") && !allText.includes("wlan")) return false;
+      if (tf === "mp3" && !allText.includes("mp3") && isKeypadPhone(phone)) return false;
+      if (tf === "fm" && !allText.includes("fm")) return false;
+      if (tf === "sd" && !allText.includes("card") && !allText.includes("sd")) return false;
+    }
+
+    if (state.wmOsFilter) {
+      const osf = state.wmOsFilter;
+      if (osf === "feature" && !isKeypadPhone(phone)) return false;
+      if (osf === "windows" && !allText.includes("windows")) return false;
+      if (osf === "android" && (isKeypadPhone(phone) || allText.includes("iphone") || allText.includes("ios"))) return false;
+    }
+
+    return true;
   }
 
   function getPhoneBadge(phone) {
@@ -273,7 +322,7 @@
       const cMatch = Array.from(state.cameras).some((req) => matchesCameraFilter(phone.camera, req));
       if (!cMatch) return false;
     }
-    return true;
+    return matchesWmFilters(phone);
   }
 
   function renderPhones() {
@@ -449,67 +498,41 @@
 
   function toggleDrawerPill(pill) {
     if (!pill) return;
-    const now = Date.now();
-    const lastToggle = Number(pill.dataset.lastToggle || 0);
-    if (now - lastToggle < 250) return;
-    pill.dataset.lastToggle = String(now);
     pill.classList.toggle("active");
   }
 
   function bindDrawerPills() {
-    const drawer = getDrawer();
+    const drawer = document.getElementById("filterDrawer");
     if (!drawer) return;
 
     drawer.querySelectorAll(".pill").forEach((pill) => {
       if (pill.dataset.boundToggle === "1") return;
       pill.dataset.boundToggle = "1";
-
-      let startX = 0;
-      let startY = 0;
-      let moved = false;
-
-      pill.addEventListener(
-        "touchstart",
-        function (e) {
-          if (!e.touches || !e.touches[0]) return;
-          startX = e.touches[0].clientX;
-          startY = e.touches[0].clientY;
-          moved = false;
-        },
-        { passive: true }
-      );
-
-      pill.addEventListener(
-        "touchmove",
-        function (e) {
-          if (!e.touches || !e.touches[0]) return;
-          const dx = Math.abs(e.touches[0].clientX - startX);
-          const dy = Math.abs(e.touches[0].clientY - startY);
-          if (dx > 10 || dy > 10) moved = true;
-        },
-        { passive: true }
-      );
-
-      pill.addEventListener("touchend", function (e) {
-        if (moved) return;
-        e.preventDefault();
-        toggleDrawerPill(pill);
-      });
-
       pill.addEventListener("click", function (e) {
         e.preventDefault();
-        e.stopPropagation();
         toggleDrawerPill(pill);
       });
     });
   }
 
+  function scrollToCatalog() {
+    const catEl = document.getElementById("catalogSection");
+    if (catEl) catEl.scrollIntoView({ behavior: "smooth" });
+  }
+
   function handleActionClick(e) {
     const brandNavLink = e.target.closest("#navSearchByBrand");
     if (brandNavLink) {
+      const box = document.getElementById("rightInlineFilters");
+      if (box) box.scrollIntoView({ behavior: "smooth" });
+      return;
+    }
+
+    const openBtn = e.target.closest("#openFilterBtn, #advancedFiltersBtn");
+    if (openBtn) {
       e.preventDefault();
-      bindDrawerPills();
-      setDrawerOpen(true);
+      const box = document.getElementById("rightInlineFilters");
+      if (box) box.scrollIntoView({ behavior: "smooth" });
       return;
     }
 
@@ -518,8 +541,47 @@
       e.preventDefault();
       state.keypadOnly = !state.keypadOnly;
       renderPhones();
-      const catEl = document.getElementById("catalogSection");
-      if (catEl) catEl.scrollIntoView({ behavior: "smooth" });
+      scrollToCatalog();
+      return;
+    }
+
+    const wmBtn = e.target.closest(".ms-wm-list button");
+    if (wmBtn) {
+      e.preventDefault();
+      if (wmBtn.hasAttribute("data-wm-network")) {
+        state.wmNetwork = wmBtn.getAttribute("data-wm-network");
+      } else if (wmBtn.hasAttribute("data-wm-brand")) {
+        const br = wmBtn.getAttribute("data-wm-brand");
+        state.brands.clear();
+        if (br) state.brands.add(br);
+      } else if (wmBtn.hasAttribute("data-wm-price-all")) {
+        state.wmPriceFilter = null;
+        state.quickMaxPrice = null;
+      } else if (wmBtn.hasAttribute("data-wm-price-min")) {
+        state.wmPriceFilter = { type: "min", min: Number(wmBtn.getAttribute("data-wm-price-min")) };
+      } else if (wmBtn.hasAttribute("data-wm-price-max")) {
+        state.wmPriceFilter = { type: "max", max: Number(wmBtn.getAttribute("data-wm-price-max")) };
+      } else if (wmBtn.hasAttribute("data-wm-price-range")) {
+        const parts = String(wmBtn.getAttribute("data-wm-price-range")).split("-");
+        state.wmPriceFilter = { type: "range", min: Number(parts[0]), max: Number(parts[1]) };
+      } else if (wmBtn.hasAttribute("data-wm-ram")) {
+        state.wmRamFilter = wmBtn.getAttribute("data-wm-ram");
+      } else if (wmBtn.hasAttribute("data-wm-screen")) {
+        state.wmScreenFilter = wmBtn.getAttribute("data-wm-screen");
+      } else if (wmBtn.hasAttribute("data-wm-cam")) {
+        const cVal = wmBtn.getAttribute("data-wm-cam");
+        state.cameras.clear();
+        if (cVal === "vga") state.cameras.add("vga");
+        else if (cVal === "none") state.cameras.add("without camera");
+        else if (cVal) state.cameras.add(cVal);
+      } else if (wmBtn.hasAttribute("data-wm-type")) {
+        state.wmTypeFilter = wmBtn.getAttribute("data-wm-type");
+      } else if (wmBtn.hasAttribute("data-wm-os")) {
+        const osVal = wmBtn.getAttribute("data-wm-os");
+        state.wmOsFilter = osVal === "all" ? null : osVal;
+      }
+      renderPhones();
+      scrollToCatalog();
       return;
     }
 
@@ -537,59 +599,12 @@
       return;
     }
 
-    const backdrop = getBackdrop();
-    if (backdrop && e.target === backdrop) {
-      setDrawerOpen(false);
-      return;
-    }
-
-    const closeTrigger = e.target.closest(
-      "#closeFilterBtn, [data-close-filters], .close-drawer, button, a"
-    );
-    if (closeTrigger) {
-      const txt = (closeTrigger.textContent || "").trim().toLowerCase();
-      const isCloseBtn =
-        closeTrigger.id === "closeFilterBtn" ||
-        closeTrigger.hasAttribute("data-close-filters") ||
-        closeTrigger.classList.contains("close-drawer") ||
-        txt === "close" ||
-        txt === "×" ||
-        txt === "&times;";
-
-      if (isCloseBtn) {
-        e.preventDefault();
-        e.stopPropagation();
-        setDrawerOpen(false);
-        return;
-      }
-    }
-
-    const openTrigger = e.target.closest(
-      "#openFilterBtn, #advancedFiltersBtn, [data-open-filters], button, a"
-    );
-    if (openTrigger) {
-      const txt = (openTrigger.textContent || "").trim().toLowerCase();
-      const isFilterToggle =
-        openTrigger.id === "openFilterBtn" ||
-        openTrigger.id === "advancedFiltersBtn" ||
-        openTrigger.hasAttribute("data-open-filters") ||
-        txt.includes("advanced filter") ||
-        txt === "filters";
-
-      if (isFilterToggle) {
-        e.preventDefault();
-        bindDrawerPills();
-        setDrawerOpen(!isDrawerOpen());
-        return;
-      }
-    }
-
     const pill = e.target.closest(".pill");
-    if (pill && !pill.closest("#filterDrawer, .filter-drawer, .filters-drawer")) {
+    if (pill && !pill.closest("#filterDrawer")) {
       e.preventDefault();
       const txt = (pill.textContent || "").toLowerCase();
       document.querySelectorAll("button.pill, a.pill").forEach((el) => {
-        if (!el.closest("#filterDrawer, .filter-drawer, .filters-drawer") && !el.hasAttribute("data-view-tab")) {
+        if (!el.closest("#filterDrawer") && !el.hasAttribute("data-view-tab")) {
           el.classList.remove("active");
         }
       });
@@ -642,76 +657,72 @@
       return;
     }
 
-    const applyBtn = e.target.closest("#applyFiltersBtn, button");
-    if (applyBtn && (applyBtn.textContent || "").trim().toLowerCase() === "apply filters") {
+    const applyBtn = e.target.closest("#applyFiltersBtn");
+    if (applyBtn) {
       e.preventDefault();
       state.brands.clear();
       state.brackets.clear();
       state.processors.clear();
       state.cameras.clear();
 
-      document
-        .querySelectorAll("#filterDrawer .pill.active, .filter-drawer .pill.active, .filters-drawer .pill.active")
-        .forEach((activePill) => {
-          const val = (activePill.textContent || "").trim().toLowerCase();
-          if (
-            [
-              "samsung",
-              "vivo",
-              "tecno",
-              "nokia",
-              "vgotel",
-              "apple",
-              "oppo",
-              "itel",
-              "sony",
-              "qmobile",
-              "google",
-              "realme",
-              "sparx",
-              "zte",
-              "xiaomi",
-              "infinix",
-              "oneplus",
-              "honor",
-              "dcode",
-              "huawei",
-              "motorola",
-              "nothing"
-            ].includes(val)
-          ) {
-            state.brands.add(val);
-          } else if (
-            val.includes("10k") ||
-            val.includes("15k") ||
-            val.includes("30k") ||
-            val.includes("50k") ||
-            val.includes("100k")
-          ) {
-            state.brackets.add(val);
-          } else if (
-            val.includes("mp") ||
-            val.includes("vga") ||
-            val.includes("without camera") ||
-            val.includes("no camera")
-          ) {
-            state.cameras.add(val);
-          } else if (val) {
-            state.processors.add(val);
-          }
-        });
+      document.querySelectorAll("#filterDrawer .pill.active").forEach((activePill) => {
+        const val = (activePill.textContent || "").trim().toLowerCase();
+        if (
+          [
+            "samsung",
+            "vivo",
+            "tecno",
+            "nokia",
+            "vgotel",
+            "apple",
+            "oppo",
+            "itel",
+            "sony",
+            "qmobile",
+            "google",
+            "realme",
+            "sparx",
+            "zte",
+            "xiaomi",
+            "infinix",
+            "oneplus",
+            "honor",
+            "dcode",
+            "huawei",
+            "motorola",
+            "nothing"
+          ].includes(val)
+        ) {
+          state.brands.add(val);
+        } else if (
+          val.includes("10k") ||
+          val.includes("15k") ||
+          val.includes("30k") ||
+          val.includes("50k") ||
+          val.includes("100k")
+        ) {
+          state.brackets.add(val);
+        } else if (
+          val.includes("mp") ||
+          val.includes("vga") ||
+          val.includes("without camera") ||
+          val.includes("no camera")
+        ) {
+          state.cameras.add(val);
+        } else if (val) {
+          state.processors.add(val);
+        }
+      });
 
       renderPhones();
-      setDrawerOpen(false);
+      scrollToCatalog();
       return;
     }
 
-    const resetBtn = e.target.closest("#resetFiltersBtn, button");
-    if (resetBtn && (resetBtn.textContent || "").trim().toLowerCase() === "reset") {
+    const resetBtn = e.target.closest("#resetFiltersBtn");
+    if (resetBtn) {
       e.preventDefault();
-      document
-        .querySelectorAll("#filterDrawer .pill.active, .filter-drawer .pill.active, .filters-drawer .pill.active")
-        .forEach((el) => el.classList.remove("active"));
+      document.querySelectorAll("#filterDrawer .pill.active").forEach((el) => el.classList.remove("active"));
       state.brands.clear();
       state.brackets.clear();
       state.processors.clear();
@@ -719,6 +730,12 @@
       state.quickMaxPrice = null;
       state.quickTag = null;
       state.keypadOnly = false;
+      state.wmNetwork = null;
+      state.wmPriceFilter = null;
+      state.wmRamFilter = null;
+      state.wmScreenFilter = null;
+      state.wmTypeFilter = null;
+      state.wmOsFilter = null;
       state.viewTab = "prices";
       document.querySelectorAll("[data-view-tab]").forEach((btn) => {
         btn.classList.toggle("active", btn.getAttribute("data-view-tab") === "prices");
@@ -741,12 +758,6 @@
         renderPhones();
       });
     }
-
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") {
-        setDrawerOpen(false);
-      }
-    });
 
     document.addEventListener("click", handleActionClick);
 
