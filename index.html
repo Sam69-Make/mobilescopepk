@@ -142,7 +142,8 @@
 
     .ms-mobile-tools-toggle-wrap,
     .ms-mobile-drawer-backdrop,
-    .ms-mobile-drawer-close {
+    .ms-mobile-drawer-close,
+    .ms-mobile-price-rows {
       display: none;
     }
 
@@ -398,7 +399,6 @@
       transform: translateY(-1px);
     }
 
-    /* Decent Catchy Palette Variations for Right Panel Groups */
     .ms-group-brand .pill {
       background: #eff6ff;
       color: #1e3a8a;
@@ -769,8 +769,57 @@
       color: #047857;
     }
 
+    /* Genuine Video Reviews Banner/Section Before Mobile & Tech News */
+    .ms-video-reviews-section {
+      margin-top: 26px;
+      background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
+      border: 1px solid var(--ms-border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+    }
+
+    .ms-video-reviews-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: linear-gradient(90deg, #0c1f3d 0%, #1d4ed8 100%);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-top: 10px;
+    }
+
+    .ms-video-reviews-banner-text strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 2px;
+    }
+
+    .ms-video-reviews-banner-text span {
+      font-size: 12px;
+      color: #dbeafe;
+    }
+
+    .ms-video-reviews-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffffff;
+      color: #0c1d37;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 7px 12px;
+      border-radius: 9px;
+      white-space: nowrap;
+    }
+
     .ms-tech-news-section {
-      margin-top: 28px;
+      margin-top: 22px;
       background: #ffffff;
       border: 1px solid var(--ms-border);
       border-radius: 16px;
@@ -852,7 +901,7 @@
       color: #64748b;
     }
 
-    /* Dedicated Mobile Layout: Horizontal Phone Rows + Slide-Out Filter Drawer (Laptop/PC > 900px Unchanged) */
+    /* Dedicated Mobile Layout: Multiple Price Range Rows + Slide-Out Filter Drawer (Laptop/PC > 900px Unchanged) */
     @media (max-width: 900px) {
       .site-header {
         position: static !important;
@@ -987,7 +1036,7 @@
         line-height: 1.3 !important;
       }
 
-      /* Swipeable Horizontal Line of ~3 Cards per View on Mobile (Not 1-by-1 Vertical Scroll) */
+      /* Swipeable Horizontal Line of ~3 Cards per Row on Mobile */
       .phone-cards-grid {
         display: flex !important;
         flex-direction: row !important;
@@ -996,7 +1045,7 @@
         -webkit-overflow-scrolling: touch;
         scroll-snap-type: x proximity;
         gap: 8px !important;
-        padding-bottom: 8px !important;
+        padding-bottom: 6px !important;
       }
 
       .phone-cards-grid .ms-showcase-card {
@@ -1007,6 +1056,53 @@
         padding: 8px !important;
         border-radius: 11px !important;
         gap: 5px !important;
+      }
+
+      /* Multiple Price-Range Rows Below Main Catalog on Mobile */
+      .ms-mobile-price-rows {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 14px !important;
+        margin-top: 14px !important;
+      }
+
+      .ms-price-band-block {
+        background: #ffffff;
+        border: 1px solid var(--ms-border);
+        border-radius: 13px;
+        padding: 10px;
+        box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+      }
+
+      .ms-price-band-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 8px;
+        padding-bottom: 5px;
+        border-bottom: 1px solid #e2e8f0;
+      }
+
+      .ms-price-band-header h3 {
+        margin: 0;
+        font-size: 13.5px;
+        font-weight: 800;
+        color: var(--ms-navy);
+      }
+
+      .ms-price-band-header span {
+        font-size: 10.5px;
+        font-weight: 700;
+        color: #1d4ed8;
+        background: #eff6ff;
+        padding: 2px 7px;
+        border-radius: 999px;
+      }
+
+      .ms-band-empty-note {
+        font-size: 11.5px;
+        color: #64748b;
+        padding: 6px 2px;
       }
 
       .ms-status-badge {
@@ -1254,6 +1350,9 @@
             <p>Har phone card par sirf verified PKR price, last updated date, RAM/storage variant, PTA status, aur detail page link dikhaya jayega.</p>
           </div>
         </div>
+
+        <!-- Mobile-only Multiple Price-Range Horizontal Rows -->
+        <div class="ms-mobile-price-rows" id="msMobilePriceRows" aria-label="Mobiles by Price Range on Mobile"></div>
       </section>
 
       <!-- Right Column: Merged MobileScopePk Filter Panel -->
@@ -1550,6 +1649,21 @@
       </div>
     </section>
 
+    <!-- Genuine Video Reviews Section Before Mobile & Tech News -->
+    <section class="ms-video-reviews-section" id="genuineVideoReviewsSection" aria-label="Genuine Video Reviews">
+      <div class="section-heading-row">
+        <h2>Genuine Video Reviews</h2>
+        <a href="updates.html#reviews" class="section-link">All Reviews &rarr;</a>
+      </div>
+      <div class="ms-video-reviews-banner">
+        <div class="ms-video-reviews-banner-text">
+          <strong>Genuine Video Reviews Hub</strong>
+          <span>Hands-on camera, performance, battery &amp; PTA buying feedback for Pakistan users.</span>
+        </div>
+        <a href="updates.html#reviews" class="ms-video-reviews-cta">Watch Video Reviews &rarr;</a>
+      </div>
+    </section>
+
     <section class="ms-tech-news-section" id="trendingNewsSection" aria-label="Mobile and Tech News with Pictures">
       <div class="section-heading-row">
         <h2>Mobile &amp; Tech News</h2>
@@ -1617,6 +1731,77 @@
         applyBtn.addEventListener("click", function () {
           if (window.innerWidth <= 900) closeMobileDrawer();
         });
+      }
+
+      // Build Multiple Price-Range Horizontal Rows on Mobile From Rendered Cards
+      const bands = [
+        { title: "Rs. 100,000 & Above", tag: "100k+", min: 100000, max: Infinity },
+        { title: "Rs. 55,000 to 100,000", tag: "55k - 100k", min: 55000, max: 99999 },
+        { title: "Rs. 35,000 to 55,000", tag: "35k - 55k", min: 35000, max: 54999 },
+        { title: "Rs. 25,000 to 35,000", tag: "25k - 35k", min: 25000, max: 34999 },
+        { title: "Under Rs. 25,000", tag: "Under 25k", min: 0, max: 24999 }
+      ];
+
+      function parseCardPrice(card) {
+        const priceEl = card.querySelector(".ms-card-price");
+        if (!priceEl) return NaN;
+        const digits = (priceEl.textContent || "").replace(/[^0-9]/g, "");
+        return digits ? parseInt(digits, 10) : NaN;
+      }
+
+      function renderMobilePriceRows() {
+        const container = document.getElementById("msMobilePriceRows");
+        const sourceGrid = document.getElementById("verifiedPhoneCards");
+        if (!container || !sourceGrid) return;
+
+        const cards = Array.from(sourceGrid.querySelectorAll(".ms-showcase-card"));
+        if (!cards.length) {
+          container.innerHTML = "";
+          return;
+        }
+
+        container.innerHTML = "";
+        bands.forEach(function (band) {
+          const matched = cards.filter(function (c) {
+            const p = parseCardPrice(c);
+            return !Number.isNaN(p) && p >= band.min && p <= band.max;
+          });
+
+          const block = document.createElement("div");
+          block.className = "ms-price-band-block";
+
+          const header = document.createElement("div");
+          header.className = "ms-price-band-header";
+          header.innerHTML = "<h3>" + band.title + "</h3><span>" + band.tag + "</span>";
+          block.appendChild(header);
+
+          const row = document.createElement("div");
+          row.className = "phone-cards-grid";
+
+          if (matched.length) {
+            matched.forEach(function (card) {
+              row.appendChild(card.cloneNode(true));
+            });
+            block.appendChild(row);
+          } else {
+            const note = document.createElement("div");
+            note.className = "ms-band-empty-note";
+            note.textContent = "Is price range mein abhi koi verified phone card shamil nahi hai.";
+            block.appendChild(note);
+          }
+
+          container.appendChild(block);
+        });
+      }
+
+      const targetGrid = document.getElementById("verifiedPhoneCards");
+      if (targetGrid) {
+        const observer = new MutationObserver(function () {
+          renderMobilePriceRows();
+        });
+        observer.observe(targetGrid, { childList: true, subtree: false });
+        setTimeout(renderMobilePriceRows, 300);
+        setTimeout(renderMobilePriceRows, 1000);
       }
     })();
   </script>
