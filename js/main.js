@@ -24,7 +24,7 @@
     const style = document.createElement("style");
     style.id = "mobilescope-touch-fix";
     style.textContent =
-      ".pill, .ms-wm-list button, #applyFiltersBtn, #resetFiltersBtn {" +
+      ".pill, #applyFiltersBtn, #resetFiltersBtn {" +
       "  touch-action: manipulation;" +
       "  -webkit-tap-highlight-color: transparent;" +
       "  user-select: none;" +
@@ -61,7 +61,11 @@
     const reqLower = String(reqFilter || "").toLowerCase().trim();
     const phoneMp = extractMaxMp(cameraText);
 
-    if (reqLower === "without camera" || reqLower === "no camera" || reqLower === "none") {
+    if (
+      reqLower === "without camera" ||
+      reqLower === "no camera" ||
+      reqLower === "none"
+    ) {
       return (
         phoneMp === 0 &&
         (camLower.includes("without camera") ||
@@ -520,6 +524,120 @@
     if (catEl) catEl.scrollIntoView({ behavior: "smooth" });
   }
 
+  function syncStateFromActiveDrawerPills() {
+    state.brands.clear();
+    state.brackets.clear();
+    state.processors.clear();
+    state.cameras.clear();
+    state.wmNetwork = null;
+    state.wmPriceFilter = null;
+    state.wmRamFilter = null;
+    state.wmScreenFilter = null;
+    state.wmTypeFilter = null;
+    state.wmOsFilter = null;
+
+    document.querySelectorAll("#filterDrawer .pill.active").forEach((activePill) => {
+      if (activePill.hasAttribute("data-wm-network")) {
+        state.wmNetwork = activePill.getAttribute("data-wm-network");
+        return;
+      }
+      if (activePill.hasAttribute("data-wm-price-all")) {
+        state.wmPriceFilter = null;
+        state.quickMaxPrice = null;
+        return;
+      }
+      if (activePill.hasAttribute("data-wm-price-min")) {
+        state.wmPriceFilter = { type: "min", min: Number(activePill.getAttribute("data-wm-price-min")) };
+        return;
+      }
+      if (activePill.hasAttribute("data-wm-price-max")) {
+        state.wmPriceFilter = { type: "max", max: Number(activePill.getAttribute("data-wm-price-max")) };
+        return;
+      }
+      if (activePill.hasAttribute("data-wm-price-range")) {
+        const parts = String(activePill.getAttribute("data-wm-price-range")).split("-");
+        state.wmPriceFilter = { type: "range", min: Number(parts[0]), max: Number(parts[1]) };
+        return;
+      }
+      if (activePill.hasAttribute("data-wm-ram")) {
+        state.wmRamFilter = activePill.getAttribute("data-wm-ram");
+        return;
+      }
+      if (activePill.hasAttribute("data-wm-screen")) {
+        state.wmScreenFilter = activePill.getAttribute("data-wm-screen");
+        return;
+      }
+      if (activePill.hasAttribute("data-wm-cam")) {
+        const cVal = activePill.getAttribute("data-wm-cam");
+        if (cVal === "vga") state.cameras.add("vga");
+        else if (cVal === "none") state.cameras.add("without camera");
+        else if (cVal) state.cameras.add(cVal);
+        return;
+      }
+      if (activePill.hasAttribute("data-wm-type")) {
+        state.wmTypeFilter = activePill.getAttribute("data-wm-type");
+        return;
+      }
+      if (activePill.hasAttribute("data-wm-os")) {
+        const osVal = activePill.getAttribute("data-wm-os");
+        state.wmOsFilter = osVal === "all" ? null : osVal;
+        return;
+      }
+
+      const val = (activePill.textContent || "").trim().toLowerCase();
+      if (
+        [
+          "samsung",
+          "vivo",
+          "tecno",
+          "nokia",
+          "vgotel",
+          "apple",
+          "oppo",
+          "itel",
+          "sony",
+          "qmobile",
+          "google",
+          "realme",
+          "sparx",
+          "zte",
+          "xiaomi",
+          "infinix",
+          "oneplus",
+          "honor",
+          "dcode",
+          "huawei",
+          "lenovo",
+          "nothing",
+          "telenor",
+          "alcatel",
+          "htc",
+          "gright",
+          "g'five"
+        ].includes(val)
+      ) {
+        state.brands.add(val);
+      } else if (
+        val.includes("10k") ||
+        val.includes("15k") ||
+        val.includes("30k") ||
+        val.includes("50k") ||
+        val.includes("100k")
+      ) {
+        state.brackets.add(val);
+      } else if (
+        val.includes("mp") ||
+        val.includes("vga") ||
+        val.includes("without camera") ||
+        val.includes("no camera")
+      ) {
+        state.cameras.add(val);
+      } else if (val) {
+        state.processors.add(val);
+      }
+    });
+  }
+
   function handleActionClick(e) {
     const brandNavLink = e.target.closest("#navSearchByBrand");
     if (brandNavLink) {
@@ -540,46 +658,6 @@
     if (keypadNavLink) {
       e.preventDefault();
       state.keypadOnly = !state.keypadOnly;
-      renderPhones();
-      scrollToCatalog();
-      return;
-    }
-
-    const wmBtn = e.target.closest(".ms-wm-list button");
-    if (wmBtn) {
-      e.preventDefault();
-      if (wmBtn.hasAttribute("data-wm-network")) {
-        state.wmNetwork = wmBtn.getAttribute("data-wm-network");
-      } else if (wmBtn.hasAttribute("data-wm-brand")) {
-        const br = wmBtn.getAttribute("data-wm-brand");
-        state.brands.clear();
-        if (br) state.brands.add(br);
-      } else if (wmBtn.hasAttribute("data-wm-price-all")) {
-        state.wmPriceFilter = null;
-        state.quickMaxPrice = null;
-      } else if (wmBtn.hasAttribute("data-wm-price-min")) {
-        state.wmPriceFilter = { type: "min", min: Number(wmBtn.getAttribute("data-wm-price-min")) };
-      } else if (wmBtn.hasAttribute("data-wm-price-max")) {
-        state.wmPriceFilter = { type: "max", max: Number(wmBtn.getAttribute("data-wm-price-max")) };
-      } else if (wmBtn.hasAttribute("data-wm-price-range")) {
-        const parts = String(wmBtn.getAttribute("data-wm-price-range")).split("-");
-        state.wmPriceFilter = { type: "range", min: Number(parts[0]), max: Number(parts[1]) };
-      } else if (wmBtn.hasAttribute("data-wm-ram")) {
-        state.wmRamFilter = wmBtn.getAttribute("data-wm-ram");
-      } else if (wmBtn.hasAttribute("data-wm-screen")) {
-        state.wmScreenFilter = wmBtn.getAttribute("data-wm-screen");
-      } else if (wmBtn.hasAttribute("data-wm-cam")) {
-        const cVal = wmBtn.getAttribute("data-wm-cam");
-        state.cameras.clear();
-        if (cVal === "vga") state.cameras.add("vga");
-        else if (cVal === "none") state.cameras.add("without camera");
-        else if (cVal) state.cameras.add(cVal);
-      } else if (wmBtn.hasAttribute("data-wm-type")) {
-        state.wmTypeFilter = wmBtn.getAttribute("data-wm-type");
-      } else if (wmBtn.hasAttribute("data-wm-os")) {
-        const osVal = wmBtn.getAttribute("data-wm-os");
-        state.wmOsFilter = osVal === "all" ? null : osVal;
-      }
       renderPhones();
       scrollToCatalog();
       return;
@@ -660,60 +738,7 @@
     const applyBtn = e.target.closest("#applyFiltersBtn");
     if (applyBtn) {
       e.preventDefault();
-      state.brands.clear();
-      state.brackets.clear();
-      state.processors.clear();
-      state.cameras.clear();
-
-      document.querySelectorAll("#filterDrawer .pill.active").forEach((activePill) => {
-        const val = (activePill.textContent || "").trim().toLowerCase();
-        if (
-          [
-            "samsung",
-            "vivo",
-            "tecno",
-            "nokia",
-            "vgotel",
-            "apple",
-            "oppo",
-            "itel",
-            "sony",
-            "qmobile",
-            "google",
-            "realme",
-            "sparx",
-            "zte",
-            "xiaomi",
-            "infinix",
-            "oneplus",
-            "honor",
-            "dcode",
-            "huawei",
-            "motorola",
-            "nothing"
-          ].includes(val)
-        ) {
-          state.brands.add(val);
-        } else if (
-          val.includes("10k") ||
-          val.includes("15k") ||
-          val.includes("30k") ||
-          val.includes("50k") ||
-          val.includes("100k")
-        ) {
-          state.brackets.add(val);
-        } else if (
-          val.includes("mp") ||
-          val.includes("vga") ||
-          val.includes("without camera") ||
-          val.includes("no camera")
-        ) {
-          state.cameras.add(val);
-        } else if (val) {
-          state.processors.add(val);
-        }
-      });
-
+      syncStateFromActiveDrawerPills();
       renderPhones();
       scrollToCatalog();
       return;
