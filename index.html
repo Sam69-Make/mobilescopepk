@@ -115,11 +115,11 @@
       box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
     }
 
-    /* 3-Column Layout: Left Stacked Hubs+Tools, Center Catalog, Right Unified MobileScopePk Filter Hub */
+    /* Compact Sidebars + Wider Center Catalog for Bigger Cards & Clearer Specs */
     .ms-main-workspace {
       display: grid;
-      grid-template-columns: 215px minmax(0, 1fr) 265px;
-      gap: 16px;
+      grid-template-columns: 190px minmax(0, 1fr) 232px;
+      gap: 14px;
       align-items: start;
       margin-top: 22px;
     }
@@ -133,39 +133,39 @@
     .ms-stacked-sidebar {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
 
     .ms-side-group {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
 
     .ms-side-banner {
       background: #ffffff;
       border: 1px solid var(--ms-border);
-      border-radius: 14px;
-      padding: 12px;
-      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.05);
+      border-radius: 12px;
+      padding: 10px 11px;
+      box-shadow: 0 5px 14px rgba(15, 23, 42, 0.04);
       transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
     }
 
     .ms-side-banner:hover {
       transform: translateY(-2px);
       border-color: #60a5fa;
-      box-shadow: 0 10px 22px rgba(37, 99, 235, 0.1);
+      box-shadow: 0 10px 20px rgba(37, 99, 235, 0.1);
     }
 
     .ms-side-tag {
       display: inline-block;
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.4px;
-      padding: 3px 8px;
+      padding: 2px 7px;
       border-radius: 999px;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
       color: #ffffff;
     }
 
@@ -186,11 +186,11 @@
     }
 
     .ms-side-title {
-      margin: 0 0 4px;
-      font-size: 13.5px;
+      margin: 0 0 3px;
+      font-size: 13px;
       font-weight: 700;
       color: var(--ms-navy);
-      line-height: 1.3;
+      line-height: 1.25;
     }
 
     .ms-side-title a {
@@ -205,23 +205,23 @@
 
     .ms-side-desc {
       margin: 0;
-      font-size: 11.5px;
+      font-size: 11px;
       color: #475569;
-      line-height: 1.4;
+      line-height: 1.38;
     }
 
-    /* Unified Right Sidebar in MobileScopePk Design */
+    /* Compact Right Sidebar with Decent Catchy Colors & Brand Logos */
     .ms-right-sidebar {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
 
     .ms-inline-filters-box {
       background: #ffffff;
       border: 1px solid var(--ms-border);
       border-radius: 14px;
-      padding: 13px;
+      padding: 11px;
       box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
     }
 
@@ -229,13 +229,13 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 10px;
-      padding-bottom: 8px;
+      margin-bottom: 8px;
+      padding-bottom: 6px;
       border-bottom: 1px solid #e2e8f0;
     }
 
     .ms-inline-filters-header strong {
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 800;
       color: var(--ms-navy);
     }
@@ -243,46 +243,66 @@
     .ms-inline-shortcuts {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 12px;
-      padding-bottom: 10px;
+      gap: 5px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
       border-bottom: 1px solid #e2e8f0;
     }
 
     .ms-shortcut-chip {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
-      padding: 4px 8px;
+      padding: 4px 7px;
       border-radius: 8px;
-      background: #eff6ff;
-      color: #1d4ed8;
-      border: 1px solid #bfdbfe;
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1px solid #bae6fd;
       text-decoration: none;
       cursor: pointer;
     }
 
     .ms-shortcut-chip:hover {
-      background: #dbeafe;
+      background: #bae6fd;
+    }
+
+    .ms-shortcut-chip-mint {
+      background: #d1fae5;
+      color: #065f46;
+      border-color: #a7f3d0;
+    }
+
+    .ms-shortcut-chip-mint:hover {
+      background: #a7f3d0;
+    }
+
+    .ms-shortcut-chip-lav {
+      background: #ede9fe;
+      color: #5b21b6;
+      border-color: #ddd6fe;
+    }
+
+    .ms-shortcut-chip-lav:hover {
+      background: #ddd6fe;
     }
 
     .ms-shortcut-chip-amber {
-      background: #fffbeb;
-      color: #b45309;
+      background: #fef3c7;
+      color: #92400e;
       border-color: #fde68a;
     }
 
     .ms-shortcut-chip-amber:hover {
-      background: #fef3c7;
+      background: #fde68a;
     }
 
     .ms-fake-clone-box {
       display: none;
       background: #fffbeb;
       border: 1px solid #fcd34d;
-      border-radius: 12px;
-      padding: 11px;
-      margin-bottom: 12px;
-      font-size: 12px;
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 10px;
+      font-size: 11.5px;
       color: #1e293b;
     }
 
@@ -294,12 +314,12 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
       margin-bottom: 6px;
     }
 
     .ms-fake-clone-head strong {
-      font-size: 12.5px;
+      font-size: 12px;
       color: #92400e;
     }
 
@@ -307,25 +327,25 @@
       border: 1px solid #f59e0b;
       background: #ffffff;
       color: #92400e;
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 700;
-      padding: 2px 7px;
+      padding: 2px 6px;
       border-radius: 6px;
       cursor: pointer;
     }
 
     .ms-fake-clone-list {
       margin: 0;
-      padding-left: 16px;
+      padding-left: 15px;
       display: flex;
       flex-direction: column;
       gap: 4px;
-      line-height: 1.4;
+      line-height: 1.38;
     }
 
     .ms-inline-group {
-      margin-bottom: 12px;
-      padding-bottom: 10px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
       border-bottom: 1px dashed #e2e8f0;
     }
 
@@ -336,45 +356,126 @@
     }
 
     .ms-inline-group-title {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 800;
       color: #0c1d37;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
     .ms-inline-pills {
       display: flex;
       flex-wrap: wrap;
-      gap: 5px;
+      gap: 4px;
     }
 
     .ms-inline-pills .pill {
-      font-size: 11px;
-      padding: 4px 8px;
+      font-size: 10.5px;
+      padding: 3.5px 7px;
       border-radius: 999px;
-      border: 1px solid #cbd5e1;
-      background: #f8fafc;
-      color: #0c1d37;
+      border: 1px solid transparent;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.14s ease;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
     }
 
     .ms-inline-pills .pill:hover {
-      border-color: #2563eb;
-      color: #1d4ed8;
+      transform: translateY(-1px);
+    }
+
+    /* Decent Catchy Palette Variations for Right Panel Groups */
+    .ms-group-brand .pill {
+      background: #eff6ff;
+      color: #1e3a8a;
+      border-color: #bfdbfe;
+    }
+
+    .ms-group-price .pill {
+      background: #ecfdf5;
+      color: #065f46;
+      border-color: #a7f3d0;
+    }
+
+    .ms-group-network .pill {
+      background: #e0f2fe;
+      color: #075985;
+      border-color: #bae6fd;
+    }
+
+    .ms-group-ram .pill {
+      background: #f3e8ff;
+      color: #5b21b6;
+      border-color: #e9d5ff;
+    }
+
+    .ms-group-screen .pill {
+      background: #fff7ed;
+      color: #9a3412;
+      border-color: #fed7aa;
+    }
+
+    .ms-group-proc .pill {
+      background: #eef2ff;
+      color: #3730a3;
+      border-color: #c7d2fe;
+    }
+
+    .ms-group-cam .pill {
+      background: #fdf2f8;
+      color: #9d174d;
+      border-color: #fbcfe8;
+    }
+
+    .ms-group-type .pill {
+      background: #f0fdfa;
+      color: #115e59;
+      border-color: #99f6e4;
+    }
+
+    .ms-group-os .pill {
+      background: #fefce8;
+      color: #854d0e;
+      border-color: #fef08a;
     }
 
     .ms-inline-pills .pill.active {
-      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      background: linear-gradient(135deg, #1d4ed8 0%, #0ea5e9 100%) !important;
+      color: #ffffff !important;
+      border-color: #1d4ed8 !important;
+      box-shadow: 0 3px 8px rgba(29, 78, 216, 0.25);
+    }
+
+    .ms-brand-pill {
+      display: inline-flex !important;
+      align-items: center;
+      gap: 5px;
+      padding: 3.5px 8px !important;
+    }
+
+    .ms-brand-logo-wrap {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 8.5px;
+      font-weight: 800;
       color: #ffffff;
-      border-color: #1d4ed8;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .ms-brand-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #ffffff;
     }
 
     .ms-inline-actions {
       display: flex;
       gap: 6px;
-      margin-top: 10px;
+      margin-top: 8px;
       padding-top: 8px;
       border-top: 1px solid #e2e8f0;
     }
@@ -383,6 +484,8 @@
       background: #ffffff;
       color: #0c1d37;
       border: 1px solid #cbd5e1;
+      font-size: 13px;
+      padding: 6px 14px;
     }
 
     #catalogViewTabs .pill.active {
@@ -391,10 +494,11 @@
       border-color: transparent;
     }
 
+    /* Wider Cards & Bigger Readable Text in Center Catalog */
     .phone-cards-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+      gap: 16px;
     }
 
     .ms-showcase-card {
@@ -402,19 +506,19 @@
       background: var(--ms-card);
       border: 1px solid var(--ms-border);
       border-radius: 16px;
-      padding: 13px;
+      padding: 15px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 9px;
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+      gap: 10px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
       transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
     }
 
     .ms-showcase-card:hover {
       transform: translateY(-4px);
       border-color: #60a5fa;
-      box-shadow: 0 14px 28px rgba(15, 23, 42, 0.11);
+      box-shadow: 0 14px 28px rgba(15, 23, 42, 0.12);
     }
 
     .ms-status-badge {
@@ -449,7 +553,7 @@
     }
 
     .ms-card-img-box {
-      height: 152px;
+      height: 175px;
       border-radius: 12px;
       background: linear-gradient(180deg, #f8fafc 0%, #eef4ff 100%);
       border: 1px solid #e2e8f0;
@@ -477,20 +581,20 @@
       align-items: center;
       justify-content: center;
       font-weight: 800;
-      font-size: 16px;
+      font-size: 18px;
       gap: 4px;
     }
 
     .ms-card-img-fallback span {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 600;
       color: #334155;
     }
 
     .ms-card-title {
       margin: 0;
-      font-size: 15px;
-      font-weight: 700;
+      font-size: 16.5px;
+      font-weight: 800;
       color: #0c1d37;
       line-height: 1.3;
     }
@@ -513,50 +617,51 @@
     }
 
     .ms-card-price {
-      font-size: 14.5px;
+      font-size: 15.5px;
       font-weight: 800;
       color: #047857;
       background: #ecfdf5;
       border: 1px solid #a7f3d0;
-      padding: 3px 8px;
+      padding: 4px 9px;
       border-radius: 8px;
     }
 
     .ms-pta-tag {
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 700;
       color: #1e40af;
       background: #eff6ff;
       border: 1px solid #bfdbfe;
-      padding: 3px 8px;
+      padding: 4px 9px;
       border-radius: 999px;
     }
 
     .ms-short-specs {
-      font-size: 12px;
-      color: #334155;
+      font-size: 13px;
+      font-weight: 500;
+      color: #1e293b;
       background: #f8fafc;
       border: 1px solid #e2e8f0;
       border-radius: 10px;
-      padding: 7px 9px;
-      line-height: 1.45;
+      padding: 8px 10px;
+      line-height: 1.5;
     }
 
     .ms-card-actions {
       display: flex;
-      gap: 6px;
+      gap: 7px;
       margin-top: 2px;
     }
 
     .ms-btn-specs {
       flex: 1;
       text-align: center;
-      padding: 7px 9px;
+      padding: 8px 10px;
       border-radius: 9px;
       background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
       color: #ffffff;
       text-decoration: none;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 700;
       box-shadow: 0 4px 10px rgba(37, 99, 235, 0.22);
     }
@@ -566,13 +671,13 @@
     }
 
     .ms-btn-compare {
-      padding: 7px 9px;
+      padding: 8px 10px;
       border-radius: 9px;
       background: #ffffff;
       color: #0c1d37;
       border: 1px solid #cbd5e1;
       text-decoration: none;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 700;
     }
 
@@ -847,7 +952,7 @@
         </div>
       </aside>
 
-      <!-- Center Column: Verified Phone Database -->
+      <!-- Center Column: Wider Verified Phone Database -->
       <section class="catalog-section" id="catalogSection" aria-label="Verified Phone Database">
         <div class="section-heading-row">
           <h2>Verified Phone Database</h2>
@@ -877,8 +982,8 @@
 
           <div class="ms-inline-shortcuts">
             <a href="pta-imei.html" class="ms-shortcut-chip">Block Stolen Mobile</a>
-            <a href="#rightInlineFilters" class="ms-shortcut-chip">Advance Search</a>
-            <a href="updates.html#reviews" class="ms-shortcut-chip">Video Reviews</a>
+            <a href="#rightInlineFilters" class="ms-shortcut-chip ms-shortcut-chip-mint">Advance Search</a>
+            <a href="updates.html#reviews" class="ms-shortcut-chip ms-shortcut-chip-lav">Video Reviews</a>
             <button type="button" class="ms-shortcut-chip ms-shortcut-chip-amber" id="fakeCloneGuideBtn">Fake / Clone Phones Guide</button>
           </div>
 
@@ -889,47 +994,128 @@
             </div>
             <ol class="ms-fake-clone-list">
               <li><strong>IMEI &amp; PTA:</strong> <code>*#06#</code> dial karke IMEI box aur PTA/DIRBS status se match karein.</li>
-              <li><strong>Display &amp; Build:</strong> Bezel/chin motai, display sharpnes, refresh rate, aur sensor speed check karein.</li>
+              <li><strong>Display &amp; Build:</strong> Bezel/chin motai, display sharpness, refresh rate, aur sensor speed check karein.</li>
               <li><strong>Specs &amp; Camera:</strong> Real RAM/storage, chipset, aur camera detail official model specs se milayein.</li>
               <li><strong>Box &amp; Accessories:</strong> Seal, print quality, aur charger/cable ko verify karein.</li>
             </ol>
           </div>
 
           <div class="drawer-body">
-            <div class="ms-inline-group">
+            <div class="ms-inline-group ms-group-brand">
               <div class="ms-inline-group-title">Brand</div>
-              <div class="pill-wrap ms-inline-pills">
-                <button type="button" class="pill">Samsung</button>
-                <button type="button" class="pill">Infinix</button>
-                <button type="button" class="pill">Vivo</button>
-                <button type="button" class="pill">Honor</button>
-                <button type="button" class="pill">Oppo</button>
-                <button type="button" class="pill">Realme</button>
-                <button type="button" class="pill">Nokia</button>
-                <button type="button" class="pill">Xiaomi</button>
-                <button type="button" class="pill">Huawei</button>
-                <button type="button" class="pill">Apple</button>
-                <button type="button" class="pill">Tecno</button>
-                <button type="button" class="pill">ZTE</button>
-                <button type="button" class="pill">Sparx</button>
-                <button type="button" class="pill">Dcode</button>
-                <button type="button" class="pill">QMobile</button>
-                <button type="button" class="pill">Lenovo</button>
-                <button type="button" class="pill">Sony</button>
-                <button type="button" class="pill">Nothing</button>
-                <button type="button" class="pill">itel</button>
-                <button type="button" class="pill">OnePlus</button>
-                <button type="button" class="pill">Telenor</button>
-                <button type="button" class="pill">Alcatel</button>
-                <button type="button" class="pill">HTC</button>
-                <button type="button" class="pill">GRight</button>
-                <button type="button" class="pill">G'Five</button>
-                <button type="button" class="pill">Vgotel</button>
-                <button type="button" class="pill">Google</button>
+              <div class="pill-wrap ms-inline-pills" id="msBrandLogoPills">
+                <button type="button" class="pill ms-brand-pill" data-brand-key="samsung">
+                  <span class="ms-brand-logo-wrap" style="background:#1428a0;"><img src="images/brands/samsung.png" alt="" onerror="this.remove()" />S</span>
+                  <span>Samsung</span>
+                </button>
+                <button type="button" class="pill ms-brand-pill" data-brand-key="infinix">
+                  <span class="ms-brand-logo-wrap" style="background:#0f172a;"><img src="images/brands/infinix.png" alt="" onerror="this.remove()" />I</span>
+                  <span>Infinix</span>
+                </button>
+                <button type="button" class="pill ms-brand-pill" data-brand-key="vivo">
+                  <span class="ms-brand-logo-wrap" style="background:#0057ff;"><img src="images/brands/vivo.png" alt="" onerror="this.remove()" />V</span>
+                  <span>Vivo</span>
+                </button>
+                <button type="button" class="pill ms-brand-pill" data-brand-key="honor">
+                  <span class="ms-brand-logo-wrap" style="background:#0284c7;"><img src="images/brands/honor.png" alt="" onerror="this.remove()" />H</span>
+                  <span>Honor</span>
+                </button>
+                <button type="button" class="pill ms-brand-pill" data-brand-key="oppo">
+                  <span class="ms-brand-logo-wrap" style="background:#047857;"><img src="images/brands/oppo.png" alt="" onerror="this.remove()" />O</span>
+                  <span>Oppo</span>
+                </button>
+                <button type="button" class="pill ms-brand-pill" data-brand-key="realme">
+                  <span class="ms-brand-logo-wrap" style="background:#eab308;color:#0f172a;"><img src="images/brands/realme.png" alt="" onerror="this.remove()" />R</span>
+                  <span>Realme</span>
+                </button>
+                <button type="button" class="pill ms-brand-pill" data-brand-key="nokia">
+                  <span class="ms-brand-logo-wrap" style="background:#124191;"><img src="images/brands/nokia.png" alt="" onerror="this.remove()" />N</span>
+                  <span>Nokia</span>
+                </button>
+                <button type="button" class="pill ms-brand-pill" data-brand-key="xiaomi">
+                  <span class="ms-brand-logo-wrap" style="background:#ff6700;"><img src="images/brands/xiaomi.png" alt="" onerror="this.remove()" />Mi</span>
+                  <span>Xiaomi</span>
+                </button>
+                <button type="button" class="pill ms-brand-pill" data-brand-key="huawei">
+                  <span class="ms-brand-logo-wrap" style="background:#cf0a2c;"><img src="images/brands/huawei.png" alt="" onerror="this.remove()" />Hw</span>
+                  <span>Huawei</span>
+                </button>
+                <button type="button" class="pill ms-brand-pill" data-brand-key="apple">
+                  <span class="ms-brand-logo-wrap" style="background:#111827;"><img src="images/brands/apple.png" alt="" onerror="this.remove()" />A</span>
+                  <span>Apple</span>
+                </button>
+                <button type="button" class="pill ms-brand-pill" data-brand-key="tecno">
+                  <span class="ms-brand-logo-wrap" style="background:#1d4ed8;"><img src="images/brands/tecno.png" alt="" onerror="this.remove()" />T</span>
+                  <span>Tecno</span>
+                </button>
+                <button type="button" class="pill ms-brand-pill" data-brand-key="zte">
+                  <span class="ms-brand-logo-wrap" style="background:#0369a1;"><img src="images/brands/zte.png" alt="" onerror="this.remove()" />Z</span>
+                  <span>ZTE</span>
+                </button>
+                <button type="button" class="pill ms-brand-pill" data-brand-key="sparx">
+                  <span class="ms-brand-logo-wrap" style="background:#b91c1c;"><img src="images/brands/sparx.png" alt="" onerror="this.remove()" />Sp</span>
+                  <span>Sparx</span>
+                </button>
+                <button type="button" class="pill ms-brand-pill" data-brand-key="dcode">
+                  <span class="ms-brand-logo-wrap" style="background:#4f46e5;"><img src="images/brands/dcode.png" alt="" onerror="this.remove()" />D</span>
+                  <span>Dcode</span>
+                </button>
+                <button type="button" class="pill ms-brand-pill" data-brand-key="qmobile">
+                  <span class="ms-brand-logo-wrap" style="background:#0f766e;"><img src="images/brands/qmobile.png" alt="" onerror="this.remove()" />Q</span>
+                  <span>QMobile</span>
+                </button>
+                <button type="button" class="pill ms-brand-pill" data-brand-key="lenovo">
+                  <span class="ms-brand-logo-wrap" style="background:#dc2626;"><img src="images/brands/lenovo.png" alt="" onerror="this.remove()" />L</span>
+                  <span>Lenovo</span>
+                </button>
+                <button type="button" class="pill ms-brand-pill" data-brand-key="sony">
+                  <span class="ms-brand-logo-wrap" style="background:#1e293b;"><img src="images/brands/sony.png" alt="" onerror="this.remove()" />S</span>
+                  <span>Sony</span>
+                </button>
+                <button type="button" class="pill ms-brand-pill" data-brand-key="nothing">
+                  <span class="ms-brand-logo-wrap" style="background:#18181b;"><img src="images/brands/nothing.png" alt="" onerror="this.remove()" />.</span>
+                  <span>Nothing</span>
+                </button>
+                <button type="button" class="pill ms-brand-pill" data-brand-key="itel">
+                  <span class="ms-brand-logo-wrap" style="background:#e11d48;"><img src="images/brands/itel.png" alt="" onerror="this.remove()" />it</span>
+                  <span>itel</span>
+                </button>
+                <button type="button" class="pill ms-brand-pill" data-brand-key="oneplus">
+                  <span class="ms-brand-logo-wrap" style="background:#ef4444;"><img src="images/brands/oneplus.png" alt="" onerror="this.remove()" />1+</span>
+                  <span>OnePlus</span>
+                </button>
+                <button type="button" class="pill ms-brand-pill" data-brand-key="telenor">
+                  <span class="ms-brand-logo-wrap" style="background:#0284c7;"><img src="images/brands/telenor.png" alt="" onerror="this.remove()" />Tl</span>
+                  <span>Telenor</span>
+                </button>
+                <button type="button" class="pill ms-brand-pill" data-brand-key="alcatel">
+                  <span class="ms-brand-logo-wrap" style="background:#2563eb;"><img src="images/brands/alcatel.png" alt="" onerror="this.remove()" />Al</span>
+                  <span>Alcatel</span>
+                </button>
+                <button type="button" class="pill ms-brand-pill" data-brand-key="htc">
+                  <span class="ms-brand-logo-wrap" style="background:#65a30d;"><img src="images/brands/htc.png" alt="" onerror="this.remove()" />H</span>
+                  <span>HTC</span>
+                </button>
+                <button type="button" class="pill ms-brand-pill" data-brand-key="gright">
+                  <span class="ms-brand-logo-wrap" style="background:#0d9488;"><img src="images/brands/gright.png" alt="" onerror="this.remove()" />G</span>
+                  <span>GRight</span>
+                </button>
+                <button type="button" class="pill ms-brand-pill" data-brand-key="g'five">
+                  <span class="ms-brand-logo-wrap" style="background:#7c3aed;"><img src="images/brands/gfive.png" alt="" onerror="this.remove()" />G5</span>
+                  <span>G'Five</span>
+                </button>
+                <button type="button" class="pill ms-brand-pill" data-brand-key="vgotel">
+                  <span class="ms-brand-logo-wrap" style="background:#ea580c;"><img src="images/brands/vgotel.png" alt="" onerror="this.remove()" />Vg</span>
+                  <span>Vgotel</span>
+                </button>
+                <button type="button" class="pill ms-brand-pill" data-brand-key="google">
+                  <span class="ms-brand-logo-wrap" style="background:#2563eb;"><img src="images/brands/google.png" alt="" onerror="this.remove()" />G</span>
+                  <span>Google</span>
+                </button>
               </div>
             </div>
 
-            <div class="ms-inline-group">
+            <div class="ms-inline-group ms-group-price">
               <div class="ms-inline-group-title">Price Range (PKR)</div>
               <div class="pill-wrap ms-inline-pills">
                 <button type="button" class="pill" data-wm-price-max="5000">Under 5k</button>
@@ -946,7 +1132,7 @@
               </div>
             </div>
 
-            <div class="ms-inline-group">
+            <div class="ms-inline-group ms-group-network">
               <div class="ms-inline-group-title">Network</div>
               <div class="pill-wrap ms-inline-pills">
                 <button type="button" class="pill" data-wm-network="4g">4G</button>
@@ -954,7 +1140,7 @@
               </div>
             </div>
 
-            <div class="ms-inline-group">
+            <div class="ms-inline-group ms-group-ram">
               <div class="ms-inline-group-title">RAM</div>
               <div class="pill-wrap ms-inline-pills">
                 <button type="button" class="pill" data-wm-ram="2gb">2GB</button>
@@ -966,7 +1152,7 @@
               </div>
             </div>
 
-            <div class="ms-inline-group">
+            <div class="ms-inline-group ms-group-screen">
               <div class="ms-inline-group-title">Screen Size</div>
               <div class="pill-wrap ms-inline-pills">
                 <button type="button" class="pill" data-wm-screen="under-3">Less than 3"</button>
@@ -977,7 +1163,7 @@
               </div>
             </div>
 
-            <div class="ms-inline-group">
+            <div class="ms-inline-group ms-group-proc">
               <div class="ms-inline-group-title">Processor</div>
               <div class="pill-wrap ms-inline-pills">
                 <button type="button" class="pill">Qualcomm Snapdragon</button>
@@ -990,7 +1176,7 @@
               </div>
             </div>
 
-            <div class="ms-inline-group">
+            <div class="ms-inline-group ms-group-cam">
               <div class="ms-inline-group-title">Camera</div>
               <div class="pill-wrap ms-inline-pills">
                 <button type="button" class="pill">108MP+</button>
@@ -1011,7 +1197,7 @@
               </div>
             </div>
 
-            <div class="ms-inline-group">
+            <div class="ms-inline-group ms-group-type">
               <div class="ms-inline-group-title">Features &amp; Type</div>
               <div class="pill-wrap ms-inline-pills">
                 <button type="button" class="pill" data-wm-type="camera">Camera</button>
@@ -1025,7 +1211,7 @@
               </div>
             </div>
 
-            <div class="ms-inline-group">
+            <div class="ms-inline-group ms-group-os">
               <div class="ms-inline-group-title">Operating System</div>
               <div class="pill-wrap ms-inline-pills">
                 <button type="button" class="pill" data-wm-os="android">Android</button>
