@@ -258,10 +258,69 @@
       color: #1d4ed8;
       border: 1px solid #bfdbfe;
       text-decoration: none;
+      cursor: pointer;
     }
 
     .ms-shortcut-chip:hover {
       background: #dbeafe;
+    }
+
+    .ms-shortcut-chip-amber {
+      background: #fffbeb;
+      color: #b45309;
+      border-color: #fde68a;
+    }
+
+    .ms-shortcut-chip-amber:hover {
+      background: #fef3c7;
+    }
+
+    .ms-fake-clone-box {
+      display: none;
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      border-radius: 12px;
+      padding: 11px;
+      margin-bottom: 12px;
+      font-size: 12px;
+      color: #1e293b;
+    }
+
+    .ms-fake-clone-box.open {
+      display: block;
+    }
+
+    .ms-fake-clone-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .ms-fake-clone-head strong {
+      font-size: 12.5px;
+      color: #92400e;
+    }
+
+    .ms-fake-clone-close {
+      border: 1px solid #f59e0b;
+      background: #ffffff;
+      color: #92400e;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .ms-fake-clone-list {
+      margin: 0;
+      padding-left: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      line-height: 1.4;
     }
 
     .ms-inline-group {
@@ -809,7 +868,7 @@
         </div>
       </section>
 
-      <!-- Right Column: Merged MobileScopePk Filter Panel (No Duplicates, Native Design) -->
+      <!-- Right Column: Merged MobileScopePk Filter Panel -->
       <aside class="ms-right-sidebar" id="rightInlineFilters" aria-label="Right Sidebar Filters">
         <div class="ms-inline-filters-box" id="filterDrawer">
           <div class="ms-inline-filters-header">
@@ -820,6 +879,20 @@
             <a href="pta-imei.html" class="ms-shortcut-chip">Block Stolen Mobile</a>
             <a href="#rightInlineFilters" class="ms-shortcut-chip">Advance Search</a>
             <a href="updates.html#reviews" class="ms-shortcut-chip">Video Reviews</a>
+            <button type="button" class="ms-shortcut-chip ms-shortcut-chip-amber" id="fakeCloneGuideBtn">Fake / Clone Phones Guide</button>
+          </div>
+
+          <div class="ms-fake-clone-box" id="fakeCloneGuideBox" aria-live="polite">
+            <div class="ms-fake-clone-head">
+              <strong>Fake / Clone Check Process</strong>
+              <button type="button" class="ms-fake-clone-close" id="closeFakeCloneGuideBtn">Hide</button>
+            </div>
+            <ol class="ms-fake-clone-list">
+              <li><strong>IMEI &amp; PTA:</strong> <code>*#06#</code> dial karke IMEI box aur PTA/DIRBS status se match karein.</li>
+              <li><strong>Display &amp; Build:</strong> Bezel/chin motai, display sharpnes, refresh rate, aur sensor speed check karein.</li>
+              <li><strong>Specs &amp; Camera:</strong> Real RAM/storage, chipset, aur camera detail official model specs se milayein.</li>
+              <li><strong>Box &amp; Accessories:</strong> Seal, print quality, aur charger/cable ko verify karein.</li>
+            </ol>
           </div>
 
           <div class="drawer-body">
