@@ -132,6 +132,12 @@
       }
     }
 
+    .ms-mobile-tools-toggle-wrap,
+    .ms-mobile-drawer-backdrop,
+    .ms-mobile-drawer-close {
+      display: none;
+    }
+
     .ms-stacked-sidebar {
       display: flex;
       flex-direction: column;
@@ -496,7 +502,7 @@
       border-color: transparent;
     }
 
-    /* Wider Cards & Bigger Readable Text in Center Catalog */
+    /* Wider Cards & Bigger Readable Text in Center Catalog (Desktop/Laptop) */
     .phone-cards-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
@@ -585,6 +591,7 @@
       font-weight: 800;
       font-size: 18px;
       gap: 4px;
+      text-align: center;
     }
 
     .ms-card-img-fallback span {
@@ -837,7 +844,7 @@
       color: #64748b;
     }
 
-    /* Dedicated Mobile Fix so Header Never Blocks Half Screen & Cards/Spacing Stay Clean */
+    /* Dedicated Mobile Layout: Horizontal Phone Rows + Slide-Out Filter Drawer (Laptop/PC > 900px Unchanged) */
     @media (max-width: 900px) {
       .site-header {
         position: static !important;
@@ -890,43 +897,205 @@
       }
 
       .container.page-content {
-        padding-left: 12px !important;
-        padding-right: 12px !important;
-        padding-top: 12px !important;
+        padding-left: 10px !important;
+        padding-right: 10px !important;
+        padding-top: 10px !important;
       }
 
       .hero-search {
-        padding: 16px 14px !important;
+        padding: 14px 12px !important;
         border-radius: 14px !important;
       }
 
       .hero-title {
-        font-size: 20px !important;
+        font-size: 19px !important;
         line-height: 1.25 !important;
       }
 
       .hero-subtitle {
-        font-size: 13px !important;
+        font-size: 12.5px !important;
       }
 
+      /* Mobiles First on Mobile + Tools Behind Button */
       .ms-main-workspace {
-        margin-top: 14px !important;
-        gap: 14px !important;
-      }
-
-      .phone-cards-grid {
-        grid-template-columns: 1fr !important;
+        display: flex !important;
+        flex-direction: column !important;
+        margin-top: 12px !important;
         gap: 12px !important;
       }
 
-      .ms-card-img-box {
-        height: 165px !important;
+      .catalog-section {
+        order: 1;
+        width: 100%;
+      }
+
+      .ms-mobile-tools-toggle-wrap {
+        order: 2;
+        display: flex !important;
+        justify-content: center;
+      }
+
+      .ms-mobile-tools-btn {
+        width: 100%;
+        padding: 10px 14px;
+        border-radius: 12px;
+        border: 1px solid #93c5fd;
+        background: linear-gradient(135deg, #eff6ff 0%, #e0f2fe 100%);
+        color: #0c1d37;
+        font-size: 13px;
+        font-weight: 800;
+        cursor: pointer;
+        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.1);
+      }
+
+      .ms-stacked-sidebar {
+        order: 3;
+        display: none !important;
+      }
+
+      .ms-stacked-sidebar.ms-mobile-tools-open {
+        display: flex !important;
       }
 
       .ms-stacked-sidebar .ms-side-group {
         display: grid !important;
         grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 7px !important;
+      }
+
+      .ms-side-banner {
+        padding: 8px 9px !important;
+        border-radius: 10px !important;
+      }
+
+      .ms-side-title {
+        font-size: 12px !important;
+      }
+
+      .ms-side-desc {
+        font-size: 10.5px !important;
+        line-height: 1.3 !important;
+      }
+
+      /* Swipeable Horizontal Line of ~3 Cards per View on Mobile (Not 1-by-1 Vertical Scroll) */
+      .phone-cards-grid {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+        scroll-snap-type: x proximity;
         gap: 8px !important;
+        padding-bottom: 8px !important;
+      }
+
+      .phone-cards-grid .ms-showcase-card {
+        flex: 0 0 calc((100% - 16px) / 3) !important;
+        min-width: 112px !important;
+        max-width: 145px !important;
+        scroll-snap-align: start;
+        padding: 8px !important;
+        border-radius: 11px !important;
+        gap: 5px !important;
+      }
+
+      .ms-status-badge {
+        top: 6px !important;
+        left: 6px !important;
+        font-size: 8.5px !important;
+        padding: 2px 5px !important;
+      }
+
+      .ms-card-img-box {
+        height: 92px !important;
+        padding: 4px !important;
+        border-radius: 8px !important;
+      }
+
+      .ms-card-img-fallback {
+        font-size: 11px !important;
+        padding: 3px !important;
+      }
+
+      .ms-card-img-fallback span {
+        font-size: 9px !important;
+      }
+
+      .ms-card-title {
+        font-size: 11.5px !important;
+        line-height: 1.22 !important;
+      }
+
+      .ms-card-price {
+        font-size: 10.5px !important;
+        padding: 2px 5px !important;
+        border-radius: 5px !important;
+      }
+
+      .ms-pta-tag {
+        font-size: 8.5px !important;
+        padding: 2px 5px !important;
+      }
+
+      .ms-short-specs {
+        font-size: 9.5px !important;
+        padding: 4px 5px !important;
+        line-height: 1.3 !important;
+        border-radius: 7px !important;
+      }
+
+      .ms-card-actions {
+        flex-direction: column !important;
+        gap: 3px !important;
+      }
+
+      .ms-btn-specs,
+      .ms-btn-compare {
+        padding: 5px 5px !important;
+        font-size: 10px !important;
+        border-radius: 6px !important;
+        text-align: center !important;
+      }
+
+      /* Slide-Out Drawer for Right Filter Panel on Mobile When Filters/Menu Clicked */
+      .ms-mobile-drawer-backdrop.open {
+        display: block !important;
+        position: fixed !important;
+        inset: 0 !important;
+        background: rgba(9, 22, 43, 0.55) !important;
+        z-index: 998 !important;
+      }
+
+      .ms-right-sidebar {
+        position: fixed !important;
+        top: 0 !important;
+        right: -100% !important;
+        width: min(86vw, 340px) !important;
+        height: 100vh !important;
+        overflow-y: auto !important;
+        z-index: 999 !important;
+        transition: right 0.22s ease !important;
+        background: #ffffff !important;
+        padding: 10px !important;
+        box-shadow: -8px 0 24px rgba(0, 0, 0, 0.22) !important;
+      }
+
+      .ms-right-sidebar.ms-drawer-open {
+        right: 0 !important;
+      }
+
+      .ms-mobile-drawer-close {
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid #cbd5e1;
+        background: #f1f5f9;
+        color: #0c1d37;
+        font-size: 11px;
+        font-weight: 700;
+        padding: 4px 9px;
+        border-radius: 7px;
+        cursor: pointer;
       }
     }
   </style>
@@ -960,6 +1129,8 @@
     </div>
   </header>
 
+  <div class="ms-mobile-drawer-backdrop" id="msMobileDrawerBackdrop"></div>
+
   <main class="container page-content">
     <section class="hero-search">
       <div class="container">
@@ -992,8 +1163,15 @@
     </section>
 
     <div class="ms-main-workspace">
+      <!-- Mobile-only Toggle Button so Tools & Guides Don't Push Mobiles Down -->
+      <div class="ms-mobile-tools-toggle-wrap">
+        <button type="button" class="ms-mobile-tools-btn" id="msMobileToolsToggleBtn" aria-expanded="false" aria-controls="msLeftToolsSidebar">
+          Tools &amp; Guides (PTA, SIM, APN, Checklist) — Show / Hide
+        </button>
+      </div>
+
       <!-- Left Column: Stacked Hubs + New Tools -->
-      <aside class="ms-stacked-sidebar" aria-label="Sidebar Tools and Hubs">
+      <aside class="ms-stacked-sidebar" id="msLeftToolsSidebar" aria-label="Sidebar Tools and Hubs">
         <div class="ms-side-group" aria-label="Core Hubs">
           <div class="ms-side-banner">
             <span class="ms-side-tag ms-tag-blue">Hub</span>
@@ -1073,6 +1251,7 @@
         <div class="ms-inline-filters-box" id="filterDrawer">
           <div class="ms-inline-filters-header">
             <strong>Smart Filters &amp; Specs</strong>
+            <button type="button" class="ms-mobile-drawer-close" id="msCloseMobileDrawerBtn">Close</button>
           </div>
 
           <div class="ms-inline-shortcuts">
@@ -1384,6 +1563,53 @@
     </div>
   </footer>
 
+  <script>
+    (function () {
+      const toggleBtn = document.getElementById("msMobileToolsToggleBtn");
+      const toolsSidebar = document.getElementById("msLeftToolsSidebar");
+      if (toggleBtn && toolsSidebar) {
+        toggleBtn.addEventListener("click", function () {
+          const isOpen = toolsSidebar.classList.toggle("ms-mobile-tools-open");
+          toggleBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+        });
+      }
+
+      const rightSidebar = document.getElementById("rightInlineFilters");
+      const backdrop = document.getElementById("msMobileDrawerBackdrop");
+      const openFilterBtn = document.getElementById("openFilterBtn");
+      const closeDrawerBtn = document.getElementById("msCloseMobileDrawerBtn");
+      const applyBtn = document.getElementById("applyFiltersBtn");
+
+      function openMobileDrawer() {
+        if (window.innerWidth > 900 || !rightSidebar || !backdrop) return;
+        rightSidebar.classList.add("ms-drawer-open");
+        backdrop.classList.add("open");
+      }
+
+      function closeMobileDrawer() {
+        if (rightSidebar) rightSidebar.classList.remove("ms-drawer-open");
+        if (backdrop) backdrop.classList.remove("open");
+      }
+
+      if (openFilterBtn) {
+        openFilterBtn.addEventListener("click", function (e) {
+          if (window.innerWidth <= 900) {
+            e.preventDefault();
+            e.stopPropagation();
+            openMobileDrawer();
+          }
+        });
+      }
+
+      if (closeDrawerBtn) closeDrawerBtn.addEventListener("click", closeMobileDrawer);
+      if (backdrop) backdrop.addEventListener("click", closeMobileDrawer);
+      if (applyBtn) {
+        applyBtn.addEventListener("click", function () {
+          if (window.innerWidth <= 900) closeMobileDrawer();
+        });
+      }
+    })();
+  </script>
   <script src="js/phones-data.js"></script>
   <script src="js/main.js"></script>
   <script src="js/trending-news.js"></script>
