@@ -769,6 +769,132 @@
       color: #047857;
     }
 
+    /* Popular Compares Section (Mobile + Laptop/PC) */
+    .ms-popular-compares-section {
+      margin-top: 26px;
+      background: #ffffff;
+      border: 1px solid var(--ms-border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+    }
+
+    .ms-popular-compares-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .ms-popular-compares-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ms-navy);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ms-popular-compares-title::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 18px;
+      border-radius: 4px;
+      background: linear-gradient(180deg, #1d4ed8 0%, #0ea5e9 100%);
+    }
+
+    .ms-compare-all-link {
+      font-size: 13px;
+      font-weight: 700;
+      color: #1d4ed8;
+      text-decoration: none;
+    }
+
+    .ms-compare-all-link:hover {
+      text-decoration: underline;
+    }
+
+    .ms-compares-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+
+    .ms-compare-pair-card {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 10px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 12px 10px;
+      text-decoration: none;
+      color: #0c1d37;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .ms-compare-pair-card:hover {
+      transform: translateY(-2px);
+      border-color: #93c5fd;
+      box-shadow: 0 8px 18px rgba(29, 78, 216, 0.08);
+    }
+
+    .ms-compare-side {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 4px;
+    }
+
+    .ms-compare-phone-icon {
+      width: 42px;
+      height: 54px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #dbeafe 0%, #eff6ff 100%);
+      border: 1px solid #bfdbfe;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 800;
+      color: #1e3a8a;
+    }
+
+    .ms-compare-phone-name {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #0c1d37;
+      line-height: 1.25;
+    }
+
+    .ms-compare-phone-price {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #1d4ed8;
+    }
+
+    .ms-vs-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+      flex-shrink: 0;
+    }
+
     /* Genuine Video Reviews Banner/Section Before Mobile & Tech News */
     .ms-video-reviews-section {
       margin-top: 26px;
@@ -1181,6 +1307,11 @@
         border-radius: 2px;
         background: #ffffff;
         flex-shrink: 0;
+      }
+
+      .ms-compares-grid {
+        grid-template-columns: 1fr !important;
+        gap: 10px !important;
       }
 
       /* Slide-Out Drawer for Right Filter Panel on Mobile When Filters/Menu Clicked */
@@ -1632,6 +1763,43 @@
         </div>
       </aside>
     </div>
+
+    <!-- Popular Compares Section (Mobile + Laptop/PC) -->
+    <section class="ms-popular-compares-section" id="popularComparesSection" aria-label="Popular Compares">
+      <div class="ms-popular-compares-head">
+        <h2 class="ms-popular-compares-title">Popular Compares</h2>
+        <a href="compare/" class="ms-compare-all-link">Compare any phones &rarr;</a>
+      </div>
+      <div class="ms-compares-grid" id="msPopularComparesGrid">
+        <a href="compare/" class="ms-compare-pair-card">
+          <div class="ms-compare-side">
+            <span class="ms-compare-phone-icon">P1</span>
+            <span class="ms-compare-phone-name">Samsung Galaxy A18</span>
+            <span class="ms-compare-phone-price">Rs. 99,999</span>
+          </div>
+          <span class="ms-vs-badge">VS</span>
+          <div class="ms-compare-side">
+            <span class="ms-compare-phone-icon">P2</span>
+            <span class="ms-compare-phone-name">Samsung Galaxy A18 256GB</span>
+            <span class="ms-compare-phone-price">Rs. 122,499</span>
+          </div>
+        </a>
+
+        <a href="compare/" class="ms-compare-pair-card">
+          <div class="ms-compare-side">
+            <span class="ms-compare-phone-icon">P1</span>
+            <span class="ms-compare-phone-name">Samsung Galaxy A57 12GB</span>
+            <span class="ms-compare-phone-price">Rs. 194,999</span>
+          </div>
+          <span class="ms-vs-badge">VS</span>
+          <div class="ms-compare-side">
+            <span class="ms-compare-phone-icon">P2</span>
+            <span class="ms-compare-phone-name">Samsung Galaxy A57 512GB</span>
+            <span class="ms-compare-phone-price">Rs. 234,999</span>
+          </div>
+        </a>
+      </div>
+    </section>
 
     <section class="ms-price-lists-section" id="modelsPriceListSection" aria-label="Latest Mobile Phones Models and Coming Soon Prices">
       <div class="ms-price-list-box">
