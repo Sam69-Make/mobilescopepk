@@ -40,6 +40,7 @@
     body {
       background: linear-gradient(180deg, #eef4ff 0%, var(--ms-bg) 280px, var(--ms-bg) 100%);
       color: var(--ms-navy);
+      overflow-x: hidden;
     }
 
     .site-header {
@@ -66,6 +67,7 @@
       padding: 6px 9px;
       border-radius: 8px;
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .hero-search {
@@ -833,6 +835,99 @@
     .ms-news-media-meta {
       font-size: 11.5px;
       color: #64748b;
+    }
+
+    /* Dedicated Mobile Fix so Header Never Blocks Half Screen & Cards/Spacing Stay Clean */
+    @media (max-width: 900px) {
+      .site-header {
+        position: static !important;
+        height: auto !important;
+        max-height: none !important;
+      }
+
+      .header-inner {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 8px !important;
+        padding: 10px 12px !important;
+        height: auto !important;
+        max-height: none !important;
+      }
+
+      .brand {
+        font-size: 16px !important;
+        gap: 6px !important;
+      }
+
+      .header-actions {
+        margin-left: auto;
+      }
+
+      .main-nav {
+        order: 3;
+        width: 100% !important;
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 6px !important;
+        padding: 4px 0 2px !important;
+        max-height: 44px !important;
+      }
+
+      .main-nav::-webkit-scrollbar {
+        display: none;
+      }
+
+      .main-nav a {
+        font-size: 12px !important;
+        padding: 5px 10px !important;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 999px;
+      }
+
+      .container.page-content {
+        padding-left: 12px !important;
+        padding-right: 12px !important;
+        padding-top: 12px !important;
+      }
+
+      .hero-search {
+        padding: 16px 14px !important;
+        border-radius: 14px !important;
+      }
+
+      .hero-title {
+        font-size: 20px !important;
+        line-height: 1.25 !important;
+      }
+
+      .hero-subtitle {
+        font-size: 13px !important;
+      }
+
+      .ms-main-workspace {
+        margin-top: 14px !important;
+        gap: 14px !important;
+      }
+
+      .phone-cards-grid {
+        grid-template-columns: 1fr !important;
+        gap: 12px !important;
+      }
+
+      .ms-card-img-box {
+        height: 165px !important;
+      }
+
+      .ms-stacked-sidebar .ms-side-group {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+      }
     }
   </style>
 </head>
