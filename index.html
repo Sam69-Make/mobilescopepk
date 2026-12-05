@@ -117,7 +117,7 @@
 
     .ms-main-workspace {
       display: grid;
-      grid-template-columns: 215px minmax(0, 1fr) 215px;
+      grid-template-columns: 225px minmax(0, 1fr);
       gap: 16px;
       align-items: start;
       margin-top: 22px;
@@ -129,17 +129,16 @@
       }
     }
 
-    .ms-side-column {
+    .ms-stacked-sidebar {
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
 
-    @media (max-width: 1024px) {
-      .ms-side-column {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      }
+    .ms-side-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
 
     .ms-side-banner {
@@ -412,7 +411,6 @@
       color: #1d4ed8;
     }
 
-    /* Scroll Down: Latest & Coming Soon Price List */
     .ms-price-lists-section {
       margin-top: 28px;
       display: grid;
@@ -479,7 +477,6 @@
       color: #047857;
     }
 
-    /* Above Footer: Mobile & Tech News with Pictures */
     .ms-tech-news-section {
       margin-top: 28px;
       background: #ffffff;
@@ -625,29 +622,57 @@
     </section>
 
     <div class="ms-main-workspace">
-      <aside class="ms-side-column" aria-label="Core Hubs Sidebar">
-        <div class="ms-side-banner">
-          <span class="ms-side-tag ms-tag-blue">Hub</span>
-          <h3 class="ms-side-title"><a href="pta-imei.html">PTA &amp; IMEI Guide</a></h3>
-          <p class="ms-side-desc">IMEI check, DIRBS status, PTA tax info, aur lost SIM blocking steps.</p>
+      <aside class="ms-stacked-sidebar" aria-label="Sidebar Tools and Hubs">
+        <div class="ms-side-group" aria-label="Core Hubs">
+          <div class="ms-side-banner">
+            <span class="ms-side-tag ms-tag-blue">Hub</span>
+            <h3 class="ms-side-title"><a href="pta-imei.html">PTA &amp; IMEI Guide</a></h3>
+            <p class="ms-side-desc">IMEI check, DIRBS status, PTA tax info, aur lost SIM blocking steps.</p>
+          </div>
+
+          <div class="ms-side-banner">
+            <span class="ms-side-tag ms-tag-teal">Hub</span>
+            <h3 class="ms-side-title"><a href="sim-packages.html">SIM Packages</a></h3>
+            <p class="ms-side-desc">Jazz, Zong, Ufone aur Telenor bundles, dial codes, aur CNIC SIM info.</p>
+          </div>
+
+          <div class="ms-side-banner">
+            <span class="ms-side-tag ms-tag-indigo">Hub</span>
+            <h3 class="ms-side-title"><a href="troubleshooting.html">Troubleshooting</a></h3>
+            <p class="ms-side-desc">Hang, slow charging, battery drain, software issues, aur repair tips.</p>
+          </div>
+
+          <div class="ms-side-banner">
+            <span class="ms-side-tag ms-tag-amber">Hub</span>
+            <h3 class="ms-side-title"><a href="updates.html">Price History &amp; News</a></h3>
+            <p class="ms-side-desc">Purani vs. current PKR rates, latest launches, aur market updates.</p>
+          </div>
         </div>
 
-        <div class="ms-side-banner">
-          <span class="ms-side-tag ms-tag-teal">Hub</span>
-          <h3 class="ms-side-title"><a href="sim-packages.html">SIM Packages</a></h3>
-          <p class="ms-side-desc">Jazz, Zong, Ufone aur Telenor bundles, dial codes, aur CNIC SIM info.</p>
-        </div>
+        <div class="ms-side-group" aria-label="New Tools and Guides">
+          <div class="ms-side-banner">
+            <span class="ms-side-tag ms-tag-teal">New Tool</span>
+            <h3 class="ms-side-title"><a href="sim-packages.html">SIM Codes &amp; APN</a></h3>
+            <p class="ms-side-desc">Balance/MB check codes, 4G APN settings, aur slow internet fix.</p>
+          </div>
 
-        <div class="ms-side-banner">
-          <span class="ms-side-tag ms-tag-indigo">Hub</span>
-          <h3 class="ms-side-title"><a href="troubleshooting.html">Troubleshooting</a></h3>
-          <p class="ms-side-desc">Hang, slow charging, battery drain, software issues, aur repair tips.</p>
-        </div>
+          <div class="ms-side-banner">
+            <span class="ms-side-tag ms-tag-blue">New Tool</span>
+            <h3 class="ms-side-title"><a href="troubleshooting.html">Speed &amp; Ping Test</a></h3>
+            <p class="ms-side-desc">Download, upload, aur gaming ping check tips for Pakistan networks.</p>
+          </div>
 
-        <div class="ms-side-banner">
-          <span class="ms-side-tag ms-tag-amber">Hub</span>
-          <h3 class="ms-side-title"><a href="updates.html">Price History &amp; News</a></h3>
-          <p class="ms-side-desc">Purani vs. current PKR rates, latest launches, aur market updates.</p>
+          <div class="ms-side-banner">
+            <span class="ms-side-tag ms-tag-amber">Guide</span>
+            <h3 class="ms-side-title"><a href="updates.html">Budget Buying Guides</a></h3>
+            <p class="ms-side-desc">Best phones under 30k, 50k, aur 100k ke practical buying picks.</p>
+          </div>
+
+          <div class="ms-side-banner">
+            <span class="ms-side-tag ms-tag-indigo">Guide</span>
+            <h3 class="ms-side-title"><a href="pta-imei.html">Kit &amp; Used Checklist</a></h3>
+            <p class="ms-side-desc">Kit/used phone lene se pehle PTA, battery, display, aur IMEI check.</p>
+          </div>
         </div>
       </aside>
 
@@ -670,32 +695,6 @@
           </div>
         </div>
       </section>
-
-      <aside class="ms-side-column" aria-label="New Tools and Guides Sidebar">
-        <div class="ms-side-banner">
-          <span class="ms-side-tag ms-tag-teal">New Tool</span>
-          <h3 class="ms-side-title"><a href="sim-packages.html">SIM Codes &amp; APN</a></h3>
-          <p class="ms-side-desc">Balance/MB check codes, 4G APN settings, aur slow internet fix.</p>
-        </div>
-
-        <div class="ms-side-banner">
-          <span class="ms-side-tag ms-tag-blue">New Tool</span>
-          <h3 class="ms-side-title"><a href="troubleshooting.html">Speed &amp; Ping Test</a></h3>
-          <p class="ms-side-desc">Download, upload, aur gaming ping check tips for Pakistan networks.</p>
-        </div>
-
-        <div class="ms-side-banner">
-          <span class="ms-side-tag ms-tag-amber">Guide</span>
-          <h3 class="ms-side-title"><a href="updates.html">Budget Buying Guides</a></h3>
-          <p class="ms-side-desc">Best phones under 30k, 50k, aur 100k ke practical buying picks.</p>
-        </div>
-
-        <div class="ms-side-banner">
-          <span class="ms-side-tag ms-tag-indigo">Guide</span>
-          <h3 class="ms-side-title"><a href="pta-imei.html">Kit &amp; Used Checklist</a></h3>
-          <p class="ms-side-desc">Kit/used phone lene se pehle PTA, battery, display, aur IMEI check.</p>
-        </div>
-      </aside>
     </div>
 
     <section class="ms-price-lists-section" id="modelsPriceListSection" aria-label="Latest Mobile Phones Models and Coming Soon Prices">
