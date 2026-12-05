@@ -584,7 +584,8 @@
         return;
       }
 
-      const val = (activePill.textContent || "").trim().toLowerCase();
+      const brandKeyAttr = activePill.getAttribute("data-brand-key");
+      const val = (brandKeyAttr || activePill.textContent || "").trim().toLowerCase();
       if (
         [
           "samsung",
