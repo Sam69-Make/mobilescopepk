@@ -115,7 +115,7 @@
       box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
     }
 
-    /* 3-Column Layout: Left Stacked Hubs+Tools, Center Catalog, Right Inline Advanced Filters + WhatMobile Menu */
+    /* 3-Column Layout: Left Stacked Hubs+Tools, Center Catalog, Right Unified MobileScopePk Filter Hub */
     .ms-main-workspace {
       display: grid;
       grid-template-columns: 215px minmax(0, 1fr) 265px;
@@ -210,11 +210,11 @@
       line-height: 1.4;
     }
 
-    /* Right Sidebar Inline Advanced Filters */
+    /* Unified Right Sidebar in MobileScopePk Design */
     .ms-right-sidebar {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
 
     .ms-inline-filters-box {
@@ -240,14 +240,46 @@
       color: var(--ms-navy);
     }
 
+    .ms-inline-shortcuts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .ms-shortcut-chip {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      text-decoration: none;
+    }
+
+    .ms-shortcut-chip:hover {
+      background: #dbeafe;
+    }
+
     .ms-inline-group {
       margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed #e2e8f0;
+    }
+
+    .ms-inline-group:last-of-type {
+      border-bottom: 0;
+      margin-bottom: 4px;
+      padding-bottom: 0;
     }
 
     .ms-inline-group-title {
       font-size: 12px;
       font-weight: 800;
-      color: #0f172a;
+      color: #0c1d37;
       margin-bottom: 6px;
     }
 
@@ -266,12 +298,18 @@
       color: #0c1d37;
       font-weight: 600;
       cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .ms-inline-pills .pill:hover {
+      border-color: #2563eb;
+      color: #1d4ed8;
     }
 
     .ms-inline-pills .pill.active {
-      background: #0c1d37;
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
       color: #ffffff;
-      border-color: #0c1d37;
+      border-color: #1d4ed8;
     }
 
     .ms-inline-actions {
@@ -280,73 +318,6 @@
       margin-top: 10px;
       padding-top: 8px;
       border-top: 1px solid #e2e8f0;
-    }
-
-    /* WhatMobile Style Ordered Directory Below Filters */
-    .ms-wm-directory-box {
-      background: linear-gradient(180deg, #163a70 0%, #0c1d37 100%);
-      color: #ffffff;
-      border-radius: 14px;
-      padding: 12px;
-      box-shadow: 0 8px 20px rgba(12, 29, 55, 0.14);
-    }
-
-    .ms-wm-top-links {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      margin-bottom: 10px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.18);
-    }
-
-    .ms-wm-top-links a {
-      color: #f8fafc;
-      text-decoration: underline;
-      font-size: 12.5px;
-      font-weight: 700;
-    }
-
-    .ms-wm-sec-heading {
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      color: #ffffff;
-      font-size: 12px;
-      font-weight: 800;
-      padding: 5px 8px;
-      border-radius: 6px;
-      margin: 10px 0 6px;
-      letter-spacing: 0.2px;
-    }
-
-    .ms-wm-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .ms-wm-list li a,
-    .ms-wm-list li button {
-      display: inline-block;
-      width: 100%;
-      text-align: left;
-      background: transparent;
-      border: 0;
-      padding: 2px 4px;
-      color: #e2e8f0;
-      font-size: 12px;
-      text-decoration: none;
-      cursor: pointer;
-      border-radius: 4px;
-    }
-
-    .ms-wm-list li a:hover,
-    .ms-wm-list li button:hover {
-      background: rgba(255, 255, 255, 0.14);
-      color: #ffffff;
     }
 
     #catalogViewTabs .pill {
@@ -838,11 +809,17 @@
         </div>
       </section>
 
-      <!-- Right Column: Inline Advanced Filters + Ordered WhatMobile Filter Directory -->
-      <aside class="ms-right-sidebar" id="rightInlineFilters" aria-label="Right Sidebar Filters and Directory">
+      <!-- Right Column: Merged MobileScopePk Filter Panel (No Duplicates, Native Design) -->
+      <aside class="ms-right-sidebar" id="rightInlineFilters" aria-label="Right Sidebar Filters">
         <div class="ms-inline-filters-box" id="filterDrawer">
           <div class="ms-inline-filters-header">
-            <strong>Advanced Filters</strong>
+            <strong>Smart Filters &amp; Specs</strong>
+          </div>
+
+          <div class="ms-inline-shortcuts">
+            <a href="pta-imei.html" class="ms-shortcut-chip">Block Stolen Mobile</a>
+            <a href="#rightInlineFilters" class="ms-shortcut-chip">Advance Search</a>
+            <a href="updates.html#reviews" class="ms-shortcut-chip">Video Reviews</a>
           </div>
 
           <div class="drawer-body">
@@ -850,37 +827,80 @@
               <div class="ms-inline-group-title">Brand</div>
               <div class="pill-wrap ms-inline-pills">
                 <button type="button" class="pill">Samsung</button>
-                <button type="button" class="pill">Vivo</button>
-                <button type="button" class="pill">Tecno</button>
-                <button type="button" class="pill">Nokia</button>
-                <button type="button" class="pill">Vgotel</button>
-                <button type="button" class="pill">Apple</button>
-                <button type="button" class="pill">Oppo</button>
-                <button type="button" class="pill">itel</button>
-                <button type="button" class="pill">Sony</button>
-                <button type="button" class="pill">QMobile</button>
-                <button type="button" class="pill">Google</button>
-                <button type="button" class="pill">Realme</button>
-                <button type="button" class="pill">Sparx</button>
-                <button type="button" class="pill">ZTE</button>
-                <button type="button" class="pill">Xiaomi</button>
                 <button type="button" class="pill">Infinix</button>
-                <button type="button" class="pill">OnePlus</button>
+                <button type="button" class="pill">Vivo</button>
                 <button type="button" class="pill">Honor</button>
-                <button type="button" class="pill">Dcode</button>
+                <button type="button" class="pill">Oppo</button>
+                <button type="button" class="pill">Realme</button>
+                <button type="button" class="pill">Nokia</button>
+                <button type="button" class="pill">Xiaomi</button>
                 <button type="button" class="pill">Huawei</button>
+                <button type="button" class="pill">Apple</button>
+                <button type="button" class="pill">Tecno</button>
+                <button type="button" class="pill">ZTE</button>
+                <button type="button" class="pill">Sparx</button>
+                <button type="button" class="pill">Dcode</button>
+                <button type="button" class="pill">QMobile</button>
+                <button type="button" class="pill">Lenovo</button>
+                <button type="button" class="pill">Sony</button>
+                <button type="button" class="pill">Nothing</button>
+                <button type="button" class="pill">itel</button>
+                <button type="button" class="pill">OnePlus</button>
+                <button type="button" class="pill">Telenor</button>
+                <button type="button" class="pill">Alcatel</button>
+                <button type="button" class="pill">HTC</button>
+                <button type="button" class="pill">GRight</button>
+                <button type="button" class="pill">G'Five</button>
+                <button type="button" class="pill">Vgotel</button>
+                <button type="button" class="pill">Google</button>
               </div>
             </div>
 
             <div class="ms-inline-group">
-              <div class="ms-inline-group-title">Price Bracket (PKR)</div>
+              <div class="ms-inline-group-title">Price Range (PKR)</div>
               <div class="pill-wrap ms-inline-pills">
-                <button type="button" class="pill">Under 10k</button>
-                <button type="button" class="pill">Under 15k</button>
-                <button type="button" class="pill">15k - 30k</button>
+                <button type="button" class="pill" data-wm-price-max="5000">Under 5k</button>
+                <button type="button" class="pill" data-wm-price-range="5001-10000">5k - 10k</button>
+                <button type="button" class="pill" data-wm-price-range="10001-15000">10k - 15k</button>
+                <button type="button" class="pill" data-wm-price-range="15001-25000">15k - 25k</button>
+                <button type="button" class="pill" data-wm-price-range="25001-35000">25k - 35k</button>
+                <button type="button" class="pill" data-wm-price-range="35001-45000">35k - 45k</button>
+                <button type="button" class="pill" data-wm-price-min="45001">Above 45k</button>
                 <button type="button" class="pill">30k - 50k</button>
                 <button type="button" class="pill">50k - 100k</button>
                 <button type="button" class="pill">Above 100k</button>
+                <button type="button" class="pill" data-wm-price-all="1">All Prices</button>
+              </div>
+            </div>
+
+            <div class="ms-inline-group">
+              <div class="ms-inline-group-title">Network</div>
+              <div class="pill-wrap ms-inline-pills">
+                <button type="button" class="pill" data-wm-network="4g">4G</button>
+                <button type="button" class="pill" data-wm-network="5g">5G</button>
+              </div>
+            </div>
+
+            <div class="ms-inline-group">
+              <div class="ms-inline-group-title">RAM</div>
+              <div class="pill-wrap ms-inline-pills">
+                <button type="button" class="pill" data-wm-ram="2gb">2GB</button>
+                <button type="button" class="pill" data-wm-ram="3gb">3GB</button>
+                <button type="button" class="pill" data-wm-ram="4gb">4GB</button>
+                <button type="button" class="pill" data-wm-ram="6gb">6GB</button>
+                <button type="button" class="pill" data-wm-ram="8gb">8GB</button>
+                <button type="button" class="pill" data-wm-ram="12gb+">12GB+</button>
+              </div>
+            </div>
+
+            <div class="ms-inline-group">
+              <div class="ms-inline-group-title">Screen Size</div>
+              <div class="pill-wrap ms-inline-pills">
+                <button type="button" class="pill" data-wm-screen="under-3">Less than 3"</button>
+                <button type="button" class="pill" data-wm-screen="3-4">3.0" - 4.0"</button>
+                <button type="button" class="pill" data-wm-screen="4.1-4.9">4.1" - 4.9"</button>
+                <button type="button" class="pill" data-wm-screen="5-6.9">5.0" - 6.9"</button>
+                <button type="button" class="pill" data-wm-screen="7-8.9">7.0" - 8.9"</button>
               </div>
             </div>
 
@@ -898,7 +918,7 @@
             </div>
 
             <div class="ms-inline-group">
-              <div class="ms-inline-group-title">Camera (MP)</div>
+              <div class="ms-inline-group-title">Camera</div>
               <div class="pill-wrap ms-inline-pills">
                 <button type="button" class="pill">108MP+</button>
                 <button type="button" class="pill">64MP+</button>
@@ -907,11 +927,38 @@
                 <button type="button" class="pill">32MP</button>
                 <button type="button" class="pill">20MP</button>
                 <button type="button" class="pill">16MP</button>
-                <button type="button" class="pill">13MP+</button>
-                <button type="button" class="pill">8MP</button>
-                <button type="button" class="pill">5MP</button>
-                <button type="button" class="pill">VGA Cam or Less</button>
-                <button type="button" class="pill">Without Camera</button>
+                <button type="button" class="pill" data-wm-cam="13">13MP</button>
+                <button type="button" class="pill" data-wm-cam="8">8MP</button>
+                <button type="button" class="pill" data-wm-cam="5">5MP</button>
+                <button type="button" class="pill" data-wm-cam="3">3MP</button>
+                <button type="button" class="pill" data-wm-cam="2">2MP</button>
+                <button type="button" class="pill" data-wm-cam="1">1MP</button>
+                <button type="button" class="pill" data-wm-cam="vga">VGA or Less</button>
+                <button type="button" class="pill" data-wm-cam="none">Without Camera</button>
+              </div>
+            </div>
+
+            <div class="ms-inline-group">
+              <div class="ms-inline-group-title">Features &amp; Type</div>
+              <div class="pill-wrap ms-inline-pills">
+                <button type="button" class="pill" data-wm-type="camera">Camera</button>
+                <button type="button" class="pill" data-wm-type="video">Video Recording</button>
+                <button type="button" class="pill" data-wm-type="bluetooth">Bluetooth</button>
+                <button type="button" class="pill" data-wm-type="dual-sim">Dual SIM</button>
+                <button type="button" class="pill" data-wm-type="wlan">Wireless LAN</button>
+                <button type="button" class="pill" data-wm-type="mp3">MP3 Playback</button>
+                <button type="button" class="pill" data-wm-type="fm">FM Radio</button>
+                <button type="button" class="pill" data-wm-type="sd">Memory Card</button>
+              </div>
+            </div>
+
+            <div class="ms-inline-group">
+              <div class="ms-inline-group-title">Operating System</div>
+              <div class="pill-wrap ms-inline-pills">
+                <button type="button" class="pill" data-wm-os="android">Android</button>
+                <button type="button" class="pill" data-wm-os="feature">Feature / Keypad</button>
+                <button type="button" class="pill" data-wm-os="windows">Windows</button>
+                <button type="button" class="pill" data-wm-os="all">All Smartphones</button>
               </div>
             </div>
           </div>
@@ -920,112 +967,6 @@
             <button type="button" class="btn-outline-dark" id="resetFiltersBtn" style="flex:1;padding:7px 8px;font-size:12px;">Reset</button>
             <button type="button" class="btn-primary" id="applyFiltersBtn" style="flex:1;padding:7px 8px;font-size:12px;">Apply Filters</button>
           </div>
-        </div>
-
-        <div class="ms-wm-directory-box" aria-label="Quick Mobile Directory">
-          <div class="ms-wm-top-links">
-            <a href="pta-imei.html">Block Stolen Mobile</a>
-            <a href="#rightInlineFilters">Advance Search</a>
-            <a href="updates.html#reviews">Video Reviews</a>
-          </div>
-
-          <div class="ms-wm-sec-heading">Search by Network</div>
-          <ul class="ms-wm-list">
-            <li><button type="button" data-wm-network="4g">4G Mobile Prices</button></li>
-            <li><button type="button" data-wm-network="5g">5G Mobiles</button></li>
-          </ul>
-
-          <div class="ms-wm-sec-heading">Search by Brand</div>
-          <ul class="ms-wm-list">
-            <li><button type="button" data-wm-brand="samsung">Samsung Mobile</button></li>
-            <li><button type="button" data-wm-brand="infinix">Infinix Mobile</button></li>
-            <li><button type="button" data-wm-brand="vivo">Vivo</button></li>
-            <li><button type="button" data-wm-brand="honor">Honor Mobile</button></li>
-            <li><button type="button" data-wm-brand="oppo">OPPO Mobile</button></li>
-            <li><button type="button" data-wm-brand="realme">Realme Mobile</button></li>
-            <li><button type="button" data-wm-brand="nokia">Nokia</button></li>
-            <li><button type="button" data-wm-brand="xiaomi">Xiaomi Mobile</button></li>
-            <li><button type="button" data-wm-brand="huawei">Huawei Mobile</button></li>
-            <li><button type="button" data-wm-brand="apple">Apple iPhone</button></li>
-            <li><button type="button" data-wm-brand="tecno">Tecno Mobile</button></li>
-            <li><button type="button" data-wm-brand="zte">ZTE Mobile</button></li>
-            <li><button type="button" data-wm-brand="sparx">Sparx Mobile</button></li>
-            <li><button type="button" data-wm-brand="dcode">Dcode</button></li>
-            <li><button type="button" data-wm-brand="qmobile">QMobile</button></li>
-            <li><button type="button" data-wm-brand="lenovo">Lenovo Mobile</button></li>
-            <li><button type="button" data-wm-brand="sony">Sony</button></li>
-            <li><button type="button" data-wm-brand="nothing">Nothing Phones</button></li>
-            <li><button type="button" data-wm-brand="itel">itel</button></li>
-            <li><button type="button" data-wm-brand="oneplus">OnePlus</button></li>
-            <li><button type="button" data-wm-brand="telenor">Telenor</button></li>
-            <li><button type="button" data-wm-brand="alcatel">Alcatel</button></li>
-            <li><button type="button" data-wm-brand="htc">HTC</button></li>
-            <li><button type="button" data-wm-brand="gright">GRight</button></li>
-            <li><button type="button" data-wm-brand="g'five">G'Five</button></li>
-          </ul>
-
-          <div class="ms-wm-sec-heading">Search by Price</div>
-          <ul class="ms-wm-list">
-            <li><button type="button" data-wm-price-min="45001">Prices &gt; 45,000</button></li>
-            <li><button type="button" data-wm-price-range="35001-45000">35,001 - 45,000</button></li>
-            <li><button type="button" data-wm-price-range="25001-35000">25,001 - 35,000</button></li>
-            <li><button type="button" data-wm-price-range="15001-25000">15,001 - 25,000</button></li>
-            <li><button type="button" data-wm-price-range="10001-15000">10,001 - 15,000</button></li>
-            <li><button type="button" data-wm-price-range="5001-10000">5,001 - 10,000</button></li>
-            <li><button type="button" data-wm-price-max="5000">Prices &lt; 5000</button></li>
-            <li><button type="button" data-wm-price-all="1">All Mobile Prices</button></li>
-          </ul>
-
-          <div class="ms-wm-sec-heading">Search by RAM</div>
-          <ul class="ms-wm-list">
-            <li><button type="button" data-wm-ram="2gb">2GB RAM</button></li>
-            <li><button type="button" data-wm-ram="3gb">3GB RAM</button></li>
-            <li><button type="button" data-wm-ram="4gb">4GB RAM</button></li>
-            <li><button type="button" data-wm-ram="6gb">6GB RAM</button></li>
-            <li><button type="button" data-wm-ram="8gb">8GB RAM</button></li>
-            <li><button type="button" data-wm-ram="12gb+">12GB &amp; above RAM</button></li>
-          </ul>
-
-          <div class="ms-wm-sec-heading">Search by Screen</div>
-          <ul class="ms-wm-list">
-            <li><button type="button" data-wm-screen="under-3">Less Than 3 Inches</button></li>
-            <li><button type="button" data-wm-screen="3-4">3.0 inch - 4.0 inch</button></li>
-            <li><button type="button" data-wm-screen="4.1-4.9">4.1 inch - 4.9 inch</button></li>
-            <li><button type="button" data-wm-screen="5-6.9">5.0 inch - 6.9 inch</button></li>
-            <li><button type="button" data-wm-screen="7-8.9">7.0 inch - 8.9 inch</button></li>
-          </ul>
-
-          <div class="ms-wm-sec-heading">Search by Cam</div>
-          <ul class="ms-wm-list">
-            <li><button type="button" data-wm-cam="13">13 MP Mobiles</button></li>
-            <li><button type="button" data-wm-cam="8">8 MP Mobiles</button></li>
-            <li><button type="button" data-wm-cam="5">5 MP Mobiles</button></li>
-            <li><button type="button" data-wm-cam="3">3 MP Mobiles</button></li>
-            <li><button type="button" data-wm-cam="2">2 MP Mobiles</button></li>
-            <li><button type="button" data-wm-cam="1">1 MP Mobiles</button></li>
-            <li><button type="button" data-wm-cam="vga">VGA Cam or less</button></li>
-            <li><button type="button" data-wm-cam="none">Without Camera</button></li>
-          </ul>
-
-          <div class="ms-wm-sec-heading">Search by Type</div>
-          <ul class="ms-wm-list">
-            <li><button type="button" data-wm-type="camera">Camera Mobiles</button></li>
-            <li><button type="button" data-wm-type="video">Video Recording</button></li>
-            <li><button type="button" data-wm-type="bluetooth">Bluetooth Mobiles</button></li>
-            <li><button type="button" data-wm-type="dual-sim">Dual Sim Phones</button></li>
-            <li><button type="button" data-wm-type="wlan">Wireless LAN</button></li>
-            <li><button type="button" data-wm-type="mp3">MP3 Playback</button></li>
-            <li><button type="button" data-wm-type="fm">FM Radio Mobiles</button></li>
-            <li><button type="button" data-wm-type="sd">Memory Card</button></li>
-          </ul>
-
-          <div class="ms-wm-sec-heading">Search by OS</div>
-          <ul class="ms-wm-list">
-            <li><button type="button" data-wm-os="android">Android Phones</button></li>
-            <li><button type="button" data-wm-os="feature">Feature Phones</button></li>
-            <li><button type="button" data-wm-os="windows">Windows Phones</button></li>
-            <li><button type="button" data-wm-os="all">All Smartphones</button></li>
-          </ul>
         </div>
       </aside>
     </div>
