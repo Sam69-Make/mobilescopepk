@@ -537,7 +537,9 @@
       box-shadow: 0 14px 28px rgba(15, 23, 42, 0.12);
     }
 
+    /* Tab-driven status badge: hidden on Prices tab, shown on Latest & Coming Soon tabs */
     .ms-status-badge {
+      display: none;
       position: absolute;
       top: 10px;
       left: 10px;
@@ -550,6 +552,11 @@
       border-radius: 999px;
       color: #ffffff;
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.14);
+    }
+
+    body[data-ms-tab="latest"] .ms-status-badge,
+    body[data-ms-tab="coming-soon"] .ms-status-badge {
+      display: inline-block;
     }
 
     .ms-badge-latest {
@@ -1357,7 +1364,7 @@
     }
   </style>
 </head>
-<body>
+<body data-ms-tab="prices">
   <header class="site-header">
     <div class="container header-inner">
       <a href="./" class="brand" aria-label="MobileScopePk Home">
@@ -1921,6 +1928,48 @@
         });
       }
 
+      // Sync card badge text with active catalog tab:
+      // prices -> hidden, latest -> LATEST, coming-soon -> EXPECTED
+      function getActiveCatalogTab() {
+        const tabsWrap = document.getElementById("catalogViewTabs");
+        const activeBtn = tabsWrap ? tabsWrap.querySelector(".pill.active[data-view-tab]") : null;
+        const tabKey = (activeBtn && activeBtn.getAttribute("data-view-tab")) || document.body.getAttribute("data-ms-tab") || "prices";
+        document.body.setAttribute("data-ms-tab", tabKey);
+        return tabKey;
+      }
+
+      function syncTabBadges(rootEl) {
+        const tabKey = getActiveCatalogTab();
+        const scope = rootEl || document;
+        const badges = scope.querySelectorAll(".ms-status-badge");
+        badges.forEach(function (badge) {
+          badge.classList.remove("ms-badge-latest", "ms-badge-new", "ms-badge-expected", "ms-badge-old");
+          if (tabKey === "latest") {
+            badge.textContent = "LATEST";
+            badge.classList.add("ms-badge-latest");
+          } else if (tabKey === "coming-soon") {
+            badge.textContent = "EXPECTED";
+            badge.classList.add("ms-badge-expected");
+          } else {
+            badge.textContent = "";
+          }
+        });
+      }
+
+      const tabsContainer = document.getElementById("catalogViewTabs");
+      if (tabsContainer) {
+        tabsContainer.addEventListener("click", function (e) {
+          const btn = e.target.closest("[data-view-tab]");
+          if (!btn) return;
+          const tabKey = btn.getAttribute("data-view-tab") || "prices";
+          document.body.setAttribute("data-ms-tab", tabKey);
+          setTimeout(function () {
+            syncTabBadges(document);
+            renderMobilePriceRows();
+          }, 0);
+        });
+      }
+
       // Make Photo Box Clickable to Detail Page on Mobile & Relabel Compare Button to "Add to Compare"
       function enhanceMobileCards(rootEl) {
         if (!rootEl) return;
@@ -1964,6 +2013,7 @@
       }
 
       function renderMobilePriceRows() {
+        syncTabBadges(document);
         const container = document.getElementById("msMobilePriceRows");
         const sourceGrid = document.getElementById("verifiedPhoneCards");
         if (!container || !sourceGrid) return;
@@ -1998,6 +2048,7 @@
             matched.forEach(function (card) {
               row.appendChild(card.cloneNode(true));
             });
+            syncTabBadges(row);
             enhanceMobileCards(row);
             block.appendChild(row);
           } else {
