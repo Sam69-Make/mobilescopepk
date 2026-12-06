@@ -3,153 +3,243 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Latest Mobile News &amp; Market Updates Pakistan — MobileScopePk</title>
+  <title>Latest Mobile News &amp; Market Updates — MobileScopePk</title>
+  <meta name="description" content="Latest mobile news, Pakistan market price adjustments, PTA and kit phone updates, and buying guides on MobileScopePk." />
   <link rel="stylesheet" href="css/tokens.css" />
   <link rel="stylesheet" href="css/base.css" />
   <style>
-    .hub-hero {
-      background: #ffffff;
-      border: 1px solid #d5dde8;
-      border-radius: 12px;
-      padding: 20px;
-      margin: 18px 0 22px;
+    :root {
+      --ms-navy: #0c1d37;
+      --ms-royal: #1d4ed8;
+      --ms-cyan: #0ea5e9;
+      --ms-emerald: #059669;
+      --ms-bg: #f4f7fb;
+      --ms-card: #ffffff;
+      --ms-border: #dce4ef;
     }
-    .hub-hero h1 {
-      margin: 0 0 8px;
-      font-size: 24px;
-      color: #0b1f3a;
+
+    body {
+      background: linear-gradient(180deg, #eef4ff 0%, var(--ms-bg) 260px, var(--ms-bg) 100%);
+      color: var(--ms-navy);
+      overflow-x: hidden;
     }
-    .hub-hero p {
+
+    .site-header {
+      background: linear-gradient(90deg, #09162b 0%, #102a54 55%, #163a70 100%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .brand-mark {
+      background: linear-gradient(135deg, #38bdf8 0%, #2563eb 100%);
+      color: #ffffff;
+      font-weight: 800;
+    }
+
+    .main-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .main-nav a {
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 9px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    .ms-news-hero {
+      margin-top: 18px;
+      background: linear-gradient(135deg, #0c1f3d 0%, #1e1b4b 55%, #1b4d8f 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 22px 20px;
+      box-shadow: 0 12px 28px rgba(12, 31, 61, 0.14);
+    }
+
+    .ms-news-hero h1 {
+      margin: 0 0 6px;
+      font-size: 25px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .ms-news-hero p {
       margin: 0;
-      font-size: 14px;
-      color: #3c5068;
-      line-height: 1.5;
+      font-size: 13.5px;
+      color: #e2e8f0;
     }
-    .news-grid {
+
+    .ms-news-grid {
+      margin-top: 20px;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 16px;
-      margin-bottom: 24px;
     }
-    .news-card {
+
+    .ms-news-card {
       background: #ffffff;
-      border: 1px solid #d5dde8;
-      border-radius: 12px;
-      padding: 18px;
+      border: 1px solid var(--ms-border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
-    .news-meta {
+
+    .ms-news-top {
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       gap: 8px;
-      margin-bottom: 8px;
-    }
-    .news-tag {
       font-size: 11.5px;
       font-weight: 700;
+    }
+
+    .ms-news-tag {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
       padding: 3px 9px;
       border-radius: 999px;
-      background: #e6eef8;
-      color: #0b1f3a;
     }
-    .news-date {
-      font-size: 12px;
-      color: #5a6e85;
+
+    .ms-news-date {
+      color: #64748b;
     }
-    .news-card h2 {
-      margin: 0 0 8px;
-      font-size: 16.5px;
+
+    .ms-news-card h2 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--ms-navy);
       line-height: 1.35;
-      color: #0b1f3a;
     }
-    .news-card p {
+
+    .ms-news-card p {
       margin: 0;
       font-size: 13.5px;
-      line-height: 1.5;
-      color: #3c5068;
+      line-height: 1.55;
+      color: #334155;
     }
-    .news-link {
+
+    .ms-news-link {
       font-size: 13px;
       font-weight: 700;
-      color: #0b1f3a;
+      color: #1d4ed8;
       text-decoration: none;
+    }
+
+    .ms-news-link:hover {
+      text-decoration: underline;
+    }
+
+    .ms-reviews-box {
+      margin-top: 22px;
+      background: #ffffff;
+      border: 1px solid var(--ms-border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+    }
+
+    .ms-reviews-box h2 {
+      margin: 0 0 6px;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ms-navy);
+    }
+
+    .ms-reviews-box p {
+      margin: 0;
+      font-size: 13.5px;
+      color: #334155;
     }
   </style>
 </head>
 <body>
   <header class="site-header">
-    <div class="container">
-      <a href="index.html" class="brand-logo">MobileScopePk</a>
-      <nav class="main-nav">
-        <a href="index.html">Phones</a>
-        <a href="compare/index.html">Compare (2–4)</a>
+    <div class="container header-inner">
+      <a href="./" class="brand" aria-label="MobileScopePk Home">
+        <span class="brand-mark">MS</span>
+        <span>MobileScopePk</span>
+      </a>
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="./">Phones</a>
+        <a href="compare/">Compare</a>
+        <a href="updates.html" aria-current="page">News</a>
         <a href="pta-imei.html">PTA &amp; IMEI</a>
         <a href="sim-packages.html">SIM Packages</a>
         <a href="troubleshooting.html">Troubleshooting</a>
-        <a href="updates.html" class="active">Latest Updates</a>
       </nav>
     </div>
   </header>
 
   <main class="container page-content">
-    <section class="hub-hero">
+    <section class="ms-news-hero">
       <h1>Latest Mobile News &amp; Market Updates (Pakistan)</h1>
       <p>Track price adjustments, PTA/DIRBS reminders, kit phone buying tips, and budget segment trends across Pakistan.</p>
     </section>
 
-    <div class="news-grid">
-      <article class="news-card">
+    <section class="ms-news-grid" aria-label="Market Updates List">
+      <article class="ms-news-card">
         <div>
-          <div class="news-meta">
-            <span class="news-tag">Price Update</span>
-            <span class="news-date">Dec 2026</span>
+          <div class="ms-news-top">
+            <span class="ms-news-tag">Price Update</span>
+            <span class="ms-news-date">Dec 2026</span>
           </div>
-          <h2>Mid-Range 4G Phones See Rs. 1,000–2,000 Retail Adjustments</h2>
-          <p>Popular box-pack options in the Rs. 25,000–50,000 bracket—including Samsung A15 and Redmi 13C—have seen minor wholesale stabilization.</p>
+          <h2 style="margin-top:8px;">Mid-Range 4G Phones Retail Adjustments</h2>
+          <p style="margin-top:6px;">Popular box pack options in the Rs. 25,000-50,000 bracket show minor market adjustments — verify current shop quotes before buying.</p>
         </div>
-        <a href="phone.html?model=samsung-a15-4g" class="news-link">Check Samsung A15 Specs &amp; Price &rarr;</a>
+        <a href="./" class="ms-news-link">Check Verified Phone Prices &rarr;</a>
       </article>
 
-      <article class="news-card">
+      <article class="ms-news-card">
         <div>
-          <div class="news-meta">
-            <span class="news-tag">PTA &amp; Kit Market</span>
-            <span class="news-date">Dec 2026</span>
+          <div class="ms-news-top">
+            <span class="ms-news-tag">PTA &amp; Kit Market</span>
+            <span class="ms-news-date">Dec 2026</span>
           </div>
-          <h2>Imported Kit Phones (Pixel &amp; iPhone) — Always Verify Dual IMEI</h2>
-          <p>Before buying any kit or used device in local markets, verify IMEI status via 8484 SMS or the official PTA DIRBS portal.</p>
+          <h2 style="margin-top:8px;">Imported Kit Phones — Always Verify IMEI &amp; PTA Status</h2>
+          <p style="margin-top:6px;">Before buying any kit or used device in local markets, check IMEI via *#06# and verify PTA/DIRBS status before final payment.</p>
         </div>
-        <a href="pta-imei.html" class="news-link">Open PTA &amp; IMEI Guide &rarr;</a>
+        <a href="pta-imei.html" class="ms-news-link">Open PTA &amp; IMEI Guide &rarr;</a>
       </article>
 
-      <article class="news-card">
+      <article class="ms-news-card">
         <div>
-          <div class="news-meta">
-            <span class="news-tag">Budget Segment</span>
-            <span class="news-date">Dec 2026</span>
+          <div class="ms-news-top">
+            <span class="ms-news-tag">Budget Segment</span>
+            <span class="ms-news-date">Dec 2026</span>
           </div>
-          <h2>Under Rs. 30,000 Buyers Prioritize 128GB+ Storage &amp; 90Hz Displays</h2>
-          <p>Budget models like Infinix Hot 40i, Tecno Spark 20, and itel A70 continue leading daily retail inquiries for practical storage.</p>
+          <h2 style="margin-top:8px;">Budget Buyers Prioritize Storage, Display &amp; Battery</h2>
+          <p style="margin-top:6px;">Compare models side by side to balance storage capacity, smooth display, camera setup, and battery life within your budget.</p>
         </div>
-        <a href="compare/index.html" class="news-link">Compare Models Side by Side &rarr;</a>
+        <a href="compare/" class="ms-news-link">Compare Models Side by Side &rarr;</a>
       </article>
-    </div>
+    </section>
+
+    <section class="ms-reviews-box" id="reviews" aria-label="Video Reviews">
+      <h2>Genuine Video Reviews</h2>
+      <p>Hands-on camera, performance, battery, and PTA buying notes will appear here as verified video review entries are published.</p>
+    </section>
   </main>
 
   <footer class="site-footer">
     <div class="container">
-      <div class="footer-links">
-        <a href="legal/about.html">About</a>
+      <nav class="footer-links" aria-label="Legal and Info Links">
+        <a href="legal/about.html">About Us</a>
         <a href="legal/contact.html">Contact</a>
         <a href="legal/privacy-policy.html">Privacy Policy</a>
-        <a href="legal/terms.html">Terms</a>
+        <a href="legal/terms.html">Terms &amp; Conditions</a>
         <a href="legal/disclaimer.html">Disclaimer</a>
-      </div>
-      <p>MobileScopePk — Verified Mobile Specs &amp; Guides in Pakistan</p>
+        <a href="legal/editorial-policy.html">Editorial Policy</a>
+      </nav>
+      <p style="margin:0;">&copy; 2026 MobileScopePk. Independent mobile specs, prices, and technology guides for Pakistan.</p>
     </div>
   </footer>
 </body>
