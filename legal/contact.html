@@ -3,46 +3,273 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Contact Us — MobileScopePk</title>
+  <title>Contact MobileScopePk — Support, Price Corrections &amp; Inquiries</title>
+  <meta name="description" content="Contact MobileScopePk for phone price or specification corrections in Pakistan, general inquiries, collaborations, and site feedback." />
   <link rel="stylesheet" href="../css/tokens.css" />
   <link rel="stylesheet" href="../css/base.css" />
+  <style>
+    :root {
+      --ms-navy: #0c1d37;
+      --ms-royal: #1d4ed8;
+      --ms-cyan: #0ea5e9;
+      --ms-emerald: #059669;
+      --ms-bg: #f4f7fb;
+      --ms-card: #ffffff;
+      --ms-border: #dce4ef;
+    }
+
+    body {
+      background: linear-gradient(180deg, #eef4ff 0%, var(--ms-bg) 260px, var(--ms-bg) 100%);
+      color: var(--ms-navy);
+      overflow-x: hidden;
+    }
+
+    .site-header {
+      background: linear-gradient(90deg, #09162b 0%, #102a54 55%, #163a70 100%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .brand-mark {
+      background: linear-gradient(135deg, #38bdf8 0%, #2563eb 100%);
+      color: #ffffff;
+      font-weight: 800;
+    }
+
+    .main-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .main-nav a {
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 9px;
+      border-radius: 8px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .ms-contact-hero {
+      margin-top: 18px;
+      background: linear-gradient(135deg, #0c1f3d 0%, #1e1b4b 55%, #1b4d8f 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 24px 20px;
+      box-shadow: 0 12px 28px rgba(12, 31, 61, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .ms-contact-hero h1 {
+      margin: 0 0 6px;
+      font-size: 25px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .ms-contact-hero p {
+      margin: 0;
+      font-size: 13.5px;
+      color: #e2e8f0;
+    }
+
+    .ms-contact-grid {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+      gap: 16px;
+    }
+
+    .ms-contact-card {
+      background: #ffffff;
+      border: 1px solid var(--ms-border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .ms-contact-tag {
+      display: inline-block;
+      width: fit-content;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+    }
+
+    .ms-contact-tag-mint {
+      background: #ecfdf5;
+      color: #047857;
+      border-color: #a7f3d0;
+    }
+
+    .ms-contact-tag-amber {
+      background: #fffbeb;
+      color: #b45309;
+      border-color: #fde68a;
+    }
+
+    .ms-contact-card h2 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--ms-navy);
+    }
+
+    .ms-contact-card p,
+    .ms-contact-card li {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #334155;
+    }
+
+    .ms-contact-card ul {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .ms-contact-link {
+      font-size: 13px;
+      font-weight: 700;
+      color: #1d4ed8;
+      text-decoration: none;
+    }
+
+    .ms-contact-link:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 900px) {
+      .site-header {
+        position: static !important;
+        height: auto !important;
+        max-height: none !important;
+      }
+
+      .header-inner {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 8px !important;
+        padding: 10px 12px !important;
+        height: auto !important;
+        max-height: none !important;
+      }
+
+      .main-nav {
+        order: 3;
+        width: 100% !important;
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 6px !important;
+        padding: 4px 0 2px !important;
+        max-height: 44px !important;
+      }
+
+      .main-nav::-webkit-scrollbar {
+        display: none;
+      }
+
+      .main-nav a {
+        font-size: 12px !important;
+        padding: 5px 10px !important;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 999px;
+      }
+
+      .ms-contact-hero {
+        padding: 16px 14px;
+        border-radius: 14px;
+      }
+
+      .ms-contact-hero h1 {
+        font-size: 20px;
+      }
+    }
+  </style>
 </head>
 <body>
   <header class="site-header">
-    <div class="container">
-      <a href="../index.html" class="brand-logo">MobileScopePk</a>
-      <nav class="main-nav">
-        <a href="../index.html">Phones</a>
-        <a href="../compare/index.html">Compare (2–4)</a>
-        <a href="about.html">About</a>
-        <a href="contact.html" class="active">Contact</a>
+    <div class="container header-inner">
+      <a href="../" class="brand" aria-label="MobileScopePk Home">
+        <span class="brand-mark">MS</span>
+        <span>MobileScopePk</span>
+      </a>
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="../">Phones</a>
+        <a href="../#rightInlineFilters">Search by Brand</a>
+        <a href="../#rightInlineFilters">Keypad Phones</a>
+        <a href="../">Home</a>
+        <a href="../compare/">Compare</a>
+        <a href="../updates.html">News</a>
+        <a href="../updates.html#reviews">Reviews</a>
+        <a href="contact.html" aria-current="page">Contact Us</a>
+        <a href="about.html#outlets">Outlets</a>
+        <a href="../pta-imei.html">PTA &amp; IMEI</a>
+        <a href="../sim-packages.html">SIM Packages</a>
+        <a href="../troubleshooting.html">Troubleshooting</a>
       </nav>
     </div>
   </header>
 
   <main class="container page-content">
-    <h1>Contact MobileScopePk</h1>
-    <p>Have a question about a phone listing, spotted a price or specification discrepancy in Pakistan, or want to share feedback? Reach out to us using the details below.</p>
+    <section class="ms-contact-hero">
+      <h1>Contact MobileScopePk</h1>
+      <p>Have a question about a phone listing, spotted a price or specification discrepancy in Pakistan, or want to share feedback? Reach out using the details below.</p>
+    </section>
 
-    <h2>How to Reach Us</h2>
-    <ul>
-      <li><strong>Price &amp; Spec Corrections:</strong> Include the phone model, RAM/storage variant, PTA status, and current market price context so we can review it accurately.</li>
-      <li><strong>General Inquiries &amp; Partnerships:</strong> Reach out for informational collaborations, guide requests, or general site feedback.</li>
-      <li><strong>Response &amp; Review:</strong> Submissions are reviewed periodically as listings and market guides are updated.</li>
-    </ul>
+    <section class="ms-contact-grid" aria-label="How to Reach MobileScopePk">
+      <article class="ms-contact-card">
+        <span class="ms-contact-tag">Price &amp; Spec Corrections</span>
+        <h2>Report Listing Updates</h2>
+        <p>Include the exact phone model, RAM/storage variant, PTA status, and current Pakistan market price context so we can review it accurately.</p>
+        <a href="../" class="ms-contact-link">Browse Verified Phone Database &rarr;</a>
+      </article>
+
+      <article class="ms-contact-card">
+        <span class="ms-contact-tag ms-contact-tag-mint">General Inquiries</span>
+        <h2>Partnerships &amp; Feedback</h2>
+        <p>Reach out for informational collaborations, guide requests, outlet details, or general website suggestions for Pakistan users.</p>
+        <a href="about.html#outlets" class="ms-contact-link">View About &amp; Outlets Info &rarr;</a>
+      </article>
+
+      <article class="ms-contact-card">
+        <span class="ms-contact-tag ms-contact-tag-amber">Review Process</span>
+        <h2>How Submissions Are Handled</h2>
+        <ul>
+          <li>Price and specification reports are reviewed periodically as listings are updated.</li>
+          <li>Always verify IMEI via <code>*#06#</code> and final shop rates before purchase.</li>
+        </ul>
+      </article>
+    </section>
   </main>
 
-  <footer class="site-footer">
+  <footer class="site-footer" id="footerSection">
     <div class="container">
-      <div class="footer-links">
-        <a href="about.html">About</a>
+      <nav class="footer-links" aria-label="Legal and Info Links">
+        <a href="about.html">About Us</a>
         <a href="contact.html">Contact</a>
         <a href="privacy-policy.html">Privacy Policy</a>
-        <a href="terms.html">Terms</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
         <a href="disclaimer.html">Disclaimer</a>
         <a href="editorial-policy.html">Editorial Policy</a>
-      </div>
-      <p>MobileScopePk — Verified Mobile Specs &amp; Guides in Pakistan</p>
+      </nav>
+      <p style="margin:0;">&copy; 2026 MobileScopePk. Independent mobile specs, prices, and technology guides for Pakistan.</p>
     </div>
   </footer>
 </body>
