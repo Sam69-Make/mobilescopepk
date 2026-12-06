@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Latest Mobile News &amp; Market Updates — MobileScopePk</title>
-  <meta name="description" content="Latest mobile news, Pakistan market price adjustments, PTA and kit phone updates, and buying guides on MobileScopePk." />
+  <title>Latest Mobile News, Reviews &amp; Market Updates — MobileScopePk</title>
+  <meta name="description" content="Latest mobile news, Pakistan market price adjustments, video reviews, PTA and kit phone updates, and buying guides on MobileScopePk." />
   <link rel="stylesheet" href="css/tokens.css" />
   <link rel="stylesheet" href="css/base.css" />
   <style>
@@ -16,6 +16,10 @@
       --ms-bg: #f4f7fb;
       --ms-card: #ffffff;
       --ms-border: #dce4ef;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
@@ -48,6 +52,7 @@
       padding: 6px 9px;
       border-radius: 8px;
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .ms-news-hero {
@@ -55,8 +60,9 @@
       background: linear-gradient(135deg, #0c1f3d 0%, #1e1b4b 55%, #1b4d8f 100%);
       color: #ffffff;
       border-radius: 18px;
-      padding: 22px 20px;
-      box-shadow: 0 12px 28px rgba(12, 31, 61, 0.14);
+      padding: 24px 20px;
+      box-shadow: 0 12px 28px rgba(12, 31, 61, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.12);
     }
 
     .ms-news-hero h1 {
@@ -75,7 +81,7 @@
     .ms-news-grid {
       margin-top: 20px;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
       gap: 16px;
     }
 
@@ -88,7 +94,14 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+
+    .ms-news-card:hover {
+      transform: translateY(-3px);
+      border-color: #60a5fa;
+      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.09);
     }
 
     .ms-news-top {
@@ -108,12 +121,24 @@
       border-radius: 999px;
     }
 
+    .ms-news-tag-mint {
+      background: #ecfdf5;
+      color: #047857;
+      border-color: #a7f3d0;
+    }
+
+    .ms-news-tag-amber {
+      background: #fffbeb;
+      color: #b45309;
+      border-color: #fde68a;
+    }
+
     .ms-news-date {
       color: #64748b;
     }
 
     .ms-news-card h2 {
-      margin: 0;
+      margin: 8px 0 6px;
       font-size: 17px;
       font-weight: 800;
       color: var(--ms-navy);
@@ -143,21 +168,93 @@
       background: #ffffff;
       border: 1px solid var(--ms-border);
       border-radius: 16px;
-      padding: 18px;
+      padding: 18px 20px;
       box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
     }
 
+    .ms-reviews-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
     .ms-reviews-box h2 {
-      margin: 0 0 6px;
+      margin: 0;
       font-size: 18px;
       font-weight: 800;
       color: var(--ms-navy);
     }
 
+    .ms-reviews-badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #047857;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
     .ms-reviews-box p {
       margin: 0;
       font-size: 13.5px;
+      line-height: 1.55;
       color: #334155;
+    }
+
+    @media (max-width: 900px) {
+      .site-header {
+        position: static !important;
+        height: auto !important;
+        max-height: none !important;
+      }
+
+      .header-inner {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 8px !important;
+        padding: 10px 12px !important;
+        height: auto !important;
+        max-height: none !important;
+      }
+
+      .main-nav {
+        order: 3;
+        width: 100% !important;
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 6px !important;
+        padding: 4px 0 2px !important;
+        max-height: 44px !important;
+      }
+
+      .main-nav::-webkit-scrollbar {
+        display: none;
+      }
+
+      .main-nav a {
+        font-size: 12px !important;
+        padding: 5px 10px !important;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 999px;
+      }
+
+      .ms-news-hero {
+        padding: 16px 14px;
+        border-radius: 14px;
+      }
+
+      .ms-news-hero h1 {
+        font-size: 20px;
+      }
     }
   </style>
 </head>
@@ -170,8 +267,14 @@
       </a>
       <nav class="main-nav" aria-label="Primary Navigation">
         <a href="./">Phones</a>
+        <a href="./#rightInlineFilters">Search by Brand</a>
+        <a href="./#rightInlineFilters">Keypad Phones</a>
+        <a href="./">Home</a>
         <a href="compare/">Compare</a>
         <a href="updates.html" aria-current="page">News</a>
+        <a href="updates.html#reviews">Reviews</a>
+        <a href="legal/contact.html">Contact Us</a>
+        <a href="legal/about.html#outlets">Outlets</a>
         <a href="pta-imei.html">PTA &amp; IMEI</a>
         <a href="sim-packages.html">SIM Packages</a>
         <a href="troubleshooting.html">Troubleshooting</a>
@@ -192,8 +295,8 @@
             <span class="ms-news-tag">Price Update</span>
             <span class="ms-news-date">Dec 2026</span>
           </div>
-          <h2 style="margin-top:8px;">Mid-Range 4G Phones Retail Adjustments</h2>
-          <p style="margin-top:6px;">Popular box pack options in the Rs. 25,000-50,000 bracket show minor market adjustments — verify current shop quotes before buying.</p>
+          <h2>Mid-Range 4G Phones Retail Adjustments</h2>
+          <p>Popular box pack options in the Rs. 25,000-50,000 bracket show minor market adjustments — verify current shop quotes before buying.</p>
         </div>
         <a href="./" class="ms-news-link">Check Verified Phone Prices &rarr;</a>
       </article>
@@ -201,11 +304,11 @@
       <article class="ms-news-card">
         <div>
           <div class="ms-news-top">
-            <span class="ms-news-tag">PTA &amp; Kit Market</span>
+            <span class="ms-news-tag ms-news-tag-amber">PTA &amp; Kit Market</span>
             <span class="ms-news-date">Dec 2026</span>
           </div>
-          <h2 style="margin-top:8px;">Imported Kit Phones — Always Verify IMEI &amp; PTA Status</h2>
-          <p style="margin-top:6px;">Before buying any kit or used device in local markets, check IMEI via *#06# and verify PTA/DIRBS status before final payment.</p>
+          <h2>Imported Kit Phones — Always Verify IMEI &amp; PTA Status</h2>
+          <p>Before buying any kit or used device in local markets, check IMEI via *#06# and verify PTA/DIRBS status before final payment.</p>
         </div>
         <a href="pta-imei.html" class="ms-news-link">Open PTA &amp; IMEI Guide &rarr;</a>
       </article>
@@ -213,23 +316,26 @@
       <article class="ms-news-card">
         <div>
           <div class="ms-news-top">
-            <span class="ms-news-tag">Budget Segment</span>
+            <span class="ms-news-tag ms-news-tag-mint">Budget Segment</span>
             <span class="ms-news-date">Dec 2026</span>
           </div>
-          <h2 style="margin-top:8px;">Budget Buyers Prioritize Storage, Display &amp; Battery</h2>
-          <p style="margin-top:6px;">Compare models side by side to balance storage capacity, smooth display, camera setup, and battery life within your budget.</p>
+          <h2>Budget Buyers Prioritize Storage, Display &amp; Battery</h2>
+          <p>Compare models side by side to balance storage capacity, smooth display, camera setup, and battery life within your budget.</p>
         </div>
         <a href="compare/" class="ms-news-link">Compare Models Side by Side &rarr;</a>
       </article>
     </section>
 
     <section class="ms-reviews-box" id="reviews" aria-label="Video Reviews">
-      <h2>Genuine Video Reviews</h2>
+      <div class="ms-reviews-head">
+        <h2>Genuine Video Reviews</h2>
+        <span class="ms-reviews-badge">Verified Reviews Hub</span>
+      </div>
       <p>Hands-on camera, performance, battery, and PTA buying notes will appear here as verified video review entries are published.</p>
     </section>
   </main>
 
-  <footer class="site-footer">
+  <footer class="site-footer" id="footerSection">
     <div class="container">
       <nav class="footer-links" aria-label="Legal and Info Links">
         <a href="legal/about.html">About Us</a>
