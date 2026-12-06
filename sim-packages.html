@@ -3,268 +3,404 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SIM Packages &amp; USSD Codes Pakistan (Jazz, Zong, Ufone, Telenor) — MobileScopePk</title>
+  <title>Pakistan SIM Packages &amp; Essential USSD Codes — MobileScopePk</title>
+  <meta name="description" content="Quick reference for Jazz, Zong, Ufone, and Telenor internet and call bundle tiers, balance check, remaining MBs, balance save codes, and SIM number codes in Pakistan." />
   <link rel="stylesheet" href="css/tokens.css" />
   <link rel="stylesheet" href="css/base.css" />
   <style>
-    .hub-hero {
-      background: #ffffff;
-      border: 1px solid #d5dde8;
-      border-radius: 12px;
-      padding: 20px;
-      margin: 18px 0 22px;
+    :root {
+      --ms-navy: #0c1d37;
+      --ms-royal: #1d4ed8;
+      --ms-cyan: #0ea5e9;
+      --ms-emerald: #059669;
+      --ms-bg: #f4f7fb;
+      --ms-card: #ffffff;
+      --ms-border: #dce4ef;
     }
-    .hub-hero h1 {
-      margin: 0 0 8px;
-      font-size: 24px;
-      color: #0b1f3a;
+
+    body {
+      background: linear-gradient(180deg, #eef4ff 0%, var(--ms-bg) 260px, var(--ms-bg) 100%);
+      color: var(--ms-navy);
+      overflow-x: hidden;
     }
-    .hub-hero p {
-      margin: 0;
-      font-size: 14px;
-      color: #3c5068;
-      line-height: 1.5;
+
+    .site-header {
+      background: linear-gradient(90deg, #09162b 0%, #102a54 55%, #163a70 100%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     }
-    .net-filter-bar {
+
+    .brand-mark {
+      background: linear-gradient(135deg, #38bdf8 0%, #2563eb 100%);
+      color: #ffffff;
+      font-weight: 800;
+    }
+
+    .main-nav {
       display: flex;
-      gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 18px;
+      align-items: center;
+      gap: 6px;
     }
-    .net-btn {
-      padding: 7px 14px;
-      border-radius: 999px;
-      border: 1px solid #b8c4d4;
-      background: #ffffff;
-      color: #0b1f3a;
+
+    .main-nav a {
       font-size: 13px;
       font-weight: 600;
+      padding: 6px 9px;
+      border-radius: 8px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .ms-sim-hero {
+      margin-top: 18px;
+      background: linear-gradient(135deg, #0c1f3d 0%, #1e1b4b 55%, #1b4d8f 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 24px 20px;
+      box-shadow: 0 12px 28px rgba(12, 31, 61, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .ms-sim-hero h1 {
+      margin: 0 0 6px;
+      font-size: 25px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .ms-sim-hero p {
+      margin: 0;
+      font-size: 13.5px;
+      color: #e2e8f0;
+    }
+
+    .ms-network-filter-bar {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .ms-net-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--ms-navy);
+      font-size: 12.5px;
+      font-weight: 700;
       cursor: pointer;
     }
-    .net-btn.active {
-      background: #0b1f3a;
+
+    .ms-net-btn.active {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
       color: #ffffff;
-      border-color: #0b1f3a;
+      border-color: transparent;
     }
-    .pkg-grid {
+
+    .ms-sim-grid {
+      margin-top: 18px;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
       gap: 16px;
-      margin-bottom: 24px;
     }
-    .pkg-card {
+
+    .ms-sim-card {
       background: #ffffff;
-      border: 1px solid #d5dde8;
-      border-radius: 12px;
-      padding: 16px;
+      border: 1px solid var(--ms-border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
       gap: 10px;
     }
-    .pkg-badge {
+
+    .ms-sim-badge {
       display: inline-block;
-      font-size: 11.5px;
-      font-weight: 700;
+      width: fit-content;
+      font-size: 11px;
+      font-weight: 800;
       padding: 3px 9px;
       border-radius: 999px;
-      background: #e6eef8;
-      color: #0b1f3a;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
     }
-    .pkg-card h2 {
-      margin: 6px 0;
+
+    .ms-sim-card h2 {
+      margin: 0;
       font-size: 17px;
-      color: #0b1f3a;
+      font-weight: 800;
+      color: var(--ms-navy);
     }
-    .pkg-card ul {
+
+    .ms-sim-card ul {
       margin: 0;
       padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
       font-size: 13.5px;
-      color: #3c5068;
       line-height: 1.55;
+      color: #334155;
     }
-    .ussd-table-wrap {
-      overflow-x: auto;
+
+    .ms-ussd-box {
+      margin-top: 22px;
       background: #ffffff;
-      border: 1px solid #d5dde8;
-      border-radius: 12px;
-      margin-bottom: 24px;
+      border: 1px solid var(--ms-border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+      overflow-x: auto;
     }
-    .ussd-table {
+
+    .ms-ussd-box h2 {
+      margin: 0 0 12px;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ms-navy);
+    }
+
+    .ms-ussd-table {
       width: 100%;
       border-collapse: collapse;
+      min-width: 560px;
+    }
+
+    .ms-ussd-table th,
+    .ms-ussd-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: left;
       font-size: 13.5px;
     }
-    .ussd-table th, .ussd-table td {
-      padding: 10px 14px;
-      border-bottom: 1px solid #e6ecf3;
-      text-align: left;
+
+    .ms-ussd-table th {
+      background: #f8fafc;
+      font-weight: 800;
+      color: var(--ms-navy);
     }
-    .ussd-table th {
-      background: #0b1f3a;
-      color: #ffffff;
-    }
-    .code-tag {
-      font-family: monospace;
-      font-weight: 700;
-      background: #eef3fa;
-      color: #0b1f3a;
-      padding: 2px 7px;
-      border-radius: 5px;
+
+    @media (max-width: 900px) {
+      .site-header {
+        position: static !important;
+        height: auto !important;
+        max-height: none !important;
+      }
+
+      .header-inner {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 8px !important;
+        padding: 10px 12px !important;
+        height: auto !important;
+        max-height: none !important;
+      }
+
+      .main-nav {
+        order: 3;
+        width: 100% !important;
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 6px !important;
+        padding: 4px 0 2px !important;
+        max-height: 44px !important;
+      }
+
+      .main-nav::-webkit-scrollbar {
+        display: none;
+      }
+
+      .main-nav a {
+        font-size: 12px !important;
+        padding: 5px 10px !important;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 999px;
+      }
+
+      .ms-sim-hero {
+        padding: 16px 14px;
+        border-radius: 14px;
+      }
+
+      .ms-sim-hero h1 {
+        font-size: 20px;
+      }
     }
   </style>
 </head>
 <body>
   <header class="site-header">
-    <div class="container">
-      <a href="index.html" class="brand-logo">MobileScopePk</a>
-      <nav class="main-nav">
-        <a href="index.html">Phones</a>
-        <a href="compare/index.html">Compare (2–4)</a>
+    <div class="container header-inner">
+      <a href="./" class="brand" aria-label="MobileScopePk Home">
+        <span class="brand-mark">MS</span>
+        <span>MobileScopePk</span>
+      </a>
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="./">Phones</a>
+        <a href="./#rightInlineFilters">Search by Brand</a>
+        <a href="./#rightInlineFilters">Keypad Phones</a>
+        <a href="./">Home</a>
+        <a href="compare/">Compare</a>
+        <a href="updates.html">News</a>
+        <a href="updates.html#reviews">Reviews</a>
+        <a href="legal/contact.html">Contact Us</a>
+        <a href="legal/about.html#outlets">Outlets</a>
         <a href="pta-imei.html">PTA &amp; IMEI</a>
-        <a href="sim-packages.html" class="active">SIM Packages</a>
+        <a href="sim-packages.html" aria-current="page">SIM Packages</a>
         <a href="troubleshooting.html">Troubleshooting</a>
       </nav>
     </div>
   </header>
 
   <main class="container page-content">
-    <section class="hub-hero">
+    <section class="ms-sim-hero">
       <h1>Pakistan SIM Packages &amp; Essential USSD Codes</h1>
-      <p>Quick reference for Jazz, Zong, Ufone, and Telenor internet/call bundle tiers, balance-save codes, and remaining MB check codes.</p>
+      <p>Quick reference for Jazz, Zong, Ufone, and Telenor internet and call bundle tiers, balance check codes, remaining MBs, and SIM number codes.</p>
     </section>
 
-    <div class="net-filter-bar" id="netFilterBar">
-      <button type="button" class="net-btn active" data-net="all">All Networks</button>
-      <button type="button" class="net-btn" data-net="jazz">Jazz</button>
-      <button type="button" class="net-btn" data-net="zong">Zong</button>
-      <button type="button" class="net-btn" data-net="ufone">Ufone</button>
-      <button type="button" class="net-btn" data-net="telenor">Telenor</button>
+    <div class="ms-network-filter-bar" role="group" aria-label="Filter by Mobile Network">
+      <button type="button" class="ms-net-btn active" data-net="all">All Networks</button>
+      <button type="button" class="ms-net-btn" data-net="jazz">Jazz</button>
+      <button type="button" class="ms-net-btn" data-net="zong">Zong</button>
+      <button type="button" class="ms-net-btn" data-net="ufone">Ufone</button>
+      <button type="button" class="ms-net-btn" data-net="telenor">Telenor</button>
     </div>
 
-    <div class="pkg-grid" id="pkgGrid">
-      <article class="pkg-card" data-net="jazz">
-        <div>
-          <span class="pkg-badge">Jazz 4G</span>
-          <h2>Jazz Weekly &amp; Monthly Bundles</h2>
-          <ul>
-            <li><strong>Weekly Super Plus / Hybrid:</strong> Balanced data + on-net/off-net minutes for everyday smartphone use.</li>
-            <li><strong>Monthly Supreme / Super Duper:</strong> High-volume 4G data + all-network minutes (30 days).</li>
-            <li><strong>Official App:</strong> Verify live city-specific tax &amp; bundle prices in <em>SIMOSA (Jazz World)</em>.</li>
-          </ul>
-        </div>
-        <div style="font-size:12.5px;color:#4a5e75;">Main Menu Code: <span class="code-tag">*444#</span></div>
+    <section class="ms-sim-grid" id="simBundleGrid" aria-label="Network Bundle Tiers">
+      <article class="ms-sim-card" data-net="jazz">
+        <span class="ms-sim-badge">Jazz 4G</span>
+        <h2>Jazz Weekly &amp; Monthly Bundles</h2>
+        <ul>
+          <li><strong>Weekly Super Plus / Hybrid:</strong> Balanced data + on-net/off-net minutes for weekly usage.</li>
+          <li><strong>Monthly Supreme / Super Duper:</strong> High-volume 4G data + minutes for 30 days.</li>
+          <li><strong>Official App:</strong> Confirm regional offers and taxes in SIMOSA.</li>
+        </ul>
       </article>
 
-      <article class="pkg-card" data-net="zong">
-        <div>
-          <span class="pkg-badge">Zong 4G</span>
-          <h2>Zong Data &amp; All-in-One Bundles</h2>
-          <ul>
-            <li><strong>Weekly Pro / Super Weekly:</strong> Popular high-speed data bundles for streaming and social apps.</li>
-            <li><strong>Monthly Pro Max:</strong> Large monthly data quota with Zong &amp; off-net minutes.</li>
-            <li><strong>Official App:</strong> Check latest regional offers in <em>My Zong App</em>.</li>
-          </ul>
-        </div>
-        <div style="font-size:12.5px;color:#4a5e75;">Main Menu Code: <span class="code-tag">*6464#</span></div>
+      <article class="ms-sim-card" data-net="zong">
+        <span class="ms-sim-badge">Zong 4G</span>
+        <h2>Zong Data &amp; All-in-One Bundles</h2>
+        <ul>
+          <li><strong>Weekly Pro / Super Weekly:</strong> Popular data bundles for browsing and streaming.</li>
+          <li><strong>Monthly Pro Max:</strong> Large monthly data quota with Zong and off-net minutes.</li>
+          <li><strong>Official App:</strong> Check current bundle prices in My Zong App.</li>
+        </ul>
       </article>
 
-      <article class="pkg-card" data-net="ufone">
-        <div>
-          <span class="pkg-badge">Ufone 4G</span>
-          <h2>Ufone Super Card &amp; Weekly Offers</h2>
-          <ul>
-            <li><strong>Super Card Family:</strong> All-in-one 30-day load without hidden tax deductions on bundle activation.</li>
-            <li><strong>Weekly Internet / Sab Se Bari Offer:</strong> Affordable data + Ufone/PTCL minutes.</li>
-            <li><strong>Official App:</strong> Manage bundles via <em>UPTCL App</em>.</li>
-          </ul>
-        </div>
-        <div style="font-size:12.5px;color:#4a5e75;">Main Menu Code: <span class="code-tag">*3#</span></div>
+      <article class="ms-sim-card" data-net="ufone">
+        <span class="ms-sim-badge">Ufone 4G</span>
+        <h2>Ufone Super Card &amp; Weekly Offers</h2>
+        <ul>
+          <li><strong>Super Card Family:</strong> All-in-one 30-day bundle options with data and minutes.</li>
+          <li><strong>Weekly Internet / Sab Se Bari Offer:</strong> Affordable weekly data and call options.</li>
+          <li><strong>Official App:</strong> Manage active bundles in UPaisa / Ufone app.</li>
+        </ul>
       </article>
 
-      <article class="pkg-card" data-net="telenor">
-        <div>
-          <span class="pkg-badge">Telenor 4G</span>
-          <h2>Telenor EasyCard &amp; Weekly Data</h2>
-          <ul>
-            <li><strong>EasyCard Monthly Series:</strong> All-in-one minutes, SMS, and 4G data for 30 days.</li>
-            <li><strong>Weekly Ultra / Mega Data:</strong> Budget-friendly 7-day internet bundles.</li>
-            <li><strong>Official App:</strong> Confirm live rates inside <em>My Telenor App</em>.</li>
-          </ul>
-        </div>
-        <div style="font-size:12.5px;color:#4a5e75;">Main Menu Code: <span class="code-tag">*345#</span></div>
+      <article class="ms-sim-card" data-net="telenor">
+        <span class="ms-sim-badge">Telenor 4G</span>
+        <h2>Telenor EasyCard &amp; Weekly Data</h2>
+        <ul>
+          <li><strong>EasyCard Monthly Series:</strong> All-in-one minutes, SMS, and 4G data for 30 days.</li>
+          <li><strong>Weekly Ultra / Mega Data:</strong> Budget-friendly 7-day internet bundles.</li>
+          <li><strong>Official App:</strong> Confirm live rates inside My Telenor App.</li>
+        </ul>
       </article>
-    </div>
+    </section>
 
-    <div class="ussd-table-wrap">
-      <table class="ussd-table">
+    <section class="ms-ussd-box" aria-label="Essential USSD Codes Table">
+      <h2>Essential USSD Codes Reference</h2>
+      <table class="ms-ussd-table">
         <thead>
           <tr>
             <th>Network</th>
             <th>Check Balance</th>
-            <th>Check Remaining MBs</th>
-            <th>Balance Save / Lock Code</th>
+            <th>Remaining MBs</th>
+            <th>Balance Save / Lock</th>
             <th>Check SIM Number</th>
           </tr>
         </thead>
-        <tbody>
-          <tr>
+        <tbody id="ussdTableBody">
+          <tr data-net="jazz">
             <td><strong>Jazz</strong></td>
-            <td><span class="code-tag">*111#</span></td>
-            <td><span class="code-tag">*114*1*2#</span></td>
-            <td><span class="code-tag">*275#</span></td>
-            <td><span class="code-tag">*99#</span></td>
+            <td><code>*111#</code></td>
+            <td><code>*114*1*2#</code></td>
+            <td><code>*275#</code></td>
+            <td><code>*99#</code></td>
           </tr>
-          <tr>
+          <tr data-net="zong">
             <td><strong>Zong</strong></td>
-            <td><span class="code-tag">*222#</span></td>
-            <td><span class="code-tag">*102#</span></td>
-            <td><span class="code-tag">*4004#</span></td>
-            <td><span class="code-tag">*8#</span></td>
+            <td><code>*222#</code></td>
+            <td><code>*102#</code></td>
+            <td><code>*4004#</code></td>
+            <td><code>*8#</code></td>
           </tr>
-          <tr>
+          <tr data-net="ufone">
             <td><strong>Ufone</strong></td>
-            <td><span class="code-tag">*124#</span></td>
-            <td><span class="code-tag">*706#</span></td>
-            <td><span class="code-tag">*6611#</span></td>
-            <td><span class="code-tag">*780*3#</span></td>
+            <td><code>*124#</code></td>
+            <td><code>*706#</code></td>
+            <td><code>*567#</code></td>
+            <td><code>*780*3#</code></td>
           </tr>
-          <tr>
+          <tr data-net="telenor">
             <td><strong>Telenor</strong></td>
-            <td><span class="code-tag">*444#</span></td>
-            <td><span class="code-tag">*999#</span></td>
-            <td><span class="code-tag">*7799#</span></td>
-            <td><span class="code-tag">*8888#</span></td>
+            <td><code>*444#</code></td>
+            <td><code>*999#</code></td>
+            <td><code>*777#</code></td>
+            <td><code>*7421#</code></td>
           </tr>
         </tbody>
       </table>
-    </div>
+    </section>
   </main>
 
-  <footer class="site-footer">
+  <footer class="site-footer" id="footerSection">
     <div class="container">
-      <div class="footer-links">
-        <a href="legal/about.html">About</a>
+      <nav class="footer-links" aria-label="Legal and Info Links">
+        <a href="legal/about.html">About Us</a>
         <a href="legal/contact.html">Contact</a>
         <a href="legal/privacy-policy.html">Privacy Policy</a>
-        <a href="legal/terms.html">Terms</a>
+        <a href="legal/terms.html">Terms &amp; Conditions</a>
         <a href="legal/disclaimer.html">Disclaimer</a>
-      </div>
-      <p>MobileScopePk — Verified Mobile Specs &amp; Guides in Pakistan</p>
+        <a href="legal/editorial-policy.html">Editorial Policy</a>
+      </nav>
+      <p style="margin:0;">&copy; 2026 MobileScopePk. Independent mobile specs, prices, and technology guides for Pakistan.</p>
     </div>
   </footer>
 
   <script>
-    document.querySelectorAll(".net-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".net-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        const selected = btn.getAttribute("data-net");
-        document.querySelectorAll("#pkgGrid .pkg-card").forEach((card) => {
-          card.style.display = selected === "all" || card.getAttribute("data-net") === selected ? "flex" : "none";
+    (function () {
+      const buttons = document.querySelectorAll(".ms-net-btn");
+      const cards = document.querySelectorAll("#simBundleGrid .ms-sim-card");
+      const rows = document.querySelectorAll("#ussdTableBody tr");
+
+      buttons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const net = btn.getAttribute("data-net") || "all";
+          buttons.forEach(function (b) {
+            b.classList.toggle("active", b === btn);
+          });
+
+          cards.forEach(function (card) {
+            const match = net === "all" || card.getAttribute("data-net") === net;
+            card.style.display = match ? "" : "none";
+          });
+
+          rows.forEach(function (row) {
+            const match = net === "all" || row.getAttribute("data-net") === net;
+            row.style.display = match ? "" : "none";
+          });
         });
       });
-    });
+    })();
   </script>
 </body>
 </html>
