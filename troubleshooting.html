@@ -3,162 +3,313 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mobile Troubleshooting &amp; Fixes Guide — MobileScopePk</title>
+  <title>Smartphone Troubleshooting &amp; Quick Fixes — MobileScopePk</title>
+  <meta name="description" content="Step-by-step solutions for SIM signal drops, slow 4G internet, battery drain, overheating, and storage lag on Android and iPhone in Pakistan." />
   <link rel="stylesheet" href="css/tokens.css" />
   <link rel="stylesheet" href="css/base.css" />
   <style>
-    .hub-hero {
-      background: #ffffff;
-      border: 1px solid #d5dde8;
-      border-radius: 12px;
-      padding: 20px;
-      margin: 18px 0 22px;
+    :root {
+      --ms-navy: #0c1d37;
+      --ms-royal: #1d4ed8;
+      --ms-cyan: #0ea5e9;
+      --ms-emerald: #059669;
+      --ms-bg: #f4f7fb;
+      --ms-card: #ffffff;
+      --ms-border: #dce4ef;
     }
-    .hub-hero h1 {
-      margin: 0 0 8px;
-      font-size: 24px;
-      color: #0b1f3a;
+
+    body {
+      background: linear-gradient(180deg, #eef4ff 0%, var(--ms-bg) 260px, var(--ms-bg) 100%);
+      color: var(--ms-navy);
+      overflow-x: hidden;
     }
-    .hub-hero p {
-      margin: 0;
-      font-size: 14px;
-      color: #3c5068;
-      line-height: 1.5;
+
+    .site-header {
+      background: linear-gradient(90deg, #09162b 0%, #102a54 55%, #163a70 100%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     }
-    .issue-search {
-      width: 100%;
-      max-width: 420px;
-      padding: 9px 12px;
-      border: 1px solid #b8c4d4;
+
+    .brand-mark {
+      background: linear-gradient(135deg, #38bdf8 0%, #2563eb 100%);
+      color: #ffffff;
+      font-weight: 800;
+    }
+
+    .main-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .main-nav a {
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 9px;
       border-radius: 8px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .ms-fix-hero {
+      margin-top: 18px;
+      background: linear-gradient(135deg, #0c1f3d 0%, #1e1b4b 55%, #1b4d8f 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 24px 20px;
+      box-shadow: 0 12px 28px rgba(12, 31, 61, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .ms-fix-hero h1 {
+      margin: 0 0 6px;
+      font-size: 25px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .ms-fix-hero p {
+      margin: 0 0 14px;
       font-size: 13.5px;
-      margin-top: 12px;
+      color: #e2e8f0;
     }
-    .fix-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
-      gap: 16px;
-      margin-bottom: 24px;
-    }
-    .fix-card {
+
+    .ms-fix-search {
+      width: 100%;
+      max-width: 480px;
+      padding: 10px 14px;
+      border-radius: 11px;
+      border: 2px solid #93c5fd;
       background: #ffffff;
-      border: 1px solid #d5dde8;
-      border-radius: 12px;
-      padding: 18px;
+      color: var(--ms-navy);
+      font-size: 14px;
     }
-    .fix-tag {
+
+    .ms-fix-search:focus {
+      outline: none;
+      border-color: #38bdf8;
+    }
+
+    .ms-fix-grid {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+      gap: 16px;
+    }
+
+    .ms-fix-card {
+      background: #ffffff;
+      border: 1px solid var(--ms-border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .ms-fix-tag {
       display: inline-block;
-      font-size: 11.5px;
-      font-weight: 700;
+      width: fit-content;
+      font-size: 11px;
+      font-weight: 800;
       padding: 3px 9px;
       border-radius: 999px;
-      background: #e6eef8;
-      color: #0b1f3a;
-      margin-bottom: 8px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
     }
-    .fix-card h2 {
-      margin: 0 0 8px;
+
+    .ms-fix-tag-mint {
+      background: #ecfdf5;
+      color: #047857;
+      border-color: #a7f3d0;
+    }
+
+    .ms-fix-tag-amber {
+      background: #fffbeb;
+      color: #b45309;
+      border-color: #fde68a;
+    }
+
+    .ms-fix-card h2 {
+      margin: 0;
       font-size: 17px;
-      color: #0b1f3a;
+      font-weight: 800;
+      color: var(--ms-navy);
+      line-height: 1.35;
     }
-    .fix-card ol {
+
+    .ms-fix-card ol {
       margin: 0;
       padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
       font-size: 13.5px;
-      color: #3c5068;
       line-height: 1.55;
+      color: #334155;
+    }
+
+    @media (max-width: 900px) {
+      .site-header {
+        position: static !important;
+        height: auto !important;
+        max-height: none !important;
+      }
+
+      .header-inner {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 8px !important;
+        padding: 10px 12px !important;
+        height: auto !important;
+        max-height: none !important;
+      }
+
+      .main-nav {
+        order: 3;
+        width: 100% !important;
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 6px !important;
+        padding: 4px 0 2px !important;
+        max-height: 44px !important;
+      }
+
+      .main-nav::-webkit-scrollbar {
+        display: none;
+      }
+
+      .main-nav a {
+        font-size: 12px !important;
+        padding: 5px 10px !important;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 999px;
+      }
+
+      .ms-fix-hero {
+        padding: 16px 14px;
+        border-radius: 14px;
+      }
+
+      .ms-fix-hero h1 {
+        font-size: 20px;
+      }
     }
   </style>
 </head>
 <body>
   <header class="site-header">
-    <div class="container">
-      <a href="index.html" class="brand-logo">MobileScopePk</a>
-      <nav class="main-nav">
-        <a href="index.html">Phones</a>
-        <a href="compare/index.html">Compare (2–4)</a>
+    <div class="container header-inner">
+      <a href="./" class="brand" aria-label="MobileScopePk Home">
+        <span class="brand-mark">MS</span>
+        <span>MobileScopePk</span>
+      </a>
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="./">Phones</a>
+        <a href="./#rightInlineFilters">Search by Brand</a>
+        <a href="./#rightInlineFilters">Keypad Phones</a>
+        <a href="./">Home</a>
+        <a href="compare/">Compare</a>
+        <a href="updates.html">News</a>
+        <a href="updates.html#reviews">Reviews</a>
+        <a href="legal/contact.html">Contact Us</a>
+        <a href="legal/about.html#outlets">Outlets</a>
         <a href="pta-imei.html">PTA &amp; IMEI</a>
         <a href="sim-packages.html">SIM Packages</a>
-        <a href="troubleshooting.html" class="active">Troubleshooting</a>
+        <a href="troubleshooting.html" aria-current="page">Troubleshooting</a>
       </nav>
     </div>
   </header>
 
   <main class="container page-content">
-    <section class="hub-hero">
+    <section class="ms-fix-hero">
       <h1>Smartphone Troubleshooting &amp; Quick Fixes</h1>
       <p>Step-by-step solutions for SIM signal drops, slow 4G internet, battery drain, overheating, and storage lag on Android and iPhone.</p>
-      <input type="search" id="issueSearchInput" class="issue-search" placeholder="Search issue (e.g. SIM, 4G, battery, heating, storage)..." />
+      <input type="search" id="fixSearchInput" class="ms-fix-search" placeholder="Search issue (e.g. SIM, 4G, battery, heating, storage)..." aria-label="Search troubleshooting issue" />
     </section>
 
-    <div class="fix-grid" id="fixGrid">
-      <article class="fix-card">
-        <span class="fix-tag">Network &amp; SIM</span>
+    <section class="ms-fix-grid" id="fixCardsGrid" aria-label="Troubleshooting Guides">
+      <article class="ms-fix-card" data-keywords="network sim no service emergency calls imei slot">
+        <span class="ms-fix-tag">Network &amp; SIM</span>
         <h2>SIM "No Service" or "Emergency Calls Only"</h2>
         <ol>
-          <li>Toggle <strong>Airplane Mode ON</strong> for 15 seconds, then turn it OFF.</li>
-          <li>Verify IMEI status via <strong>8484</strong> to ensure the slot is not PTA-blocked.</li>
-          <li>Test the SIM in Slot 1 vs Slot 2; if old/scratched, request a duplicate SIM from your franchise.</li>
-          <li>Go to <em>Settings &rarr; Mobile Network &rarr; Network Operators</em> and toggle Automatic selection.</li>
+          <li>Toggle Airplane Mode ON for 15 seconds, then turn it OFF.</li>
+          <li>Verify IMEI status via <code>8484</code> to ensure the slot is not PTA-blocked.</li>
+          <li>Test the SIM in Slot 1 vs Slot 2; if old or scratched, request a duplicate SIM from the franchise.</li>
+          <li>Go to Settings &rarr; Mobile Network &rarr; Network Operators and toggle Automatic selection.</li>
         </ol>
       </article>
 
-      <article class="fix-card">
-        <span class="fix-tag">Mobile Data</span>
+      <article class="ms-fix-card" data-keywords="4g internet slow not connecting apn vpn dns mb">
+        <span class="ms-fix-tag ms-fix-tag-mint">Mobile Data</span>
         <h2>4G Internet Slow or Not Connecting</h2>
         <ol>
-          <li>Ensure <strong>Preferred Network Type</strong> is set to <em>4G/LTE Auto</em> (not 2G/3G only).</li>
-          <li>Open <em>Access Point Names (APN)</em> and tap <strong>Reset to Default</strong>.</li>
-          <li>Turn off active VPNs or Private DNS temporarily to test raw network speed.</li>
+          <li>Ensure Preferred Network Type is set to 4G/LTE Auto rather than 2G/3G only.</li>
+          <li>Open Access Point Names (APN) and tap Reset to Default.</li>
+          <li>Turn off active VPNs or custom DNS temporarily to test raw network speed.</li>
           <li>Check remaining data MBs using your network's USSD code on the SIM Packages page.</li>
         </ol>
       </article>
 
-      <article class="fix-card">
-        <span class="fix-tag">Battery &amp; Thermals</span>
+      <article class="ms-fix-card" data-keywords="battery drain overheating heating charging refresh rate">
+        <span class="ms-fix-tag ms-fix-tag-amber">Battery &amp; Thermals</span>
         <h2>Fast Battery Drain &amp; Overheating</h2>
         <ol>
-          <li>Check <em>Settings &rarr; Battery &rarr; Battery Usage</em> to spot background-draining apps.</li>
-          <li>Lower screen brightness outdoors and switch refresh rate from 120Hz to 60Hz/Auto when low on battery.</li>
-          <li>Avoid gaming or video calls while fast-charging, and remove thick cases if the phone gets warm.</li>
-          <li>Use an original or certified PD/QC charger matching your phone's wattage.</li>
+          <li>Check Settings &rarr; Battery &rarr; Battery Usage to spot background-draining apps.</li>
+          <li>Lower screen brightness and switch refresh rate from 120Hz to 60Hz/Auto when battery is low.</li>
+          <li>Avoid heavy gaming or video calls while charging, and remove thick cases if the phone gets warm.</li>
+          <li>Use a reliable charger matching your phone's wattage.</li>
         </ol>
       </article>
 
-      <article class="fix-card">
-        <span class="fix-tag">Performance</span>
+      <article class="ms-fix-card" data-keywords="performance lagging lag storage almost full cache restart">
+        <span class="ms-fix-tag">Performance</span>
         <h2>Phone Lagging or "Storage Almost Full"</h2>
         <ol>
-          <li>Keep at least <strong>10–15% free internal storage</strong> so Android/iOS can cache smoothly.</li>
-          <li>Clear WhatsApp forwarded media and browser cache instead of installing third-party "RAM cleaner" apps.</li>
-          <li>Restart the device once every 4–5 days to clear stuck background processes.</li>
-          <li>Disable unused pre-installed apps and auto-sync for secondary accounts.</li>
+          <li>Keep at least 10-15% free storage so the operating system runs smoothly.</li>
+          <li>Clear large media/cache in messaging and browser apps instead of installing third-party cleaner apps.</li>
+          <li>Restart the device periodically to clear stuck background processes.</li>
+          <li>Disable unused background apps and auto-sync for secondary accounts.</li>
         </ol>
       </article>
-    </div>
+    </section>
   </main>
 
-  <footer class="site-footer">
+  <footer class="site-footer" id="footerSection">
     <div class="container">
-      <div class="footer-links">
-        <a href="legal/about.html">About</a>
+      <nav class="footer-links" aria-label="Legal and Info Links">
+        <a href="legal/about.html">About Us</a>
         <a href="legal/contact.html">Contact</a>
         <a href="legal/privacy-policy.html">Privacy Policy</a>
-        <a href="legal/terms.html">Terms</a>
+        <a href="legal/terms.html">Terms &amp; Conditions</a>
         <a href="legal/disclaimer.html">Disclaimer</a>
-      </div>
-      <p>MobileScopePk — Verified Mobile Specs &amp; Guides in Pakistan</p>
+        <a href="legal/editorial-policy.html">Editorial Policy</a>
+      </nav>
+      <p style="margin:0;">&copy; 2026 MobileScopePk. Independent mobile specs, prices, and technology guides for Pakistan.</p>
     </div>
   </footer>
 
   <script>
-    document.getElementById("issueSearchInput").addEventListener("input", function (e) {
-      const q = (e.target.value || "").trim().toLowerCase();
-      document.querySelectorAll("#fixGrid .fix-card").forEach((card) => {
-        const text = (card.textContent || "").toLowerCase();
-        card.style.display = !q || text.includes(q) ? "block" : "none";
+    (function () {
+      const input = document.getElementById("fixSearchInput");
+      const cards = document.querySelectorAll("#fixCardsGrid .ms-fix-card");
+      if (!input || !cards.length) return;
+
+      input.addEventListener("input", function () {
+        const q = (input.value || "").toLowerCase().trim();
+        cards.forEach(function (card) {
+          const hay = (card.textContent + " " + (card.getAttribute("data-keywords") || "")).toLowerCase();
+          card.style.display = !q || hay.indexOf(q) !== -1 ? "" : "none";
+        });
       });
-    });
+    })();
   </script>
 </body>
 </html>
