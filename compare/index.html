@@ -3,310 +3,364 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Compare Phones (2–4) — MobileScopePk</title>
+  <title>Compare Phones Side by Side — MobileScopePk</title>
+  <meta name="description" content="Compare 2 to 4 smartphones side by side in Pakistan with PKR price brackets, PTA status, processor, RAM/storage, camera, and battery specs." />
   <link rel="stylesheet" href="../css/tokens.css" />
   <link rel="stylesheet" href="../css/base.css" />
   <style>
-    .compare-controls {
+    :root {
+      --ms-navy: #0c1d37;
+      --ms-royal: #1d4ed8;
+      --ms-cyan: #0ea5e9;
+      --ms-emerald: #059669;
+      --ms-bg: #f4f7fb;
+      --ms-card: #ffffff;
+      --ms-border: #dce4ef;
+    }
+
+    body {
+      background: linear-gradient(180deg, #eef4ff 0%, var(--ms-bg) 260px, var(--ms-bg) 100%);
+      color: var(--ms-navy);
+      overflow-x: hidden;
+    }
+
+    .site-header {
+      background: linear-gradient(90deg, #09162b 0%, #102a54 55%, #163a70 100%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .brand-mark {
+      background: linear-gradient(135deg, #38bdf8 0%, #2563eb 100%);
+      color: #ffffff;
+      font-weight: 800;
+    }
+
+    .main-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .main-nav a {
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 9px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    .ms-compare-hero {
+      margin-top: 18px;
+      background: linear-gradient(135deg, #0c1f3d 0%, #1e1b4b 55%, #1b4d8f 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 22px 20px;
+      box-shadow: 0 12px 28px rgba(12, 31, 61, 0.14);
+    }
+
+    .ms-compare-hero h1 {
+      margin: 0 0 6px;
+      font-size: 25px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .ms-compare-hero p {
+      margin: 0;
+      font-size: 13.5px;
+      color: #e2e8f0;
+    }
+
+    .ms-compare-panel {
+      margin-top: 18px;
+      background: #ffffff;
+      border: 1px solid var(--ms-border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+    }
+
+    .ms-slot-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .ms-slot-btn {
+      padding: 8px 13px;
+      border-radius: 9px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: var(--ms-navy);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .ms-slot-btn.primary {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    .ms-slots-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 12px;
-      margin: 20px 0 24px;
     }
-    .compare-slot {
-      border: 1px solid #d5dde8;
-      border-radius: 10px;
+
+    .ms-slot-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
       padding: 12px;
-      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
     }
-    .compare-slot label {
-      display: block;
-      font-size: 12px;
-      font-weight: 600;
-      margin-bottom: 6px;
-      color: #0b1f3a;
+
+    .ms-slot-card label {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #475569;
+      text-transform: uppercase;
     }
-    .compare-slot select {
+
+    .ms-slot-card select {
       width: 100%;
       padding: 8px 10px;
-      border: 1px solid #b8c4d4;
       border-radius: 8px;
-      font-size: 14px;
-      background: #fff;
-    }
-    .compare-actions {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 20px;
-    }
-    .compare-btn {
-      padding: 8px 14px;
-      border-radius: 8px;
-      border: 1px solid #0b1f3a;
-      background: #0b1f3a;
-      color: #ffffff;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--ms-navy);
       font-size: 13px;
-      cursor: pointer;
+      font-weight: 600;
     }
-    .compare-btn.secondary {
+
+    .ms-compare-table-wrap {
+      margin-top: 18px;
       background: #ffffff;
-      color: #0b1f3a;
-    }
-    .compare-table-wrap {
+      border: 1px solid var(--ms-border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
       overflow-x: auto;
-      border: 1px solid #d5dde8;
-      border-radius: 10px;
-      background: #ffffff;
     }
-    .compare-table {
+
+    .ms-compare-table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 640px;
-      font-size: 14px;
+      min-width: 540px;
     }
-    .compare-table th,
-    .compare-table td {
-      padding: 12px 14px;
-      border-bottom: 1px solid #e6ecf3;
+
+    .ms-compare-table th,
+    .ms-compare-table td {
+      padding: 11px 12px;
+      border-bottom: 1px solid #e2e8f0;
       text-align: left;
+      font-size: 13.5px;
       vertical-align: top;
     }
-    .compare-table th:first-child,
-    .compare-table td:first-child {
-      font-weight: 600;
-      color: #0b1f3a;
-      background: #f6f8fb;
+
+    .ms-compare-table th {
+      background: #f8fafc;
+      font-weight: 800;
+      color: var(--ms-navy);
       width: 180px;
     }
-    .compare-table thead th {
-      background: #0b1f3a;
-      color: #ffffff;
-      font-weight: 600;
-    }
-    .compare-table thead th:first-child {
-      background: #08172c;
-      color: #ffffff;
+
+    .ms-compare-table thead th {
+      background: #eff6ff;
+      color: var(--ms-navy);
+      font-size: 14.5px;
     }
   </style>
 </head>
 <body>
   <header class="site-header">
-    <div class="container">
-      <a href="../index.html" class="brand-logo">MobileScopePk</a>
-      <nav class="main-nav">
-        <a href="../index.html">Phones</a>
-        <a href="index.html" class="active">Compare (2–4)</a>
-        <a href="../legal/about.html">About</a>
-        <a href="../legal/contact.html">Contact</a>
+    <div class="container header-inner">
+      <a href="../" class="brand" aria-label="MobileScopePk Home">
+        <span class="brand-mark">MS</span>
+        <span>MobileScopePk</span>
+      </a>
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="../">Phones</a>
+        <a href="./" aria-current="page">Compare</a>
+        <a href="../updates.html">News</a>
+        <a href="../pta-imei.html">PTA &amp; IMEI</a>
+        <a href="../sim-packages.html">SIM Packages</a>
+        <a href="../troubleshooting.html">Troubleshooting</a>
       </nav>
     </div>
   </header>
 
   <main class="container page-content">
-    <h1>Compare Phones Side by Side (2–4 Models)</h1>
-    <p>Select 2 to 4 phone slots below to compare pricing brackets, PTA/market context, processors, RAM/storage, cameras, and battery specs in Pakistan.</p>
+    <section class="ms-compare-hero">
+      <h1>Compare Phones Side by Side (2–4 Models)</h1>
+      <p>Select 2 to 4 phone slots below to compare pricing brackets, PTA/market status, processors, RAM/storage, cameras, and battery specs in Pakistan.</p>
+    </section>
 
-    <div class="compare-actions">
-      <button type="button" id="addSlotBtn" class="compare-btn">+ Add Slot (Up to 4)</button>
-      <button type="button" id="removeSlotBtn" class="compare-btn secondary">- Remove Last Slot</button>
-      <button type="button" id="resetCompareBtn" class="compare-btn secondary">Reset Slots</button>
-    </div>
+    <section class="ms-compare-panel" aria-label="Comparison Slots">
+      <div class="ms-slot-toolbar">
+        <button type="button" class="ms-slot-btn primary" id="addSlotBtn">+ Add Slot (Up to 4)</button>
+        <button type="button" class="ms-slot-btn" id="removeSlotBtn">Remove Last Slot</button>
+        <button type="button" class="ms-slot-btn" id="resetSlotsBtn">Reset Slots</button>
+      </div>
+      <div class="ms-slots-grid" id="compareSlotsGrid"></div>
+    </section>
 
-    <div id="compareControls" class="compare-controls"></div>
-
-    <div class="compare-table-wrap">
-      <table id="compareTable" class="compare-table">
+    <section class="ms-compare-table-wrap" aria-label="Specification Comparison Table">
+      <table class="ms-compare-table" id="compareSpecTable">
         <thead>
-          <tr id="compareHeadRow">
+          <tr id="compareHeaderRow">
             <th>Specification</th>
+            <th>Phone 1</th>
+            <th>Phone 2</th>
           </tr>
         </thead>
-        <tbody id="compareBody"></tbody>
+        <tbody id="compareBodyRows"></tbody>
       </table>
-    </div>
+    </section>
   </main>
 
   <footer class="site-footer">
     <div class="container">
-      <div class="footer-links">
-        <a href="../legal/about.html">About</a>
+      <nav class="footer-links" aria-label="Legal and Info Links">
+        <a href="../legal/about.html">About Us</a>
         <a href="../legal/contact.html">Contact</a>
         <a href="../legal/privacy-policy.html">Privacy Policy</a>
-        <a href="../legal/terms.html">Terms</a>
+        <a href="../legal/terms.html">Terms &amp; Conditions</a>
         <a href="../legal/disclaimer.html">Disclaimer</a>
         <a href="../legal/editorial-policy.html">Editorial Policy</a>
-      </div>
-      <p>MobileScopePk — Verified Mobile Specs &amp; Guides in Pakistan</p>
+      </nav>
+      <p style="margin:0;">&copy; 2026 MobileScopePk. Independent mobile specs, prices, and technology guides for Pakistan.</p>
     </div>
   </footer>
 
+  <script src="../js/phones-data.js"></script>
   <script>
     (function () {
-      const PHONE_CATALOG = [
-        {
-          id: "samsung-a15-4g",
-          name: "Samsung Galaxy A15 (4G)",
-          priceBracket: "30k – 50k PKR",
-          marketStatus: "PTA Approved / Box Pack",
-          processor: "MediaTek Helio G99",
-          ramStorage: "6GB / 128GB",
-          mainCamera: "50MP Triple Camera",
-          battery: "5000mAh (25W)"
-        },
-        {
-          id: "infinix-hot-40i",
-          name: "Infinix Hot 40i",
-          priceBracket: "Under 30,000 PKR",
-          marketStatus: "PTA Approved / Box Pack",
-          processor: "Unisoc T606",
-          ramStorage: "8GB / 128GB",
-          mainCamera: "50MP AI Dual Camera",
-          battery: "5000mAh (18W)"
-        },
-        {
-          id: "itel-a70",
-          name: "itel A70",
-          priceBracket: "Under 15,000 PKR",
-          marketStatus: "PTA Approved / Budget",
-          processor: "Unisoc T603",
-          ramStorage: "4GB / 128GB",
-          mainCamera: "13MP Main Camera",
-          battery: "5000mAh (10W)"
-        },
-        {
-          id: "google-pixel-6a-kit",
-          name: "Google Pixel 6a (Kit / Used)",
-          priceBracket: "50k – 100k PKR",
-          marketStatus: "Kit / CPID / PTA Varies",
-          processor: "Google Tensor (5nm)",
-          ramStorage: "6GB / 128GB",
-          mainCamera: "12.2MP Dual Camera",
-          battery: "4410mAh (18W)"
-        },
-        {
-          id: "xiaomi-redmi-13c",
-          name: "Xiaomi Redmi 13C",
-          priceBracket: "30k – 50k PKR",
-          marketStatus: "PTA Approved / Box Pack",
-          processor: "MediaTek Helio G85",
-          ramStorage: "6GB / 128GB",
-          mainCamera: "50MP Main Camera",
-          battery: "5000mAh (18W)"
-        }
+      const fallbackModels = [
+        { name: "Samsung Galaxy A15 (4G)", priceBracket: "30k - 50k PKR", pta: "PTA Approved / Box Pack", processor: "MediaTek Helio G99", storage: "6GB / 128GB", camera: "50MP Triple Camera", battery: "5000mAh (25W)" },
+        { name: "Infinix Hot 40i", priceBracket: "Under 30,000 PKR", pta: "PTA Approved / Box Pack", processor: "Unisoc T606", storage: "8GB / 128GB", camera: "50MP AI Dual Camera", battery: "5000mAh (18W)" },
+        { name: "Samsung Galaxy A08 6GB", priceBracket: "Rs. 78,999", pta: "PTA Approved", processor: "Octa-Core", storage: "6GB / 128GB", camera: "50MP Dual", battery: "5000mAh" },
+        { name: "Samsung Galaxy S26 FE", priceBracket: "Rs. 249,999", pta: "PTA Approved", processor: "Flagship Octa-Core", storage: "8GB / 256GB", camera: "50MP Triple", battery: "4700mAh+" }
       ];
 
-      const SPECS = [
+      const rawData = Array.isArray(window.PHONES_DATA) && window.PHONES_DATA.length ? window.PHONES_DATA : fallbackModels;
+      const models = rawData.map(function (m, idx) {
+        const fb = fallbackModels[idx % fallbackModels.length];
+        return {
+          name: m.name || m.model || fb.name,
+          priceBracket: m.price || m.priceBracket || fb.priceBracket,
+          pta: m.pta || m.ptaStatus || fb.pta,
+          processor: m.processor || fb.processor,
+          storage: [m.ram, m.storage].filter(Boolean).join(" / ") || m.storage || fb.storage,
+          camera: m.camera || fb.camera,
+          battery: m.battery || fb.battery
+        };
+      });
+
+      let slotCount = 2;
+      let selectedIndices = [0, 1, 2, 3];
+
+      const slotsGrid = document.getElementById("compareSlotsGrid");
+      const headerRow = document.getElementById("compareHeaderRow");
+      const bodyRows = document.getElementById("compareBodyRows");
+
+      const fields = [
         { key: "priceBracket", label: "PKR Price Bracket" },
-        { key: "marketStatus", label: "PTA / Market Status" },
+        { key: "pta", label: "PTA / Market Status" },
         { key: "processor", label: "Processor (Chipset)" },
-        { key: "ramStorage", label: "RAM & Storage" },
-        { key: "mainCamera", label: "Main Camera" },
+        { key: "storage", label: "RAM & Storage" },
+        { key: "camera", label: "Main Camera" },
         { key: "battery", label: "Battery & Charging" }
       ];
 
-      let slotCount = 2;
-      let selectedIds = [PHONE_CATALOG[0].id, PHONE_CATALOG[1].id];
+      function render() {
+        slotsGrid.innerHTML = "";
+        headerRow.innerHTML = "<th>Specification</th>";
 
-      const controlsEl = document.getElementById("compareControls");
-      const headRowEl = document.getElementById("compareHeadRow");
-      const bodyEl = document.getElementById("compareBody");
-      const addSlotBtn = document.getElementById("addSlotBtn");
-      const removeSlotBtn = document.getElementById("removeSlotBtn");
-      const resetBtn = document.getElementById("resetCompareBtn");
-
-      function getPhoneById(id) {
-        return PHONE_CATALOG.find((p) => p.id === id) || PHONE_CATALOG[0];
-      }
-
-      function renderControls() {
-        controlsEl.innerHTML = "";
         for (let i = 0; i < slotCount; i++) {
-          const wrapper = document.createElement("div");
-          wrapper.className = "compare-slot";
-
+          const card = document.createElement("div");
+          card.className = "ms-slot-card";
           const label = document.createElement("label");
-          label.setAttribute("for", "slotSelect" + i);
           label.textContent = "Phone Slot " + (i + 1);
 
           const select = document.createElement("select");
-          select.id = "slotSelect" + i;
-
-          PHONE_CATALOG.forEach((phone) => {
+          models.forEach(function (item, idx) {
             const opt = document.createElement("option");
-            opt.value = phone.id;
-            opt.textContent = phone.name;
-            if (selectedIds[i] === phone.id) opt.selected = true;
+            opt.value = String(idx);
+            opt.textContent = item.name;
+            if (selectedIndices[i] === idx) opt.selected = true;
             select.appendChild(opt);
           });
 
-          select.addEventListener("change", (e) => {
-            selectedIds[i] = e.target.value;
-            renderTable();
+          select.addEventListener("change", function () {
+            selectedIndices[i] = parseInt(select.value, 10) || 0;
+            renderTableOnly();
           });
 
-          wrapper.appendChild(label);
-          wrapper.appendChild(select);
-          controlsEl.appendChild(wrapper);
+          card.appendChild(label);
+          card.appendChild(select);
+          slotsGrid.appendChild(card);
+
+          const th = document.createElement("th");
+          th.textContent = models[selectedIndices[i] % models.length].name;
+          headerRow.appendChild(th);
         }
+
+        renderTableOnly();
       }
 
-      function renderTable() {
-        headRowEl.innerHTML = "<th>Specification</th>";
+      function renderTableOnly() {
+        headerRow.innerHTML = "<th>Specification</th>";
         for (let i = 0; i < slotCount; i++) {
-          const phone = getPhoneById(selectedIds[i]);
           const th = document.createElement("th");
-          th.textContent = phone.name;
-          headRowEl.appendChild(th);
+          th.textContent = models[selectedIndices[i] % models.length].name;
+          headerRow.appendChild(th);
         }
 
-        bodyEl.innerHTML = "";
-        SPECS.forEach((spec) => {
+        bodyRows.innerHTML = "";
+        fields.forEach(function (f) {
           const tr = document.createElement("tr");
-          const tdLabel = document.createElement("td");
-          tdLabel.textContent = spec.label;
-          tr.appendChild(tdLabel);
+          const th = document.createElement("th");
+          th.textContent = f.label;
+          tr.appendChild(th);
 
           for (let i = 0; i < slotCount; i++) {
-            const phone = getPhoneById(selectedIds[i]);
-            const tdVal = document.createElement("td");
-            tdVal.textContent = phone[spec.key] || "—";
-            tr.appendChild(tdVal);
+            const td = document.createElement("td");
+            const m = models[selectedIndices[i] % models.length];
+            td.textContent = m[f.key] || "—";
+            tr.appendChild(td);
           }
-
-          bodyEl.appendChild(tr);
+          bodyRows.appendChild(tr);
         });
       }
 
-      function renderAll() {
-        renderControls();
-        renderTable();
-      }
-
-      addSlotBtn.addEventListener("click", () => {
+      document.getElementById("addSlotBtn").addEventListener("click", function () {
         if (slotCount < 4) {
-          if (!selectedIds[slotCount]) {
-            selectedIds[slotCount] = PHONE_CATALOG[slotCount % PHONE_CATALOG.length].id;
-          }
           slotCount += 1;
-          renderAll();
+          render();
         }
       });
 
-      removeSlotBtn.addEventListener("click", () => {
+      document.getElementById("removeSlotBtn").addEventListener("click", function () {
         if (slotCount > 2) {
           slotCount -= 1;
-          renderAll();
+          render();
         }
       });
 
-      resetBtn.addEventListener("click", () => {
+      document.getElementById("resetSlotsBtn").addEventListener("click", function () {
         slotCount = 2;
-        selectedIds = [PHONE_CATALOG[0].id, PHONE_CATALOG[1].id];
-        renderAll();
+        selectedIndices = [0, 1, 2, 3];
+        render();
       });
 
-      renderAll();
+      render();
     })();
   </script>
 </body>
