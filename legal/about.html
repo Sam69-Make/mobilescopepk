@@ -3,49 +3,301 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>About Us — MobileScopePk</title>
+  <title>About MobileScopePk &amp; Outlets Info — Pakistan</title>
+  <meta name="description" content="Learn about MobileScopePk, how phone pricing and PTA/IMEI guides are organized for Pakistan, and market outlet verification guidelines." />
   <link rel="stylesheet" href="../css/tokens.css" />
   <link rel="stylesheet" href="../css/base.css" />
+  <style>
+    :root {
+      --ms-navy: #0c1d37;
+      --ms-royal: #1d4ed8;
+      --ms-cyan: #0ea5e9;
+      --ms-emerald: #059669;
+      --ms-bg: #f4f7fb;
+      --ms-card: #ffffff;
+      --ms-border: #dce4ef;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: linear-gradient(180deg, #eef4ff 0%, var(--ms-bg) 260px, var(--ms-bg) 100%);
+      color: var(--ms-navy);
+      overflow-x: hidden;
+    }
+
+    .site-header {
+      background: linear-gradient(90deg, #09162b 0%, #102a54 55%, #163a70 100%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .brand-mark {
+      background: linear-gradient(135deg, #38bdf8 0%, #2563eb 100%);
+      color: #ffffff;
+      font-weight: 800;
+    }
+
+    .main-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .main-nav a {
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 9px;
+      border-radius: 8px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .ms-about-hero {
+      margin-top: 18px;
+      background: linear-gradient(135deg, #0c1f3d 0%, #1e1b4b 55%, #1b4d8f 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 24px 20px;
+      box-shadow: 0 12px 28px rgba(12, 31, 61, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .ms-about-hero h1 {
+      margin: 0 0 6px;
+      font-size: 25px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .ms-about-hero p {
+      margin: 0;
+      font-size: 13.5px;
+      color: #e2e8f0;
+    }
+
+    .ms-about-grid {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+      gap: 16px;
+    }
+
+    .ms-about-card {
+      background: #ffffff;
+      border: 1px solid var(--ms-border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .ms-about-tag {
+      display: inline-block;
+      width: fit-content;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+    }
+
+    .ms-about-tag-mint {
+      background: #ecfdf5;
+      color: #047857;
+      border-color: #a7f3d0;
+    }
+
+    .ms-about-tag-amber {
+      background: #fffbeb;
+      color: #b45309;
+      border-color: #fde68a;
+    }
+
+    .ms-about-card h2 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--ms-navy);
+    }
+
+    .ms-about-card p,
+    .ms-about-card li {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #334155;
+    }
+
+    .ms-about-card ul {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .ms-outlets-box {
+      margin-top: 22px;
+      background: #ffffff;
+      border: 1px solid var(--ms-border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+    }
+
+    .ms-outlets-box h2 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ms-navy);
+    }
+
+    .ms-outlets-box p {
+      margin: 0 0 10px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #334155;
+    }
+
+    .ms-about-link {
+      font-size: 13px;
+      font-weight: 700;
+      color: #1d4ed8;
+      text-decoration: none;
+    }
+
+    .ms-about-link:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 900px) {
+      .site-header {
+        position: static !important;
+        height: auto !important;
+        max-height: none !important;
+      }
+
+      .header-inner {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 8px !important;
+        padding: 10px 12px !important;
+        height: auto !important;
+        max-height: none !important;
+      }
+
+      .main-nav {
+        order: 3;
+        width: 100% !important;
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 6px !important;
+        padding: 4px 0 2px !important;
+        max-height: 44px !important;
+      }
+
+      .main-nav::-webkit-scrollbar {
+        display: none;
+      }
+
+      .main-nav a {
+        font-size: 12px !important;
+        padding: 5px 10px !important;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 999px;
+      }
+
+      .ms-about-hero {
+        padding: 16px 14px;
+        border-radius: 14px;
+      }
+
+      .ms-about-hero h1 {
+        font-size: 20px;
+      }
+    }
+  </style>
 </head>
 <body>
   <header class="site-header">
-    <div class="container">
-      <a href="../index.html" class="brand-logo">MobileScopePk</a>
-      <nav class="main-nav">
-        <a href="../index.html">Phones</a>
-        <a href="../compare/index.html">Compare (2–4)</a>
-        <a href="about.html" class="active">About</a>
-        <a href="contact.html">Contact</a>
+    <div class="container header-inner">
+      <a href="../" class="brand" aria-label="MobileScopePk Home">
+        <span class="brand-mark">MS</span>
+        <span>MobileScopePk</span>
+      </a>
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="../">Phones</a>
+        <a href="../#rightInlineFilters">Search by Brand</a>
+        <a href="../#rightInlineFilters">Keypad Phones</a>
+        <a href="../">Home</a>
+        <a href="../compare/">Compare</a>
+        <a href="../updates.html">News</a>
+        <a href="../updates.html#reviews">Reviews</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="about.html#outlets" aria-current="page">Outlets</a>
+        <a href="../pta-imei.html">PTA &amp; IMEI</a>
+        <a href="../sim-packages.html">SIM Packages</a>
+        <a href="../troubleshooting.html">Troubleshooting</a>
       </nav>
     </div>
   </header>
 
   <main class="container page-content">
-    <h1>About MobileScopePk</h1>
-    <p>MobileScopePk is built for buyers in Pakistan who want clear, practical, and transparent mobile phone information without inflated or misleading listings.</p>
+    <section class="ms-about-hero">
+      <h1>About MobileScopePk</h1>
+      <p>MobileScopePk is built for buyers in Pakistan who want clear, practical, and structured mobile phone information without misleading listings.</p>
+    </section>
 
-    <h2>What We Focus On</h2>
-    <ul>
-      <li><strong>Verified PKR Context:</strong> Clear pricing context across new, used, and kit market segments in Pakistan.</li>
-      <li><strong>Granular Technical Filtering:</strong> Practical filters for budget brackets, chipsets, RAM, camera requirements, and PTA status.</li>
-      <li><strong>Local Buyer Guides:</strong> Helpful resources around PTA/IMEI checks, SIM packages, and everyday phone troubleshooting.</li>
-    </ul>
+    <section class="ms-about-grid" aria-label="What We Focus On and Our Commitment">
+      <article class="ms-about-card">
+        <span class="ms-about-tag">What We Focus On</span>
+        <h2>Specs, Pricing &amp; Guides</h2>
+        <ul>
+          <li><strong>Verified PKR Context:</strong> Clear pricing across new, used, and kit market segments in Pakistan.</li>
+          <li><strong>Practical Filtering:</strong> Budget brackets, RAM/storage, camera, and PTA status filters.</li>
+          <li><strong>Local Buyer Guides:</strong> PTA/IMEI checks, SIM packages, and phone troubleshooting tips.</li>
+        </ul>
+      </article>
 
-    <h2>Our Commitment</h2>
-    <p>Mobile markets in Pakistan shift frequently due to exchange rates, import conditions, and PTA regulations. Our goal is to keep specifications structured, readable, and honest about what is verified and what requires live confirmation before purchase.</p>
+      <article class="ms-about-card">
+        <span class="ms-about-tag ms-about-tag-mint">Our Commitment</span>
+        <h2>Transparent Market Info</h2>
+        <p>Mobile market rates in Pakistan change frequently due to exchange rates, import conditions, and PTA rules. We aim to keep entries structured and clear about what requires live confirmation before purchase.</p>
+        <a href="../" class="ms-about-link">Back to Verified Phone Database &rarr;</a>
+      </article>
+    </section>
+
+    <section class="ms-outlets-box" id="outlets" aria-label="Outlets and Market Verification">
+      <span class="ms-about-tag ms-about-tag-amber" style="margin-bottom:8px;">Outlets &amp; Market Info</span>
+      <h2>Market Outlets &amp; Buying Checklist</h2>
+      <p>Verified outlet directories and local shop details are published as entries are confirmed. Until a specific outlet entry is listed, buyers should check local market shops in their city and confirm live pricing and warranty terms directly.</p>
+      <a href="../pta-imei.html" class="ms-about-link">Check PTA &amp; IMEI Verification Guide &rarr;</a>
+    </section>
   </main>
 
-  <footer class="site-footer">
+  <footer class="site-footer" id="footerSection">
     <div class="container">
-      <div class="footer-links">
-        <a href="about.html">About</a>
+      <nav class="footer-links" aria-label="Legal and Info Links">
+        <a href="about.html">About Us</a>
         <a href="contact.html">Contact</a>
         <a href="privacy-policy.html">Privacy Policy</a>
-        <a href="terms.html">Terms</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
         <a href="disclaimer.html">Disclaimer</a>
         <a href="editorial-policy.html">Editorial Policy</a>
-      </div>
-      <p>MobileScopePk — Verified Mobile Specs &amp; Guides in Pakistan</p>
+      </nav>
+      <p style="margin:0;">&copy; 2026 MobileScopePk. Independent mobile specs, prices, and technology guides for Pakistan.</p>
     </div>
   </footer>
 </body>
