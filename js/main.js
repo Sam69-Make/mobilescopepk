@@ -188,6 +188,36 @@
     return true;
   }
 
+  function matchesSmartSearch(phone, rawQuery) {
+    const terms = String(rawQuery || "")
+      .toLowerCase()
+      .trim()
+      .split(/\s+/)
+      .filter(Boolean);
+
+    if (terms.length === 0) return true;
+
+    const searchableText = [
+      phone.name,
+      phone.brand,
+      phone.ramStorage,
+      phone.chipsetText,
+      phone.processor,
+      phone.camera,
+      phone.battery,
+      phone.display,
+      phone.network,
+      phone.os,
+      phone.ptaStatus,
+      phone.priceLabel
+    ]
+      .filter(Boolean)
+      .join(" ")
+      .toLowerCase();
+
+    return terms.every((term) => searchableText.includes(term));
+  }
+
   function getPhoneBadge(phone) {
     const statusText = String(phone.status || "").toLowerCase();
     const updatedText = String(phone.updated || "").toLowerCase();
@@ -333,17 +363,9 @@
     const container = document.getElementById("verifiedPhoneCards");
     if (!container) return;
 
-    const q = state.search.trim().toLowerCase();
     const filtered = PHONE_DATA.filter((phone) => {
-      const textMatch =
-        !q ||
-        String(phone.name || "").toLowerCase().includes(q) ||
-        String(phone.brand || "").toLowerCase().includes(q) ||
-        String(phone.chipsetText || "").toLowerCase().includes(q) ||
-        String(phone.camera || "").toLowerCase().includes(q) ||
-        String(phone.ptaStatus || "").toLowerCase().includes(q);
       return (
-        textMatch &&
+        matchesSmartSearch(phone, state.search) &&
         matchesViewTab(phone) &&
         matchesQuickPrice(phone) &&
         matchesQuickTag(phone) &&
