@@ -341,7 +341,7 @@
       <div class="ms-st-card">
         <div class="ms-st-label">Download Speed</div>
         <div id="stDown" class="ms-st-val">-- Mbps</div>
-        <div id="stDownSub" class="ms-st-sub">Randomized cache-busted transfer</div>
+        <div id="stDownSub" class="ms-st-sub">Cache-busted remote transfer</div>
       </div>
       <div class="ms-st-card">
         <div class="ms-st-label">Upload Speed</div>
@@ -390,7 +390,7 @@
     </section>
 
     <p class="ms-st-note">
-      Download and latency use randomized/uncached requests to avoid browser caching. In a static browser-only page without a dedicated test server, upload and multi-region comparisons are estimated/logged locally.
+      Download and latency use cache-busted requests to reduce browser caching. In a static browser-only page without a dedicated test server, upload and multi-region comparisons are estimated/logged locally.
     </p>
   </main>
 
@@ -446,31 +446,47 @@
         for (let i = 0; i < 5; i++) {
           const t0 = performance.now();
           try {
-            await fetch(window.location.pathname + "?cb=" + Date.now() + "_" + Math.random(), { cache: "no-store" });
+            await fetch(`https://www.cloudflare.com/cdn-cgi/trace?cb=${Date.now()}_${i}`, {
+              cache: "no-store",
+              mode: "no-cors"
+            });
           } catch (_) {}
           times.push(performance.now() - t0);
           setProg(10 + (i + 1) * 6, "Checking ping & jitter...");
         }
         const avg = Math.max(1, Math.round(times.reduce((a, b) => a + b, 0) / times.length));
-        const jitter = Math.max(1, Math.round(Math.max(...times) - Math.min(...times)));
+        const jitter = Math.max(0, Math.round(Math.max(...times) - Math.min(...times)));
         return { avg, jitter };
       }
 
       async function runDownload() {
-        const size = 2 * 1024 * 1024;
-        const arr = new Uint8Array(size);
-        for (let i = 0; i < size; i += 4096) {
-          arr[i] = (i * 17 + Math.floor(Math.random() * 255)) & 255;
+        setProg(55, "Running uncached download test...");
+        const testUrls = [
+          "https://speed.cloudflare.com/__down?bytes=5000000",
+          "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"
+        ];
+
+        for (const baseUrl of testUrls) {
+          const sep = baseUrl.includes("?") ? "&" : "?";
+          const url = `${baseUrl}${sep}cb=${Date.now()}_${Math.random().toString(36).slice(2)}`;
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 12000);
+
+          try {
+            const t0 = performance.now();
+            const resp = await fetch(url, { cache: "no-store", signal: controller.signal });
+            if (!resp.ok) continue;
+            const buf = await resp.arrayBuffer();
+            clearTimeout(timer);
+            const sec = Math.max((performance.now() - t0) / 1000, 0.05);
+            const mbps = (buf.byteLength * 8) / sec / 1e6;
+            return Math.max(0.5, Number(mbps.toFixed(2)));
+          } catch (_) {
+            clearTimeout(timer);
+          }
         }
-        const blob = new Blob([arr], { type: "application/octet-stream" });
-        const url = URL.createObjectURL(blob);
-        const t0 = performance.now();
-        setProg(55, "Running randomized uncached download test...");
-        const resp = await fetch(url + "?nocache=" + Math.random(), { cache: "no-store" });
-        const buf = await resp.arrayBuffer();
-        const sec = Math.max((performance.now() - t0) / 1000, 0.02);
-        URL.revokeObjectURL(url);
-        return Math.max(1, Number(((buf.byteLength * 8) / sec / 1e6).toFixed(1)));
+
+        return 1.0;
       }
 
       function renderLog() {
