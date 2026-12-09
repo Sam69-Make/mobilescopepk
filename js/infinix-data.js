@@ -51,24 +51,4 @@ window.MOBILESCOPE_PHONES = window.MOBILESCOPE_PHONES || [];
     { id: "infinix-zero-20", name: "Infinix Zero 20", brand: "Infinix", priceNum: 79999, priceLabel: "Rs. 79,999 (Discontinued)", ptaStatus: "PTA Approved", status: "Old", updated: "2022", isLatest: false, isComingSoon: false, network: "4G", os: "Android" },
     { id: "infinix-hot-12", name: "Infinix Hot 12", brand: "Infinix", priceNum: 44999, priceLabel: "Rs. 44,999 (Discontinued)", ptaStatus: "PTA Approved", status: "Old", updated: "2022", isLatest: false, isComingSoon: false, network: "4G", os: "Android" },
     { id: "infinix-zero-30", name: "Infinix Zero 30", brand: "Infinix", priceNum: 64999, priceLabel: "Rs. 64,999 (Discontinued)", ptaStatus: "PTA Approved", status: "Old", updated: "2023", isLatest: false, isComingSoon: false, network: "4G", os: "Android" },
-    { id: "infinix-hot-30i-8gb", name: "Infinix Hot 30i 8GB", brand: "Infinix", priceNum: 29999, priceLabel: "Rs. 29,999 (Discontinued)", ptaStatus: "PTA Approved", status: "Old", updated: "2023", isLatest: false, isComingSoon: false, ramStorage: "8GB RAM", network: "4G", os: "Android" },
-    { id: "infinix-hot-12-play-128gb", name: "Infinix Hot 12 Play 128GB", brand: "Infinix", priceNum: 44999, priceLabel: "Rs. 44,999 (Discontinued)", ptaStatus: "PTA Approved", status: "Old", updated: "2022", isLatest: false, isComingSoon: false, ramStorage: "128GB Storage", network: "4G", os: "Android" },
-    { id: "infinix-hot-12-play", name: "Infinix Hot 12 Play", brand: "Infinix", priceNum: 35999, priceLabel: "Rs. 35,999 (Discontinued)", ptaStatus: "PTA Approved", status: "Old", updated: "2022", isLatest: false, isComingSoon: false, network: "4G", os: "Android" },
-    { id: "infinix-zero-30-5g", name: "Infinix Zero 30 5G", brand: "Infinix", priceNum: 99999, priceLabel: "Rs. 99,999 (Discontinued)", ptaStatus: "PTA Approved", status: "Old", updated: "2023", isLatest: false, isComingSoon: false, network: "5G", os: "Android" },
-    { id: "infinix-smart-7", name: "Infinix Smart 7", brand: "Infinix", priceNum: 25999, priceLabel: "Rs. 25,999 (Discontinued)", ptaStatus: "PTA Approved", status: "Old", updated: "2023", isLatest: false, isComingSoon: false, network: "4G", os: "Android" },
-    { id: "infinix-note-12-vip", name: "Infinix Note 12 VIP", brand: "Infinix", priceNum: 64999, priceLabel: "Rs. 64,999 (Discontinued)", ptaStatus: "PTA Approved", status: "Old", updated: "2022", isLatest: false, isComingSoon: false, network: "4G", os: "Android" },
-    { id: "infinix-hot-12i", name: "Infinix Hot 12i", brand: "Infinix", priceNum: 41999, priceLabel: "Rs. 41,999 (Discontinued)", ptaStatus: "PTA Approved", status: "Old", updated: "2022", isLatest: false, isComingSoon: false, network: "4G", os: "Android" },
-    { id: "infinix-hot-30", name: "Infinix Hot 30", brand: "Infinix", priceNum: 34999, priceLabel: "Rs. 34,999 (Discontinued)", ptaStatus: "PTA Approved", status: "Old", updated: "2023", isLatest: false, isComingSoon: false, network: "4G", os: "Android" },
-    { id: "infinix-note-30-vip", name: "Infinix Note 30 VIP", brand: "Infinix", priceNum: 84999, priceLabel: "Rs. 84,999 (Discontinued)", ptaStatus: "PTA Approved", status: "Old", updated: "2023", isLatest: false, isComingSoon: false, network: "4G", os: "Android" },
-    { id: "infinix-note-12-256gb", name: "Infinix Note 12 256GB", brand: "Infinix", priceNum: 46999, priceLabel: "Rs. 46,999 (Discontinued)", ptaStatus: "PTA Approved", status: "Old", updated: "2022", isLatest: false, isComingSoon: false, ramStorage: "256GB Storage", network: "4G", os: "Android" },
-    { id: "infinix-smart-6-hd", name: "Infinix Smart 6 HD", brand: "Infinix", priceNum: 31999, priceLabel: "Rs. 31,999 (Discontinued)", ptaStatus: "PTA Approved", status: "Old", updated: "2022", isLatest: false, isComingSoon: false, network: "4G", os: "Android" }
-  ];
-
-  const seen = new Set(window.MOBILESCOPE_PHONES.map((p) => p && p.id).filter(Boolean));
-  for (const p of items) {
-    if (!seen.has(p.id)) {
-      window.MOBILESCOPE_PHONES.push(p);
-      seen.add(p.id);
-    }
-  }
-})();
+    { id: "infinix-hot-30i-
