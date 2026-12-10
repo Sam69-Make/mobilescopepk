@@ -1,0 +1,252 @@
+(function () {
+  window.MOBILESCOPE_PHONES = Array.isArray(window.MOBILESCOPE_PHONES)
+    ? window.MOBILESCOPE_PHONES
+    : [];
+
+  const seen = new Set(
+    window.MOBILESCOPE_PHONES.map((p) =>
+      String(p.id || p.name || "").trim().toLowerCase()
+    )
+  );
+
+  const onePlusModels = [
+    // Batch 1 (Latest)
+    {
+      id: "oneplus-10",
+      name: "OnePlus 10",
+      brand: "OnePlus",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 139999,
+      priceLabel: "Rs. 139,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "oneplus-nord-ce-5g",
+      name: "OnePlus Nord CE 5G",
+      brand: "OnePlus",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 73199,
+      priceLabel: "Rs. 73,199",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "oneplus-nord-ce-12gb",
+      name: "OnePlus Nord CE 12GB",
+      brand: "OnePlus",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 78999,
+      priceLabel: "Rs. 78,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "12GB",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "oneplus-nord-12gb",
+      name: "OnePlus Nord 12GB",
+      brand: "OnePlus",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 87899,
+      priceLabel: "Rs. 87,899",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "12GB",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "oneplus-nord",
+      name: "OnePlus Nord",
+      brand: "OnePlus",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 78999,
+      priceLabel: "Rs. 78,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "oneplus-8t-12gb",
+      name: "OnePlus 8T 12GB",
+      brand: "OnePlus",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 118999,
+      priceLabel: "Rs. 118,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "12GB",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "oneplus-8-12gb",
+      name: "OnePlus 8 12GB",
+      brand: "OnePlus",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 109999,
+      priceLabel: "Rs. 109,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "12GB",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "oneplus-8-pro-12gb",
+      name: "OnePlus 8 Pro 12GB",
+      brand: "OnePlus",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 159999,
+      priceLabel: "Rs. 159,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "12GB",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "oneplus-nord-n1",
+      name: "OnePlus Nord N1",
+      brand: "OnePlus",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 54999,
+      priceLabel: "Rs. 54,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "oneplus-9",
+      name: "OnePlus 9",
+      brand: "OnePlus",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 130599,
+      priceLabel: "Rs. 130,599",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "oneplus-9e",
+      name: "OnePlus 9E",
+      brand: "OnePlus",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 29999,
+      priceLabel: "Rs. 29,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "oneplus-nord-n10",
+      name: "OnePlus Nord N10",
+      brand: "OnePlus",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 40900,
+      priceLabel: "Rs. 40,900",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    }
+  ];
+
+  for (const phone of onePlusModels) {
+    const keyId = String(phone.id || "").trim().toLowerCase();
+    const keyName = String(phone.name || "").trim().toLowerCase();
+    if (!keyId || seen.has(keyId) || seen.has(keyName)) continue;
+    seen.add(keyId);
+    seen.add(keyName);
+    window.MOBILESCOPE_PHONES.push(phone);
+  }
+})();
