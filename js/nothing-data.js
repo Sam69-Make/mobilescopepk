@@ -202,6 +202,27 @@
       camera: "Camera TBA",
       battery: "",
       image: ""
+    },
+
+    // Batch 3 (Coming Soon)
+    {
+      id: "nothing-phone-4b",
+      name: "Nothing Phone 4b",
+      brand: "Nothing",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 78999,
+      priceLabel: "Rs. 78,999",
+      ptaStatus: "PTA Approved",
+      isLatest: false,
+      isComingSoon: true,
+      status: "Coming Soon",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
     }
   ];
 
