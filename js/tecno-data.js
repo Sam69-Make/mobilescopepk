@@ -1,0 +1,252 @@
+(function () {
+  window.MOBILESCOPE_PHONES = Array.isArray(window.MOBILESCOPE_PHONES)
+    ? window.MOBILESCOPE_PHONES
+    : [];
+
+  const seen = new Set(
+    window.MOBILESCOPE_PHONES.map((p) =>
+      String(p.id || p.name || "").trim().toLowerCase()
+    )
+  );
+
+  const tecnoModels = [
+    // Batch 1 (Latest)
+    {
+      id: "tecno-spark-50c",
+      name: "Tecno Spark 50c",
+      brand: "Tecno",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 54999,
+      priceLabel: "Rs. 54,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "tecno-pova-curve-2",
+      name: "Tecno Pova Curve 2",
+      brand: "Tecno",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 99999,
+      priceLabel: "Rs. 99,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "tecno-spark-50-pro",
+      name: "Tecno Spark 50 Pro",
+      brand: "Tecno",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 74999,
+      priceLabel: "Rs. 74,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "tecno-spark-50",
+      name: "Tecno Spark 50",
+      brand: "Tecno",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 60999,
+      priceLabel: "Rs. 60,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "tecno-camon-50-ultra",
+      name: "Tecno Camon 50 Ultra",
+      brand: "Tecno",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 119999,
+      priceLabel: "Rs. 119,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "tecno-camon-50",
+      name: "Tecno Camon 50",
+      brand: "Tecno",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 99999,
+      priceLabel: "Rs. 99,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "tecno-spark-go-3-128gb",
+      name: "Tecno Spark Go 3 128GB",
+      brand: "Tecno",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 44999,
+      priceLabel: "Rs. 44,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "128GB Storage",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "tecno-camon-50-pro",
+      name: "Tecno Camon 50 Pro",
+      brand: "Tecno",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 109999,
+      priceLabel: "Rs. 109,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "tecno-spark-go-3",
+      name: "Tecno Spark Go 3",
+      brand: "Tecno",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 37999,
+      priceLabel: "Rs. 37,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "tecno-spark-40c",
+      name: "Tecno Spark 40C",
+      brand: "Tecno",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 29999,
+      priceLabel: "Rs. 29,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "tecno-spark-40",
+      name: "Tecno Spark 40",
+      brand: "Tecno",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 43999,
+      priceLabel: "Rs. 43,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "tecno-spark-40-pro-plus",
+      name: "Tecno Spark 40 Pro Plus",
+      brand: "Tecno",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 84999,
+      priceLabel: "Rs. 84,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    }
+  ];
+
+  for (const phone of tecnoModels) {
+    const keyId = String(phone.id || "").trim().toLowerCase();
+    const keyName = String(phone.name || "").trim().toLowerCase();
+    if (!keyId || seen.has(keyId) || seen.has(keyName)) continue;
+    seen.add(keyId);
+    seen.add(keyName);
+    window.MOBILESCOPE_PHONES.push(phone);
+  }
+})();
