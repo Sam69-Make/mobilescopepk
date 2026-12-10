@@ -1,0 +1,252 @@
+(function () {
+  window.MOBILESCOPE_PHONES = Array.isArray(window.MOBILESCOPE_PHONES)
+    ? window.MOBILESCOPE_PHONES
+    : [];
+
+  const seen = new Set(
+    window.MOBILESCOPE_PHONES.map((p) =>
+      String(p.id || p.name || "").trim().toLowerCase()
+    )
+  );
+
+  const htcModels = [
+    // Batch 1 (Latest)
+    {
+      id: "htc-u12-plus",
+      name: "HTC U12 Plus",
+      brand: "HTC",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 112999,
+      priceLabel: "Rs. 112,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "htc-u11-plus",
+      name: "HTC U11 Plus",
+      brand: "HTC",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 80799,
+      priceLabel: "Rs. 80,799",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "htc-u-11",
+      name: "HTC U 11",
+      brand: "HTC",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 67700,
+      priceLabel: "Rs. 67,700",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "htc-u-ultra",
+      name: "HTC U Ultra",
+      brand: "HTC",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 39999,
+      priceLabel: "Rs. 39,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "htc-10",
+      name: "HTC 10",
+      brand: "HTC",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 51500,
+      priceLabel: "Rs. 51,500",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "htc-one-m10",
+      name: "HTC One M10",
+      brand: "HTC",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 51500,
+      priceLabel: "Rs. 51,500",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "htc-one-x9",
+      name: "HTC One X9",
+      brand: "HTC",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 37500,
+      priceLabel: "Rs. 37,500",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "htc-one-a9",
+      name: "HTC One A9",
+      brand: "HTC",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 51999,
+      priceLabel: "Rs. 51,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "htc-one-m9",
+      name: "HTC One M9",
+      brand: "HTC",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 47900,
+      priceLabel: "Rs. 47,900",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "htc-one-e8",
+      name: "HTC One E8",
+      brand: "HTC",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 50000,
+      priceLabel: "Rs. 50,000",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "htc-one-mini-2",
+      name: "HTC One Mini 2",
+      brand: "HTC",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 26999,
+      priceLabel: "Rs. 26,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "htc-desire-610",
+      name: "HTC Desire 610",
+      brand: "HTC",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 33000,
+      priceLabel: "Rs. 33,000",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    }
+  ];
+
+  for (const phone of htcModels) {
+    const keyId = String(phone.id || "").trim().toLowerCase();
+    const keyName = String(phone.name || "").trim().toLowerCase();
+    if (!keyId || seen.has(keyId) || seen.has(keyName)) continue;
+    seen.add(keyId);
+    seen.add(keyName);
+    window.MOBILESCOPE_PHONES.push(phone);
+  }
+})();
