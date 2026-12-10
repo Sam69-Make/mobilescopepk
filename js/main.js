@@ -334,9 +334,9 @@
     if (state.brackets.size > 0) {
       const priceVal = Number(phone.priceNum || 0);
       const bMatch = Array.from(state.brackets).some((b) => {
-        if (b.includes("under 10k") || b.includes("under 10,000")) return priceVal <= 10000;
-        if (b.includes("under 15k") || b.includes("under 15,000")) return priceVal <= 15000;
-        if (b.includes("15k - 30k") || b.includes("under 30")) return priceVal <= 30000;
+        if (b.includes("under 10k") || b.includes("under 10,000")) return priceVal > 0 && priceVal <= 10000;
+        if (b.includes("under 15k") || b.includes("under 15,000")) return priceVal > 0 && priceVal <= 15000;
+        if (b.includes("15k - 30k") || b.includes("under 30")) return priceVal > 0 && priceVal <= 30000;
         if (b.includes("30k - 50k") || b.includes("under 50")) return priceVal > 30000 && priceVal <= 50000;
         if (b.includes("50k - 100k") || b.includes("under 100")) return priceVal > 50000 && priceVal <= 100000;
         if (b.includes("above 100k")) return priceVal > 100000;
@@ -429,8 +429,8 @@
     const comingSoonBody = document.getElementById("comingSoonPriceBody");
 
     if (latestBody) {
-      const latestModels = PHONE_DATA.filter((p) => Boolean(p.isLatest) && !Boolean(p.isComingSoon)).slice(0, 10);
-      const sourceList = latestModels.length > 0 ? latestModels : PHONE_DATA.filter((p) => !Boolean(p.isComingSoon)).slice(0, 10);
+      const latestModels = PHONE_DATA.filter((p) => Boolean(p.isLatest) && !Boolean(p.isComingSoon)).slice(0, 20);
+      const sourceList = latestModels.length > 0 ? latestModels : PHONE_DATA.filter((p) => !Boolean(p.isComingSoon)).slice(0, 20);
 
       if (sourceList.length === 0) {
         latestBody.innerHTML = '<tr><td colspan="2">Verified models will appear here.</td></tr>';
@@ -452,7 +452,7 @@
     if (comingSoonBody) {
       const comingList = PHONE_DATA.filter(
         (p) => Boolean(p.isComingSoon) || String(p.status || "").toLowerCase().includes("coming")
-      ).slice(0, 10);
+      ).slice(0, 20);
 
       if (comingList.length === 0) {
         comingSoonBody.innerHTML = '<tr><td colspan="2">Upcoming models will appear here as verified.</td></tr>';
