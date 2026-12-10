@@ -1,0 +1,252 @@
+(function () {
+  window.MOBILESCOPE_PHONES = Array.isArray(window.MOBILESCOPE_PHONES)
+    ? window.MOBILESCOPE_PHONES
+    : [];
+
+  const seen = new Set(
+    window.MOBILESCOPE_PHONES.map((p) =>
+      String(p.id || p.name || "").trim().toLowerCase()
+    )
+  );
+
+  const itelModels = [
+    // Batch 1 (Latest)
+    {
+      id: "itel-city-300i",
+      name: "itel City 300i",
+      brand: "itel",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 47999,
+      priceLabel: "Rs. 47,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "itel-a300-plus",
+      name: "itel A300 Plus",
+      brand: "itel",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 42999,
+      priceLabel: "Rs. 42,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "itel-a100c-128gb",
+      name: "itel A100C 128GB",
+      brand: "itel",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 29999,
+      priceLabel: "Rs. 29,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "128GB",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "itel-city-200s",
+      name: "itel City 200s",
+      brand: "itel",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 39999,
+      priceLabel: "Rs. 39,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "itel-a100c-special-edition",
+      name: "itel A100C Special Edition",
+      brand: "itel",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 32999,
+      priceLabel: "Rs. 32,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "itel-power-80",
+      name: "itel Power 80",
+      brand: "itel",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 42999,
+      priceLabel: "Rs. 42,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "itel-a200-plus",
+      name: "itel A200 Plus",
+      brand: "itel",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 31999,
+      priceLabel: "Rs. 31,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "itel-city-200",
+      name: "itel City 200",
+      brand: "itel",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 39999,
+      priceLabel: "Rs. 39,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "itel-a100c",
+      name: "itel A100C",
+      brand: "itel",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 19999,
+      priceLabel: "Rs. 19,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "itel-s26-ultra",
+      name: "itel S26 Ultra",
+      brand: "itel",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 69999,
+      priceLabel: "Rs. 69,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "itel-super-26-ultra",
+      name: "itel Super 26 Ultra",
+      brand: "itel",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 51999,
+      priceLabel: "Rs. 51,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "itel-a100",
+      name: "itel A100",
+      brand: "itel",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 34999,
+      priceLabel: "Rs. 34,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    }
+  ];
+
+  for (const phone of itelModels) {
+    const keyId = String(phone.id || "").trim().toLowerCase();
+    const keyName = String(phone.name || "").trim().toLowerCase();
+    if (!keyId || seen.has(keyId) || seen.has(keyName)) continue;
+    seen.add(keyId);
+    seen.add(keyName);
+    window.MOBILESCOPE_PHONES.push(phone);
+  }
+})();
