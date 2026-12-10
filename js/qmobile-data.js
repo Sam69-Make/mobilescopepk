@@ -1,0 +1,252 @@
+(function () {
+  window.MOBILESCOPE_PHONES = Array.isArray(window.MOBILESCOPE_PHONES)
+    ? window.MOBILESCOPE_PHONES
+    : [];
+
+  const seen = new Set(
+    window.MOBILESCOPE_PHONES.map((p) =>
+      String(p.id || p.name || "").trim().toLowerCase()
+    )
+  );
+
+  const qmobileModels = [
+    // Batch 1 (Latest)
+    {
+      id: "qmobile-smart-8",
+      name: "QMobile Smart 8",
+      brand: "QMobile",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 20999,
+      priceLabel: "Rs. 20,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "qmobile-qsmart-blaze",
+      name: "QMobile Qsmart Blaze",
+      brand: "QMobile",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 18999,
+      priceLabel: "Rs. 18,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "qmobile-qsmart-ultra",
+      name: "QMobile Qsmart Ultra",
+      brand: "QMobile",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 23999,
+      priceLabel: "Rs. 23,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "qmobile-e1000-party-2021",
+      name: "QMobile E1000 Party 2021",
+      brand: "QMobile",
+      category: "Mobile Phones",
+      deviceType: "Feature Phone",
+      priceNum: 3499,
+      priceLabel: "Rs. 3,499",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "qmobile-e4-big",
+      name: "QMobile E4 Big",
+      brand: "QMobile",
+      category: "Mobile Phones",
+      deviceType: "Feature Phone",
+      priceNum: 2899,
+      priceLabel: "Rs. 2,899",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "qmobile-e4-2020",
+      name: "QMobile E4 2020",
+      brand: "QMobile",
+      category: "Mobile Phones",
+      deviceType: "Feature Phone",
+      priceNum: 2350,
+      priceLabel: "Rs. 2,350",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "qmobile-view-max-pro",
+      name: "QMobile View Max Pro",
+      brand: "QMobile",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 13900,
+      priceLabel: "Rs. 13,900",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "qmobile-smart-i7i",
+      name: "QMobile Smart i7i",
+      brand: "QMobile",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 6999,
+      priceLabel: "Rs. 6,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "qmobile-smart-view-max",
+      name: "QMobile Smart View Max",
+      brand: "QMobile",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 12500,
+      priceLabel: "Rs. 12,500",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "qmobile-rocket-lite",
+      name: "QMobile Rocket Lite",
+      brand: "QMobile",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 8199,
+      priceLabel: "Rs. 8,199",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "qmobile-qsmart-hot-pro-2",
+      name: "QMobile QSmart Hot Pro 2",
+      brand: "QMobile",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 11999,
+      priceLabel: "Rs. 11,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "qmobile-qsmart-lt200",
+      name: "QMobile QSmart LT200",
+      brand: "QMobile",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 6499,
+      priceLabel: "Rs. 6,499",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    }
+  ];
+
+  for (const phone of qmobileModels) {
+    const keyId = String(phone.id || "").trim().toLowerCase();
+    const keyName = String(phone.name || "").trim().toLowerCase();
+    if (!keyId || seen.has(keyId) || seen.has(keyName)) continue;
+    seen.add(keyId);
+    seen.add(keyName);
+    window.MOBILESCOPE_PHONES.push(phone);
+  }
+})();
