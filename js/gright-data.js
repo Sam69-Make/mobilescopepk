@@ -124,6 +124,46 @@
       camera: "Camera TBA",
       battery: "1400mAh",
       image: ""
+    },
+
+    // Batch 2 (Coming Soon)
+    {
+      id: "gright-view-x1",
+      name: "GRight VIEW X1",
+      brand: "GRight",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 20500,
+      priceLabel: "Rs. 20,500",
+      ptaStatus: "PTA Approved",
+      isLatest: false,
+      isComingSoon: true,
+      status: "Coming Soon",
+      updated: "Dec 2026",
+      ramStorage: "1GB, 32GB",
+      chipsetText: "Quad-core 1.3 GHz",
+      camera: "13MP",
+      battery: "2200mAh",
+      image: ""
+    },
+    {
+      id: "gright-inspire-a480",
+      name: "GRight Inspire A480",
+      brand: "GRight",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 14800,
+      priceLabel: "Rs. 14,800",
+      ptaStatus: "PTA Approved",
+      isLatest: false,
+      isComingSoon: true,
+      status: "Coming Soon",
+      updated: "Dec 2026",
+      ramStorage: "1GB, 4GB",
+      chipsetText: "Quad-core 1.3 GHz",
+      camera: "13MP",
+      battery: "2200mAh",
+      image: ""
     }
   ];
 
