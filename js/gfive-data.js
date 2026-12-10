@@ -1,0 +1,252 @@
+(function () {
+  window.MOBILESCOPE_PHONES = Array.isArray(window.MOBILESCOPE_PHONES)
+    ? window.MOBILESCOPE_PHONES
+    : [];
+
+  const seen = new Set(
+    window.MOBILESCOPE_PHONES.map((p) =>
+      String(p.id || p.name || "").trim().toLowerCase()
+    )
+  );
+
+  const gfiveModels = [
+    // Batch 1 (Latest)
+    {
+      id: "gfive-president-tango-7",
+      name: "GFive President Tango 7",
+      brand: "GFive",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: null,
+      priceLabel: "Price N/A",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "gfive-smart-1",
+      name: "GFive Smart 1",
+      brand: "GFive",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: null,
+      priceLabel: "Price N/A",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "gfive-smart-2",
+      name: "GFive Smart 2",
+      brand: "GFive",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: null,
+      priceLabel: "Price N/A",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "gfive-president-g10-octa-core",
+      name: "GFive President G10 Octa Core",
+      brand: "GFive",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: null,
+      priceLabel: "Price N/A",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Octa-core",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "gfive-bravo-a2",
+      name: "GFive Bravo A2",
+      brand: "GFive",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: null,
+      priceLabel: "Price N/A",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "gfive-gpower-5",
+      name: "GFive GPower 5",
+      brand: "GFive",
+      category: "Mobile Phones",
+      deviceType: "Feature Phone",
+      priceNum: null,
+      priceLabel: "Price N/A",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "gfive-gpower-3",
+      name: "GFive GPower 3",
+      brand: "GFive",
+      category: "Mobile Phones",
+      deviceType: "Feature Phone",
+      priceNum: null,
+      priceLabel: "Price N/A",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "gfive-president-g10-fashion",
+      name: "GFive President G10 Fashion",
+      brand: "GFive",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: null,
+      priceLabel: "Price N/A",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "gfive-g10-honor",
+      name: "GFive G10 Honor",
+      brand: "GFive",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: null,
+      priceLabel: "Price N/A",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "gfive-president-g9",
+      name: "GFive President G9",
+      brand: "GFive",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: null,
+      priceLabel: "Price N/A",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "gfive-president-shark-1",
+      name: "GFive President Shark 1",
+      brand: "GFive",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: null,
+      priceLabel: "Price N/A",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "gfive-president-shark-2",
+      name: "GFive President Shark 2",
+      brand: "GFive",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: null,
+      priceLabel: "Price N/A",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    }
+  ];
+
+  for (const phone of gfiveModels) {
+    const keyId = String(phone.id || "").trim().toLowerCase();
+    const keyName = String(phone.name || "").trim().toLowerCase();
+    if (!keyId || seen.has(keyId) || seen.has(keyName)) continue;
+    seen.add(keyId);
+    seen.add(keyName);
+    window.MOBILESCOPE_PHONES.push(phone);
+  }
+})();
