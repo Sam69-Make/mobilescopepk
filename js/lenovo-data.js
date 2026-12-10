@@ -696,6 +696,46 @@
       camera: "Camera TBA",
       battery: "",
       image: ""
+    },
+
+    // Batch 3
+    {
+      id: "lenovo-s650",
+      name: "Lenovo S650",
+      brand: "Lenovo",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 14500,
+      priceLabel: "Rs. 14,500",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "lenovo-a369i",
+      name: "Lenovo A369i",
+      brand: "Lenovo",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 7900,
+      priceLabel: "Rs. 7,900",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
     }
   ];
 
