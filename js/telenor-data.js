@@ -124,6 +124,27 @@
       camera: "Camera TBA",
       battery: "",
       image: ""
+    },
+
+    // Batch 2
+    {
+      id: "telenor-infinity-a",
+      name: "Telenor Infinity A",
+      brand: "Telenor",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 13000,
+      priceLabel: "Rs. 13,000",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
     }
   ];
 
