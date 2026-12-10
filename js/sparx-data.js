@@ -1,0 +1,252 @@
+(function () {
+  window.MOBILESCOPE_PHONES = Array.isArray(window.MOBILESCOPE_PHONES)
+    ? window.MOBILESCOPE_PHONES
+    : [];
+
+  const seen = new Set(
+    window.MOBILESCOPE_PHONES.map((p) =>
+      String(p.id || p.name || "").trim().toLowerCase()
+    )
+  );
+
+  const sparxModels = [
+    // Batch 1 (Latest)
+    {
+      id: "sparx-neo-15-ultra",
+      name: "Sparx Neo 15 Ultra",
+      brand: "Sparx",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 29499,
+      priceLabel: "Rs. 29,499",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "sparx-neo-15-pro",
+      name: "Sparx Neo 15 Pro",
+      brand: "Sparx",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 23499,
+      priceLabel: "Rs. 23,499",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "sparx-neo-15",
+      name: "Sparx Neo 15",
+      brand: "Sparx",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 19999,
+      priceLabel: "Rs. 19,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "sparx-neo-8i",
+      name: "Sparx Neo 8i",
+      brand: "Sparx",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 17499,
+      priceLabel: "Rs. 17,499",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "sparx-edge-20",
+      name: "Sparx Edge 20",
+      brand: "Sparx",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 38999,
+      priceLabel: "Rs. 38,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "sparx-note-12",
+      name: "Sparx Note 12",
+      brand: "Sparx",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 21999,
+      priceLabel: "Rs. 21,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "sparx-ultra-8",
+      name: "Sparx Ultra 8",
+      brand: "Sparx",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 34999,
+      priceLabel: "Rs. 34,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "sparx-neo-8-plus",
+      name: "Sparx Neo 8 Plus",
+      brand: "Sparx",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 22999,
+      priceLabel: "Rs. 22,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "sparx-neo-5-pro",
+      name: "Sparx Neo 5 Pro",
+      brand: "Sparx",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 17499,
+      priceLabel: "Rs. 17,499",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "sparx-ultra-8-pro",
+      name: "Sparx Ultra 8 Pro",
+      brand: "Sparx",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 37999,
+      priceLabel: "Rs. 37,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "sparx-neo-8-pro",
+      name: "Sparx Neo 8 Pro",
+      brand: "Sparx",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 20499,
+      priceLabel: "Rs. 20,499",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "sparx-neo-11",
+      name: "Sparx Neo 11",
+      brand: "Sparx",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 25499,
+      priceLabel: "Rs. 25,499",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    }
+  ];
+
+  for (const phone of sparxModels) {
+    const keyId = String(phone.id || "").trim().toLowerCase();
+    const keyName = String(phone.name || "").trim().toLowerCase();
+    if (!keyId || seen.has(keyId) || seen.has(keyName)) continue;
+    seen.add(keyId);
+    seen.add(keyName);
+    window.MOBILESCOPE_PHONES.push(phone);
+  }
+})();
