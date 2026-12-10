@@ -1,0 +1,252 @@
+(function () {
+  window.MOBILESCOPE_PHONES = Array.isArray(window.MOBILESCOPE_PHONES)
+    ? window.MOBILESCOPE_PHONES
+    : [];
+
+  const seen = new Set(
+    window.MOBILESCOPE_PHONES.map((p) =>
+      String(p.id || p.name || "").trim().toLowerCase()
+    )
+  );
+
+  const appleModels = [
+    // Batch 1 (Latest)
+    {
+      id: "apple-iphone-18-pro-max",
+      name: "Apple iPhone 18 Pro Max",
+      brand: "Apple",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 569999,
+      priceLabel: "Rs. 569,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "apple-iphone-18-pro",
+      name: "Apple iPhone 18 Pro",
+      brand: "Apple",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 539999,
+      priceLabel: "Rs. 539,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "apple-iphone-17-pro-max",
+      name: "Apple iPhone 17 Pro Max",
+      brand: "Apple",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 564999,
+      priceLabel: "Rs. 564,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "apple-iphone-17",
+      name: "Apple iPhone 17",
+      brand: "Apple",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 398999,
+      priceLabel: "Rs. 398,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "apple-iphone-17-pro",
+      name: "Apple iPhone 17 Pro",
+      brand: "Apple",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 519499,
+      priceLabel: "Rs. 519,499",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "apple-iphone-17-air",
+      name: "Apple iPhone 17 Air",
+      brand: "Apple",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 479999,
+      priceLabel: "Rs. 479,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "apple-iphone-16e",
+      name: "Apple iPhone 16E",
+      brand: "Apple",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 289999,
+      priceLabel: "Rs. 289,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "apple-iphone-16-pro-max",
+      name: "Apple iPhone 16 Pro Max",
+      brand: "Apple",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 480999,
+      priceLabel: "Rs. 480,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "apple-iphone-16-plus",
+      name: "Apple iPhone 16 Plus",
+      brand: "Apple",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 361999,
+      priceLabel: "Rs. 361,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "apple-iphone-16",
+      name: "Apple iPhone 16",
+      brand: "Apple",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 322999,
+      priceLabel: "Rs. 322,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "apple-iphone-16-pro",
+      name: "Apple iPhone 16 Pro",
+      brand: "Apple",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 403999,
+      priceLabel: "Rs. 403,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "apple-iphone-16-256gb",
+      name: "Apple iPhone 16 256GB",
+      brand: "Apple",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 360999,
+      priceLabel: "Rs. 360,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "256GB Storage",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    }
+  ];
+
+  for (const phone of appleModels) {
+    const keyId = String(phone.id || "").trim().toLowerCase();
+    const keyName = String(phone.name || "").trim().toLowerCase();
+    if (!keyId || seen.has(keyId) || seen.has(keyName)) continue;
+    seen.add(keyId);
+    seen.add(keyName);
+    window.MOBILESCOPE_PHONES.push(phone);
+  }
+})();
