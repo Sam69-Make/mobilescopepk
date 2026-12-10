@@ -1,0 +1,252 @@
+(function () {
+  window.MOBILESCOPE_PHONES = Array.isArray(window.MOBILESCOPE_PHONES)
+    ? window.MOBILESCOPE_PHONES
+    : [];
+
+  const seen = new Set(
+    window.MOBILESCOPE_PHONES.map((p) =>
+      String(p.id || p.name || "").trim().toLowerCase()
+    )
+  );
+
+  const zteModels = [
+    // Batch 1 (Latest)
+    {
+      id: "zte-nubia-a57",
+      name: "ZTE Nubia A57",
+      brand: "ZTE",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 34999,
+      priceLabel: "Rs. 34,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "zte-nubia-neo-3",
+      name: "ZTE Nubia Neo 3",
+      brand: "ZTE",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 69999,
+      priceLabel: "Rs. 69,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "zte-nubia-air-pro",
+      name: "ZTE Nubia Air Pro",
+      brand: "ZTE",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 109999,
+      priceLabel: "Rs. 109,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "zte-nubia-neo-5-pro",
+      name: "ZTE Nubia Neo 5 Pro",
+      brand: "ZTE",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 119999,
+      priceLabel: "Rs. 119,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "zte-nubia-neo-5-max",
+      name: "ZTE Nubia Neo 5 Max",
+      brand: "ZTE",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 99999,
+      priceLabel: "Rs. 99,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "zte-nubia-v80-pro",
+      name: "ZTE Nubia V80 Pro",
+      brand: "ZTE",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 60999,
+      priceLabel: "Rs. 60,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "zte-nubia-v80-max",
+      name: "ZTE Nubia V80 Max",
+      brand: "ZTE",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 55999,
+      priceLabel: "Rs. 55,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "zte-nubia-redmagic-11-pro",
+      name: "ZTE Nubia RedMagic 11 Pro",
+      brand: "ZTE",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 309999,
+      priceLabel: "Rs. 309,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "zte-nubia-v60-premier-edition",
+      name: "ZTE Nubia V60 Premier Edition",
+      brand: "ZTE",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 41999,
+      priceLabel: "Rs. 41,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "zte-blade-a35e",
+      name: "ZTE Blade A35e",
+      brand: "ZTE",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 25999,
+      priceLabel: "Rs. 25,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "zte-nubia-a56",
+      name: "ZTE Nubia A56",
+      brand: "ZTE",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 35999,
+      priceLabel: "Rs. 35,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "zte-nubia-a36",
+      name: "ZTE Nubia A36",
+      brand: "ZTE",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 32999,
+      priceLabel: "Rs. 32,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    }
+  ];
+
+  for (const phone of zteModels) {
+    const keyId = String(phone.id || "").trim().toLowerCase();
+    const keyName = String(phone.name || "").trim().toLowerCase();
+    if (!keyId || seen.has(keyId) || seen.has(keyName)) continue;
+    seen.add(keyId);
+    seen.add(keyName);
+    window.MOBILESCOPE_PHONES.push(phone);
+  }
+})();
