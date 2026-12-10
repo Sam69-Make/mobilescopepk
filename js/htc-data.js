@@ -238,6 +238,46 @@
       camera: "Camera TBA",
       battery: "",
       image: ""
+    },
+
+    // Batch 2
+    {
+      id: "htc-desire-600",
+      name: "HTC Desire 600",
+      brand: "HTC",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 30000,
+      priceLabel: "Rs. 30,000",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "htc-one-mini",
+      name: "HTC One Mini",
+      brand: "HTC",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 27499,
+      priceLabel: "Rs. 27,499",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
     }
   ];
 
