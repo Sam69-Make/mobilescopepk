@@ -1,0 +1,252 @@
+(function () {
+  window.MOBILESCOPE_PHONES = Array.isArray(window.MOBILESCOPE_PHONES)
+    ? window.MOBILESCOPE_PHONES
+    : [];
+
+  const seen = new Set(
+    window.MOBILESCOPE_PHONES.map((p) =>
+      String(p.id || p.name || "").trim().toLowerCase()
+    )
+  );
+
+  const huaweiModels = [
+    // Batch 1 (Latest)
+    {
+      id: "huawei-nova-9",
+      name: "Huawei Nova 9",
+      brand: "Huawei",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 107999,
+      priceLabel: "Rs. 107,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "huawei-watch-fit",
+      name: "Huawei Watch Fit",
+      brand: "Huawei",
+      category: "Smartwatches",
+      deviceType: "Smartwatch",
+      priceNum: 21999,
+      priceLabel: "Rs. 21,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "huawei-y7a",
+      name: "Huawei Y7a",
+      brand: "Huawei",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 35999,
+      priceLabel: "Rs. 35,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "huawei-nova-8-pro",
+      name: "Huawei Nova 8 Pro",
+      brand: "Huawei",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 97999,
+      priceLabel: "Rs. 97,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "huawei-y9a",
+      name: "Huawei Y9a",
+      brand: "Huawei",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 43999,
+      priceLabel: "Rs. 43,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "huawei-y5p",
+      name: "Huawei Y5p",
+      brand: "Huawei",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 14100,
+      priceLabel: "Rs. 14,100",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "huawei-y8p",
+      name: "Huawei Y8p",
+      brand: "Huawei",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 32200,
+      priceLabel: "Rs. 32,200",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "huawei-y6p",
+      name: "Huawei Y6p",
+      brand: "Huawei",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 20899,
+      priceLabel: "Rs. 20,899",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "huawei-y7p",
+      name: "Huawei Y7p",
+      brand: "Huawei",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 28999,
+      priceLabel: "Rs. 28,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "huawei-nova-7i",
+      name: "Huawei Nova 7i",
+      brand: "Huawei",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 41999,
+      priceLabel: "Rs. 41,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "huawei-y6s",
+      name: "Huawei Y6s",
+      brand: "Huawei",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 19800,
+      priceLabel: "Rs. 19,800",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "huawei-y9s-2019",
+      name: "Huawei Y9s 2019",
+      brand: "Huawei",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 40999,
+      priceLabel: "Rs. 40,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    }
+  ];
+
+  for (const phone of huaweiModels) {
+    const keyId = String(phone.id || "").trim().toLowerCase();
+    const keyName = String(phone.name || "").trim().toLowerCase();
+    if (!keyId || seen.has(keyId) || seen.has(keyName)) continue;
+    seen.add(keyId);
+    seen.add(keyName);
+    window.MOBILESCOPE_PHONES.push(phone);
+  }
+})();
