@@ -1557,6 +1557,46 @@
       camera: "Camera TBA",
       battery: "",
       image: ""
+    },
+
+    // Batch 6 (Coming Soon)
+    {
+      id: "itel-vision-3-turbo",
+      name: "itel Vision 3 Turbo",
+      brand: "itel",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 23999,
+      priceLabel: "Rs. 23,999",
+      ptaStatus: "PTA Approved",
+      isLatest: false,
+      isComingSoon: true,
+      status: "Coming Soon",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "itel-vision-2-pro",
+      name: "itel Vision 2 Pro",
+      brand: "itel",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 19999,
+      priceLabel: "Rs. 19,999",
+      ptaStatus: "PTA Approved",
+      isLatest: false,
+      isComingSoon: true,
+      status: "Coming Soon",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
     }
   ];
 
