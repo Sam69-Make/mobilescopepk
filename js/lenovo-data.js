@@ -1,0 +1,252 @@
+(function () {
+  window.MOBILESCOPE_PHONES = Array.isArray(window.MOBILESCOPE_PHONES)
+    ? window.MOBILESCOPE_PHONES
+    : [];
+
+  const seen = new Set(
+    window.MOBILESCOPE_PHONES.map((p) =>
+      String(p.id || p.name || "").trim().toLowerCase()
+    )
+  );
+
+  const lenovoModels = [
+    // Batch 1 (Latest)
+    {
+      id: "lenovo-k5-play",
+      name: "Lenovo K5 Play",
+      brand: "Lenovo",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 18999,
+      priceLabel: "Rs. 18,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "lenovo-s5",
+      name: "Lenovo S5",
+      brand: "Lenovo",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 34999,
+      priceLabel: "Rs. 34,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "lenovo-k320t",
+      name: "Lenovo K320T",
+      brand: "Lenovo",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 15500,
+      priceLabel: "Rs. 15,500",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "lenovo-c2-power",
+      name: "Lenovo C2 Power",
+      brand: "Lenovo",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 13999,
+      priceLabel: "Rs. 13,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "lenovo-k6-note",
+      name: "Lenovo K6 Note",
+      brand: "Lenovo",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 25900,
+      priceLabel: "Rs. 25,900",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "lenovo-k6",
+      name: "Lenovo K6",
+      brand: "Lenovo",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 16900,
+      priceLabel: "Rs. 16,900",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "lenovo-vibe-b",
+      name: "Lenovo Vibe B",
+      brand: "Lenovo",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 9500,
+      priceLabel: "Rs. 9,500",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "lenovo-vibe-p2",
+      name: "Lenovo Vibe P2",
+      brand: "Lenovo",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 36900,
+      priceLabel: "Rs. 36,900",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "lenovo-moto-z",
+      name: "Lenovo Moto Z",
+      brand: "Lenovo",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 66900,
+      priceLabel: "Rs. 66,900",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "lenovo-vibe-c",
+      name: "Lenovo Vibe C",
+      brand: "Lenovo",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 8999,
+      priceLabel: "Rs. 8,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "lenovo-vibe-k5-plus",
+      name: "Lenovo Vibe K5 Plus",
+      brand: "Lenovo",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 19500,
+      priceLabel: "Rs. 19,500",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "lenovo-zuk-z1",
+      name: "Lenovo Zuk Z1",
+      brand: "Lenovo",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 23999,
+      priceLabel: "Rs. 23,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    }
+  ];
+
+  for (const phone of lenovoModels) {
+    const keyId = String(phone.id || "").trim().toLowerCase();
+    const keyName = String(phone.name || "").trim().toLowerCase();
+    if (!keyId || seen.has(keyId) || seen.has(keyName)) continue;
+    seen.add(keyId);
+    seen.add(keyName);
+    window.MOBILESCOPE_PHONES.push(phone);
+  }
+})();
