@@ -1,0 +1,252 @@
+(function () {
+  window.MOBILESCOPE_PHONES = Array.isArray(window.MOBILESCOPE_PHONES)
+    ? window.MOBILESCOPE_PHONES
+    : [];
+
+  const seen = new Set(
+    window.MOBILESCOPE_PHONES.map((p) =>
+      String(p.id || p.name || "").trim().toLowerCase()
+    )
+  );
+
+  const dcodeModels = [
+    // Batch 1
+    {
+      id: "dcode-x",
+      name: "Dcode X",
+      brand: "Dcode",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 64999,
+      priceLabel: "Rs. 64,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "dcode-cypher",
+      name: "Dcode Cypher",
+      brand: "Dcode",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 51999,
+      priceLabel: "Rs. 51,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "dcode-cygnal-ultra",
+      name: "Dcode Cygnal Ultra",
+      brand: "Dcode",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 45999,
+      priceLabel: "Rs. 45,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "dcode-bold-3-pro",
+      name: "Dcode Bold 3 Pro",
+      brand: "Dcode",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 42999,
+      priceLabel: "Rs. 42,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "dcode-cygnal-prime",
+      name: "Dcode Cygnal Prime",
+      brand: "Dcode",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 35999,
+      priceLabel: "Rs. 35,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "dcode-bold-4",
+      name: "Dcode Bold 4",
+      brand: "Dcode",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 34999,
+      priceLabel: "Rs. 34,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "dcode-bold-3-8gb",
+      name: "Dcode Bold 3 8GB",
+      brand: "Dcode",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 34999,
+      priceLabel: "Rs. 34,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "8GB RAM",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "dcode-cygnal-evo",
+      name: "Dcode Cygnal Evo",
+      brand: "Dcode",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 33999,
+      priceLabel: "Rs. 33,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "dcode-cygnal-evo-2",
+      name: "Dcode Cygnal Evo 2",
+      brand: "Dcode",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 33999,
+      priceLabel: "Rs. 33,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "dcode-cygnal-x",
+      name: "Dcode Cygnal X",
+      brand: "Dcode",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 30500,
+      priceLabel: "Rs. 30,500",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "dcode-bold-3",
+      name: "Dcode Bold 3",
+      brand: "Dcode",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 29999,
+      priceLabel: "Rs. 29,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "dcode-bold-2",
+      name: "Dcode Bold 2",
+      brand: "Dcode",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 29999,
+      priceLabel: "Rs. 29,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    }
+  ];
+
+  for (const phone of dcodeModels) {
+    const keyId = String(phone.id || "").trim().toLowerCase();
+    const keyName = String(phone.name || "").trim().toLowerCase();
+    if (!keyId || seen.has(keyId) || seen.has(keyName)) continue;
+    seen.add(keyId);
+    seen.add(keyName);
+    window.MOBILESCOPE_PHONES.push(phone);
+  }
+})();
