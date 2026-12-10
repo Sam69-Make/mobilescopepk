@@ -1,1 +1,252 @@
+(function () {
+  window.MOBILESCOPE_PHONES = Array.isArray(window.MOBILESCOPE_PHONES)
+    ? window.MOBILESCOPE_PHONES
+    : [];
 
+  const seen = new Set(
+    window.MOBILESCOPE_PHONES.map((p) =>
+      String(p.id || p.name || "").trim().toLowerCase()
+    )
+  );
+
+  const sonyModels = [
+    // Batch 1 (Latest)
+    {
+      id: "sony-xperia-l2",
+      name: "Sony Xperia L2",
+      brand: "Sony",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 27999,
+      priceLabel: "Rs. 27,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "sony-xperia-xa2-ultra",
+      name: "Sony Xperia XA2 Ultra",
+      brand: "Sony",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 48999,
+      priceLabel: "Rs. 48,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "sony-xperia-xa1-plus",
+      name: "Sony Xperia XA1 Plus",
+      brand: "Sony",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 32999,
+      priceLabel: "Rs. 32,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "sony-xperia-xz1",
+      name: "Sony Xperia XZ1",
+      brand: "Sony",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 63999,
+      priceLabel: "Rs. 63,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "sony-xperia-xa1",
+      name: "Sony Xperia XA1",
+      brand: "Sony",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 23999,
+      priceLabel: "Rs. 23,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "sony-xperia-l1",
+      name: "Sony Xperia L1",
+      brand: "Sony",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 16500,
+      priceLabel: "Rs. 16,500",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "sony-xperia-xa1-ultra",
+      name: "Sony Xperia XA1 Ultra",
+      brand: "Sony",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 36500,
+      priceLabel: "Rs. 36,500",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "sony-xperia-xz-premium",
+      name: "Sony Xperia XZ Premium",
+      brand: "Sony",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 71999,
+      priceLabel: "Rs. 71,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "sony-xperia-xzs",
+      name: "Sony Xperia XZs",
+      brand: "Sony",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 51500,
+      priceLabel: "Rs. 51,500",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "sony-xperia-xz",
+      name: "Sony Xperia XZ",
+      brand: "Sony",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 41999,
+      priceLabel: "Rs. 41,999",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "sony-xperia-x-compact",
+      name: "Sony Xperia X Compact",
+      brand: "Sony",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 47700,
+      priceLabel: "Rs. 47,700",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "sony-xperia-xa-ultra",
+      name: "Sony Xperia XA Ultra",
+      brand: "Sony",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 33499,
+      priceLabel: "Rs. 33,499",
+      ptaStatus: "PTA Approved",
+      isLatest: true,
+      isComingSoon: false,
+      status: "Latest",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    }
+  ];
+
+  for (const phone of sonyModels) {
+    const keyId = String(phone.id || "").trim().toLowerCase();
+    const keyName = String(phone.name || "").trim().toLowerCase();
+    if (!keyId || seen.has(keyId) || seen.has(keyName)) continue;
+    seen.add(keyId);
+    seen.add(keyName);
+    window.MOBILESCOPE_PHONES.push(phone);
+  }
+})();
