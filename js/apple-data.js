@@ -1386,6 +1386,65 @@
       camera: "Camera TBA",
       battery: "",
       image: ""
+    },
+
+    // Batch 6 (Coming Soon)
+    {
+      id: "apple-iphone-air-2",
+      name: "Apple iPhone Air 2",
+      brand: "Apple",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 289999,
+      priceLabel: "Expected Rs. 289,999",
+      ptaStatus: "PTA Expected",
+      isLatest: false,
+      isComingSoon: true,
+      status: "Coming Soon",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "apple-iphone-18",
+      name: "Apple iPhone 18",
+      brand: "Apple",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 384999,
+      priceLabel: "Expected Rs. 384,999",
+      ptaStatus: "PTA Expected",
+      isLatest: false,
+      isComingSoon: true,
+      status: "Coming Soon",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
+    },
+    {
+      id: "apple-iphone-17e",
+      name: "Apple iPhone 17e",
+      brand: "Apple",
+      category: "Mobile Phones",
+      deviceType: "Smartphone",
+      priceNum: 239999,
+      priceLabel: "Expected Rs. 239,999",
+      ptaStatus: "PTA Expected",
+      isLatest: false,
+      isComingSoon: true,
+      status: "Coming Soon",
+      updated: "Dec 2026",
+      ramStorage: "Variant TBA",
+      chipsetText: "Chipset TBA",
+      camera: "Camera TBA",
+      battery: "",
+      image: ""
     }
   ];
 
