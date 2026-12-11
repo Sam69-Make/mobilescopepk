@@ -28,6 +28,12 @@
       "  touch-action: manipulation;" +
       "  -webkit-tap-highlight-color: transparent;" +
       "  user-select: none;" +
+      "}" +
+      ".ms-card-img-box img {" +
+      "  width: 100%;" +
+      "  height: 100%;" +
+      "  object-fit: contain;" +
+      "  display: block;" +
       "}";
     document.head.appendChild(style);
   }
@@ -387,16 +393,16 @@
         const displayPrice =
           state.viewTab === "coming-soon" && !p.priceNum
             ? "Expected / Price TBA"
-            : p.priceLabel || "Price on Verification";
+            : p.priceLabel || "Not confirmed";
 
         const imgHtml = p.image
-          ? `<img src="${escapeAttr(p.image)}" alt="${escapeAttr(p.name)}" loading="lazy" onerror="this.outerHTML='<div class=\\'ms-card-img-fallback\\'>${escapeAttr(p.brand)}<span>Image Coming Soon</span></div>';" />`
+          ? `<img src="${escapeAttr(p.image)}" alt="${escapeAttr(p.name)}" loading="lazy" style="width:100%;height:100%;object-fit:contain;display:block;" onerror="this.outerHTML='<div class=\\'ms-card-img-fallback\\'>${escapeAttr(p.brand)}<span>Image Coming Soon</span></div>';" />`
           : `<div class="ms-card-img-fallback">${escapeAttr(p.brand)}<span>${escapeAttr(p.name)}</span></div>`;
 
         const shortSpecs = [
-          p.ramStorage || "Variant TBA",
-          p.chipsetText || "Chipset TBA",
-          p.camera || "Camera TBA",
+          p.ramStorage || "Not confirmed",
+          p.chipsetText || "Not confirmed",
+          p.camera || "Not confirmed",
           p.battery || ""
         ]
           .filter(Boolean)
@@ -405,19 +411,15 @@
         const detailUrl = `phone.html?model=${encodeURIComponent(p.id)}`;
 
         return (
-          `<article class="ms-showcase-card">` +
+          `<article class="ms-showcase-card" onclick="if(!event.target.closest('a')){window.location.href='${escapeAttr(detailUrl)}';}" style="cursor:pointer;">` +
           `<span class="ms-status-badge ${badge.cssClass}">${badge.label}</span>` +
           `<div class="ms-card-img-box"><a href="${detailUrl}" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;">${imgHtml}</a></div>` +
           `<h3 class="ms-card-title"><a href="${detailUrl}">${escapeAttr(p.name)}</a></h3>` +
           `<div class="ms-price-row">` +
           `<span class="ms-card-price">${escapeAttr(displayPrice)}</span>` +
-          `<span class="ms-pta-tag">${escapeAttr(p.ptaStatus || "PTA Info")}</span>` +
+          `<span class="ms-pta-tag">${escapeAttr(p.ptaStatus || "Not confirmed")}</span>` +
           `</div>` +
           `<div class="ms-short-specs">${escapeAttr(shortSpecs)}</div>` +
-          `<div class="ms-card-actions">` +
-          `<a href="${detailUrl}" class="ms-btn-specs">View Specs &amp; Gallery</a>` +
-          `<a href="compare/index.html" class="ms-btn-compare">Compare</a>` +
-          `</div>` +
           `</article>`
         );
       })
@@ -441,7 +443,7 @@
             return (
               `<tr>` +
               `<td><a href="${url}">${escapeAttr(p.name)}</a></td>` +
-              `<td class="ms-list-price-val">${escapeAttr(p.priceLabel || "TBA")}</td>` +
+              `<td class="ms-list-price-val">${escapeAttr(p.priceLabel || "Not confirmed")}</td>` +
               `</tr>`
             );
           })
