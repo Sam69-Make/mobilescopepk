@@ -217,8 +217,7 @@
 
     return terms.every((term) => searchableText.includes(term));
   }
-
-  function getPhoneBadge(phone) {
+    function getPhoneBadge(phone) {
     const statusText = String(phone.status || "").toLowerCase();
     const updatedText = String(phone.updated || "").toLowerCase();
 
@@ -811,22 +810,4 @@
     }
   }
 
-  document.addEventListener("DOMContentLoaded", function () {
-    injectMobileTouchStyles();
-    bindDrawerPills();
-
-    const searchInput = document.querySelector('input[type="search"], input[placeholder*="Search"]');
-    if (searchInput) {
-      searchInput.addEventListener("input", function (e) {
-        state.search = e.target.value || "";
-        renderPhones();
-      });
-    }
-
-    document.addEventListener("click", handleActionClick);
-
-    renderPhones();
-    renderPriceLists();
-    renderFallbackNewsWithPics();
-  });
-})();
+  document.addEventListener("D
