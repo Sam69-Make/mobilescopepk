@@ -38,9 +38,7 @@
   const COMPARE_KEY = "mobilescope_compare_v1";
   const ACCOUNT_KEY = "mobilescope_account_v1";
   const LEADS_KEY = "mobilescope_leads_v1";
-
-  // Apna Cloudflare Worker / API endpoint URL yahan daalein (https://...)
-  const ACCOUNT_ENDPOINT_URL = "YOUR_WORKER_URL_HERE";
+  const EMAIL_COLLECTOR_URL = "https://mobilescope-email-collector.miansameer11000.workers.dev";
 
   function loadIdList(storageKey) {
     try {
@@ -74,14 +72,13 @@
     }
   }
 
-  async function saveAccountProfile(profile) {
+  function saveAccountProfile(profile) {
     const cleanProfile = {
       name: String(profile.name || "Guest User").trim() || "Guest User",
       email: String(profile.email || "").trim(),
       city: String(profile.city || "Pakistan").trim() || "Pakistan",
       note: String(profile.note || ""),
-      emailOptIn: Boolean(profile.emailOptIn),
-      updatedAt: new Date().toISOString()
+      emailOptIn: Boolean(profile.emailOptIn)
     };
 
     try {
@@ -91,31 +88,25 @@
         const existingLeads = JSON.parse(localStorage.getItem(LEADS_KEY) || "[]");
         const list = Array.isArray(existingLeads) ? existingLeads : [];
         const filtered = list.filter((item) => item && item.email !== cleanProfile.email);
-        filtered.unshift(cleanProfile);
+        filtered.unshift({
+          name: cleanProfile.name,
+          email: cleanProfile.email,
+          city: cleanProfile.city,
+          note: cleanProfile.note,
+          emailOptIn: cleanProfile.emailOptIn,
+          updatedAt: new Date().toISOString()
+        });
         localStorage.setItem(LEADS_KEY, JSON.stringify(filtered.slice(0, 50)));
       }
     } catch (_) {}
 
-    const hasValidEndpoint =
-      typeof ACCOUNT_ENDPOINT_URL === "string" &&
-      ACCOUNT_ENDPOINT_URL.startsWith("https://") &&
-      !ACCOUNT_ENDPOINT_URL.includes("YOUR_WORKER_URL_HERE");
-
-    if (!cleanProfile.email || !hasValidEndpoint) {
-      return { synced: false, localOnly: true };
+    if (cleanProfile.email && cleanProfile.emailOptIn && EMAIL_COLLECTOR_URL) {
+      fetch(EMAIL_COLLECTOR_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(cleanProfile)
+      }).catch(() => {});
     }
-
-    const res = await fetch(ACCOUNT_ENDPOINT_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(cleanProfile)
-    });
-
-    if (!res.ok) {
-      throw new Error(`Server error (${res.status})`);
-    }
-
-    return { synced: true, localOnly: false };
   }
 
   let favoriteIds = loadIdList(FAVORITES_KEY);
@@ -711,12 +702,12 @@
       `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid #e2e8f0;">` +
       `<div>` +
       `<strong style="font-size:16px;color:#0f172a;display:block;">MobileScopePk Account Dashboard</strong>` +
-      `<span id="msAccountHeaderSub" style="font-size:12px;color:#64748b;">${favoriteIds.length} Saved • ${comparedPhones.length}/3 Compare${accountProfile.email ? " • " + escapeAttr(accountProfile.email) : ""}</span>` +
+      `<span style="font-size:12px;color:#64748b;">${favoriteIds.length} Saved • ${comparedPhones.length}/3 Compare${accountProfile.email ? " • " + escapeAttr(accountProfile.email) : ""}</span>` +
       `</div>` +
       `<button type="button" id="msCloseAccountModalBtn" style="padding:6px 12px;border-radius:8px;border:1px solid #cbd5e1;background:#f8fafc;cursor:pointer;font-size:12px;">Close</button>` +
       `</div>` +
 
-      `<form id="msAccountProfileForm" novalidate style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;">` +
+      `<form id="msAccountProfileForm" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;">` +
       `<div>` +
       `<label style="display:block;font-size:12px;font-weight:600;color:#334155;margin-bottom:4px;">Display Name</label>` +
       `<input type="text" id="msAccNameInput" value="${escapeAttr(accountProfile.name)}" style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;" />` +
@@ -740,14 +731,14 @@
       `</label>` +
       `</div>` +
       `<div style="grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">` +
-      `<button type="submit" id="msAccSaveBtn" style="padding:7px 14px;border-radius:8px;border:none;background:#1d4ed8;color:#ffffff;font-size:12px;font-weight:600;cursor:pointer;">Save Profile</button>` +
+      `<button type="submit" style="padding:7px 14px;border-radius:8px;border:none;background:#1d4ed8;color:#ffffff;font-size:12px;font-weight:600;cursor:pointer;">Save Profile</button>` +
       `<button type="button" id="msAccOpenSavedBtn" style="padding:7px 12px;border-radius:8px;border:1px solid #cbd5e1;background:#f8fafc;color:#0f172a;font-size:12px;font-weight:600;cursor:pointer;">Manage Saved (${favoriteIds.length})</button>` +
       `<button type="button" id="msAccOpenCmpBtn" ${comparedPhones.length < 2 ? "disabled" : ""} style="padding:7px 12px;border-radius:8px;border:1px solid #2563eb;background:#eff6ff;color:#1d4ed8;font-size:12px;font-weight:600;cursor:${comparedPhones.length >= 2 ? "pointer" : "not-allowed"};">Compare Selected (${comparedPhones.length})</button>` +
       `<button type="button" id="msAccResetAllBtn" style="padding:7px 12px;border-radius:8px;border:1px solid #fecaca;background:#fef2f2;color:#b91c1c;font-size:12px;font-weight:600;cursor:pointer;">Reset Saved &amp; Compare</button>` +
       `</div>` +
       `</form>` +
 
-      `<div id="msAccountStatusMsg" style="font-size:12px;font-weight:500;color:#047857;min-height:18px;"></div>` +
+      `<div id="msAccountStatusMsg" style="font-size:12px;color:#047857;min-height:16px;"></div>` +
       `</div>`;
 
     modal.addEventListener("click", function (ev) {
@@ -760,41 +751,15 @@
     if (form) {
       form.addEventListener("submit", function (ev) {
         ev.preventDefault();
-        const emailInputEl = document.getElementById("msAccEmailInput");
-        const emailVal = (emailInputEl?.value || "").trim();
-        const optInVal = Boolean(document.getElementById("msAccEmailOptIn")?.checked);
+        const emailVal = (document.getElementById("msAccEmailInput")?.value || "").trim();
         const statusEl = document.getElementById("msAccountStatusMsg");
-        const saveBtn = document.getElementById("msAccSaveBtn");
-
-        if (emailInputEl) emailInputEl.style.borderColor = "#cbd5e1";
-
-        if (optInVal && !emailVal) {
-          if (emailInputEl) {
-            emailInputEl.style.borderColor = "#dc2626";
-            emailInputEl.focus();
-          }
-          if (statusEl) {
-            statusEl.style.color = "#dc2626";
-            statusEl.textContent = "Please enter your email address to receive alerts.";
-          }
-          return;
-        }
 
         if (emailVal && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
-          if (emailInputEl) {
-            emailInputEl.style.borderColor = "#dc2626";
-            emailInputEl.focus();
-          }
           if (statusEl) {
             statusEl.style.color = "#dc2626";
-            statusEl.textContent = "Please enter a valid email address (e.g., name@example.com).";
+            statusEl.textContent = "Please enter a valid email address.";
           }
           return;
-        }
-
-        if (saveBtn) {
-          saveBtn.disabled = true;
-          saveBtn.textContent = "Saving...";
         }
 
         accountProfile = {
@@ -802,38 +767,14 @@
           email: emailVal,
           city: (document.getElementById("msAccCityInput")?.value || "Pakistan").trim() || "Pakistan",
           note: document.getElementById("msAccNoteInput")?.value || "",
-          emailOptIn: optInVal
+          emailOptIn: Boolean(document.getElementById("msAccEmailOptIn")?.checked)
         };
-
-        saveAccountProfile(accountProfile)
-          .then(function (result) {
-            syncUtilityButtons();
-            const headerSub = document.getElementById("msAccountHeaderSub");
-            if (headerSub) {
-              headerSub.textContent = `${favoriteIds.length} Saved • ${comparedPhones.length}/3 Compare${accountProfile.email ? " • " + accountProfile.email : ""}`;
-            }
-            if (saveBtn) {
-              saveBtn.disabled = false;
-              saveBtn.textContent = "Save Profile";
-            }
-            if (statusEl) {
-              statusEl.style.color = "#047857";
-              statusEl.textContent = result && result.synced
-                ? "Profile saved & synced to server!"
-                : "Profile saved locally (add Worker URL to sync online).";
-            }
-          })
-          .catch(function () {
-            syncUtilityButtons();
-            if (saveBtn) {
-              saveBtn.disabled = false;
-              saveBtn.textContent = "Save Profile";
-            }
-            if (statusEl) {
-              statusEl.style.color = "#b45309";
-              statusEl.textContent = "Saved locally, but server sync failed. Try again.";
-            }
-          });
+        saveAccountProfile(accountProfile);
+        syncUtilityButtons();
+        if (statusEl) {
+          statusEl.style.color = "#047857";
+          statusEl.textContent = "Profile & email preferences saved.";
+        }
       });
     }
 
