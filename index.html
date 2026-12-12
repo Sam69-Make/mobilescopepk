@@ -5,22 +5,50 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MobileScopePk — Verified Mobile Prices, Specs, PTA &amp; Guides in Pakistan</title>
   <meta name="description" content="Verified mobile phone specifications, Pakistan market prices, price history, PTA &amp; IMEI guides, SIM packages, and troubleshooting." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <link rel="canonical" href="https://mobilescopepk.miansameer11000.workers.dev/" />
+
+  <!-- Open Graph & Social Meta -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="MobileScopePk" />
+  <meta property="og:title" content="MobileScopePk — Verified Mobile Prices, Specs, PTA &amp; Guides in Pakistan" />
+  <meta property="og:description" content="Verified mobile phone specifications, Pakistan market prices, price history, PTA &amp; IMEI guides, SIM packages, and troubleshooting." />
+  <meta property="og:url" content="https://mobilescopepk.miansameer11000.workers.dev/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="MobileScopePk — Verified Mobile Prices, Specs, PTA &amp; Guides in Pakistan" />
+  <meta name="twitter:description" content="Verified mobile phone specifications, Pakistan market prices, price history, PTA &amp; IMEI guides, SIM packages, and troubleshooting." />
+
   <link rel="stylesheet" href="css/tokens.css" />
   <link rel="stylesheet" href="css/base.css" />
+
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "MobileScopePk",
-    "url": "https://mobilescopepk.miansameer11000.workers.dev/",
-    "description": "Verified mobile phone specifications, Pakistan market prices, PTA IMEI guides, SIM packages, and troubleshooting.",
-    "potentialAction": {
-      "@type": "SearchAction",
-      "target": "https://mobilescopepk.miansameer11000.workers.dev/?q={search_term_string}",
-      "query-input": "required name=search_term_string"
-    }
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://mobilescopepk.miansameer11000.workers.dev/#website",
+        "name": "MobileScopePk",
+        "url": "https://mobilescopepk.miansameer11000.workers.dev/",
+        "description": "Verified mobile phone specifications, Pakistan market prices, PTA IMEI guides, SIM packages, and troubleshooting.",
+        "inLanguage": "en-PK",
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": "https://mobilescopepk.miansameer11000.workers.dev/?q={search_term_string}",
+          "query-input": "required name=search_term_string"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://mobilescopepk.miansameer11000.workers.dev/#organization",
+        "name": "MobileScopePk",
+        "url": "https://mobilescopepk.miansameer11000.workers.dev/",
+        "description": "Independent mobile phone specifications, verified Pakistan market prices, PTA guides, and SIM package resources."
+      }
+    ]
   }
   </script>
+
   <style>
     :root {
       --ms-navy: #0c1d37;
@@ -1659,9 +1687,9 @@
                   <span>Google</span>
                 </button>
                 <button type="button" class="pill ms-brand-pill filter-pill" data-brand="Motorola" data-brand-key="motorola">
-                 <span class="ms-brand-logo-wrap" style="background:#5c6bc0;">>M</span>
-                 <span>Motorola</span>
-               </button>
+                  <span class="ms-brand-logo-wrap" style="background:#5c6bc0;">M</span>
+                  <span>Motorola</span>
+                </button>
               </div>
             </div>
 
@@ -1937,8 +1965,6 @@
         });
       }
 
-      // Sync card badge text with active catalog tab:
-      // prices -> hidden, latest -> LATEST, coming-soon -> EXPECTED
       function getActiveCatalogTab() {
         const tabsWrap = document.getElementById("catalogViewTabs");
         const activeBtn = tabsWrap ? tabsWrap.querySelector(".pill.active[data-view-tab]") : null;
@@ -1979,7 +2005,6 @@
         });
       }
 
-      // Make Photo Box Clickable to Detail Page on Mobile & Relabel Compare Button to "Add to Compare"
       function enhanceMobileCards(rootEl) {
         if (!rootEl) return;
         const cards = rootEl.querySelectorAll(".ms-showcase-card");
@@ -2005,7 +2030,6 @@
         });
       }
 
-      // Build Multiple Price-Range Horizontal Rows on Mobile From Rendered Cards
       const bands = [
         { title: "Rs. 100,000 & Above", tag: "100k+", min: 100000, max: Infinity },
         { title: "Rs. 55,000 to 100,000", tag: "55k - 100k", min: 55000, max: 99999 },
