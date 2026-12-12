@@ -1,6 +1,7 @@
 (function () {
   const PHONE_DATA = Array.isArray(window.MOBILESCOPE_PHONES) ? window.MOBILESCOPE_PHONES : [];
   const USD_TO_PKR_RATE = Number(window.MOBILESCOPE_USD_RATE) || 278;
+  const PAGE_SIZE = 48;
 
   const KNOWN_BRANDS = new Set([
     "samsung",
@@ -225,6 +226,7 @@
     quickTag: null,
     keypadOnly: false,
     favoritesOnly: false,
+    visibleLimit: PAGE_SIZE,
     brands: new Set(),
     brackets: new Set(),
     processors: new Set(),
@@ -236,6 +238,10 @@
     wmTypeFilter: null,
     wmOsFilter: null
   };
+
+  function resetVisibleLimit() {
+    state.visibleLimit = PAGE_SIZE;
+  }
 
   function getFilterContainers() {
     return ["#filterDrawer", "#rightInlineFilters"]
@@ -263,6 +269,29 @@
       "  height: 100%;" +
       "  object-fit: contain;" +
       "  display: block;" +
+      "}" +
+      ".ms-load-more-wrap {" +
+      "  grid-column: 1 / -1;" +
+      "  display: flex;" +
+      "  flex-direction: column;" +
+      "  align-items: center;" +
+      "  gap: 8px;" +
+      "  padding: 14px 8px 4px;" +
+      "}" +
+      ".ms-load-more-btn {" +
+      "  padding: 9px 18px;" +
+      "  border-radius: 10px;" +
+      "  border: 1px solid #2563eb;" +
+      "  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);" +
+      "  color: #ffffff;" +
+      "  font-size: 13px;" +
+      "  font-weight: 700;" +
+      "  cursor: pointer;" +
+      "  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.22);" +
+      "}" +
+      ".ms-load-more-meta {" +
+      "  font-size: 12px;" +
+      "  color: #64748b;" +
       "}";
     document.head.appendChild(style);
   }
@@ -750,6 +779,7 @@
 
   function toggleSavedGridFilter() {
     state.favoritesOnly = !state.favoritesOnly;
+    resetVisibleLimit();
     const modal = document.getElementById("msSavedModal");
     if (modal) modal.remove();
     const accModal = document.getElementById("msAccountModal");
@@ -936,6 +966,7 @@
         favoriteIds = [];
         compareIds = [];
         state.favoritesOnly = false;
+        resetVisibleLimit();
         saveIdList(FAVORITES_KEY, favoriteIds);
         saveIdList(COMPARE_KEY, compareIds);
         modal.remove();
@@ -1129,7 +1160,10 @@
       return;
     }
 
-    container.innerHTML = filtered
+    const visibleItems = filtered.slice(0, state.visibleLimit);
+    const remainingCount = filtered.length - visibleItems.length;
+
+    const cardsHtml = visibleItems
       .map((p) => {
         const badge = getPhoneBadge(p);
         const displayPrice = formatPkrAndUsdt(p, {
@@ -1139,7 +1173,7 @@
         const imgAlt = buildPhoneAltText(p);
 
         const imgHtml = imgSrc
-          ? `<img src="${escapeAttr(imgSrc)}" alt="${escapeAttr(imgAlt)}" loading="lazy" style="width:100%;height:100%;object-fit:contain;display:block;" onerror="this.outerHTML='<div class=\\'ms-card-img-fallback\\'>${escapeAttr(p.brand || "Mobile")}<span>${escapeAttr(p.name)}</span></div>';" />`
+          ? `<img src="${escapeAttr(imgSrc)}" alt="${escapeAttr(imgAlt)}" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:contain;display:block;" onerror="this.outerHTML='<div class=\\'ms-card-img-fallback\\'>${escapeAttr(p.brand || "Mobile")}<span>${escapeAttr(p.name)}</span></div>';" />`
           : `<div class="ms-card-img-fallback">${escapeAttr(p.brand || "Mobile")}<span>${escapeAttr(p.name)}</span></div>`;
 
         const shortSpecs = [
@@ -1166,14 +1200,32 @@
           `<span class="ms-pta-tag">${escapeAttr(p.ptaStatus || "PTA status check")}</span>` +
           `</div>` +
           `<div class="ms-short-specs">${escapeAttr(shortSpecs)}</div>` +
-          `<div style="display:flex;gap:8px;margin-top:10px;" onclick="event.stopPropagation();">` +
+          `<div class="ms-card-actions" style="display:flex;gap:8px;margin-top:10px;" onclick="event.stopPropagation();">` +
           `<button type="button" onclick="window.__msToggleFav && window.__msToggleFav('${escapeAttr(p.id)}')" style="flex:1;padding:6px 8px;border-radius:8px;border:1px solid #cbd5e1;background:${isFav ? "#0f172a" : "#ffffff"};color:${isFav ? "#ffffff" : "#0f172a"};cursor:pointer;font-size:12px;">${isFav ? "Saved" : "Save"}</button>` +
-          `<button type="button" onclick="window.__msToggleCmp && window.__msToggleCmp('${escapeAttr(p.id)}')" style="flex:1;padding:6px 8px;border-radius:8px;border:1px solid #2563eb;background:${isCmp ? "#2563eb" : "#ffffff"};color:${isCmp ? "#ffffff" : "#2563eb"};cursor:pointer;font-size:12px;">${isCmp ? "Comparing" : "Compare"}</button>` +
+          `<button type="button" class="ms-btn-compare" onclick="window.__msToggleCmp && window.__msToggleCmp('${escapeAttr(p.id)}')" style="flex:1;padding:6px 8px;border-radius:8px;border:1px solid #2563eb;background:${isCmp ? "#2563eb" : "#ffffff"};color:${isCmp ? "#ffffff" : "#2563eb"};cursor:pointer;font-size:12px;">${isCmp ? "Comparing" : "Compare"}</button>` +
           `</div>` +
           `</article>`
         );
       })
       .join("");
+
+    const loadMoreHtml =
+      remainingCount > 0
+        ? `<div class="ms-load-more-wrap">` +
+          `<button type="button" class="ms-load-more-btn" id="msLoadMoreBtn">Load More Phones (${remainingCount} remaining)</button>` +
+          `<span class="ms-load-more-meta">Showing ${visibleItems.length} of ${filtered.length} models</span>` +
+          `</div>`
+        : `<div class="ms-load-more-wrap"><span class="ms-load-more-meta">Showing all ${filtered.length} matching models</span></div>`;
+
+    container.innerHTML = cardsHtml + loadMoreHtml;
+
+    const loadMoreBtn = document.getElementById("msLoadMoreBtn");
+    if (loadMoreBtn) {
+      loadMoreBtn.addEventListener("click", function () {
+        state.visibleLimit += PAGE_SIZE;
+        renderPhones();
+      });
+    }
   }
 
   function renderPriceLists() {
@@ -1327,6 +1379,7 @@
           e.preventDefault();
           toggleDrawerPill(pill);
           syncStateFromActiveDrawerPills();
+          resetVisibleLimit();
           renderPhones();
         });
       });
@@ -1459,6 +1512,7 @@
     if (keypadNavLink) {
       e.preventDefault();
       state.keypadOnly = !state.keypadOnly;
+      resetVisibleLimit();
       renderPhones();
       scrollToCatalog();
       return;
@@ -1469,6 +1523,8 @@
       e.preventDefault();
       const selectedTab = viewTabBtn.getAttribute("data-view-tab") || "prices";
       state.viewTab = selectedTab;
+      document.body.setAttribute("data-ms-tab", selectedTab);
+      resetVisibleLimit();
 
       document.querySelectorAll("[data-view-tab]").forEach((btn) => {
         btn.classList.toggle("active", btn === viewTabBtn);
@@ -1502,6 +1558,7 @@
           state.brands.add(selectedBrand);
         }
         syncBrandPillActiveStates();
+        resetVisibleLimit();
         renderPhones();
         return;
       }
@@ -1584,6 +1641,7 @@
         pill.classList.add("active");
       }
 
+      resetVisibleLimit();
       renderPhones();
       return;
     }
@@ -1592,6 +1650,7 @@
     if (applyBtn) {
       e.preventDefault();
       syncStateFromActiveDrawerPills();
+      resetVisibleLimit();
       renderPhones();
       scrollToCatalog();
       return;
@@ -1618,6 +1677,8 @@
       state.wmTypeFilter = null;
       state.wmOsFilter = null;
       state.viewTab = "prices";
+      document.body.setAttribute("data-ms-tab", "prices");
+      resetVisibleLimit();
       document.querySelectorAll("[data-view-tab]").forEach((btn) => {
         btn.classList.toggle("active", btn.getAttribute("data-view-tab") === "prices");
       });
@@ -1628,6 +1689,8 @@
     }
   }
 
+  let searchDebounceTimer = null;
+
   document.addEventListener("DOMContentLoaded", function () {
     injectMobileTouchStyles();
     bindDrawerPills();
@@ -1635,8 +1698,13 @@
     const searchInput = document.querySelector('input[type="search"], input[placeholder*="Search"]');
     if (searchInput) {
       searchInput.addEventListener("input", function (e) {
-        state.search = e.target.value || "";
-        renderPhones();
+        const nextVal = e.target.value || "";
+        clearTimeout(searchDebounceTimer);
+        searchDebounceTimer = setTimeout(function () {
+          state.search = nextVal;
+          resetVisibleLimit();
+          renderPhones();
+        }, 120);
       });
     }
 
