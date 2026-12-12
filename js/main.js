@@ -13,6 +13,7 @@
     "sony",
     "qmobile",
     "google",
+    "google pixel",
     "realme",
     "sparx",
     "zte",
@@ -29,6 +30,7 @@
     "htc",
     "gright",
     "g'five",
+    "gfive",
     "motorola"
   ]);
 
@@ -392,8 +394,29 @@
     if (state.keypadOnly && !isKeypadPhone(phone)) {
       return false;
     }
-    if (state.brands.size > 0 && !state.brands.has(String(phone.brand || "").toLowerCase())) {
-      return false;
+    if (state.brands.size > 0) {
+      const pBrand = String(phone.brand || "").toLowerCase().trim();
+      const bMatch = Array.from(state.brands).some((sel) => {
+        const s = String(sel || "").toLowerCase().trim();
+        if (s === "g'five" || s === "gfive") {
+          return (
+            pBrand === "gfive" ||
+            pBrand === "g'five" ||
+            pBrand.includes("gfive") ||
+            pBrand.includes("g'five")
+          );
+        }
+        if (s === "google" || s === "google pixel") {
+          return (
+            pBrand === "google" ||
+            pBrand === "google pixel" ||
+            pBrand.includes("google") ||
+            pBrand.includes("pixel")
+          );
+        }
+        return pBrand === s;
+      });
+      if (!bMatch) return false;
     }
     if (state.brackets.size > 0) {
       const priceVal = Number(phone.priceNum || 0);
