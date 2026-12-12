@@ -1,5 +1,6 @@
 (function () {
   const PHONE_DATA = Array.isArray(window.MOBILESCOPE_PHONES) ? window.MOBILESCOPE_PHONES : [];
+  const USD_TO_PKR_RATE = Number(window.MOBILESCOPE_USD_RATE) || 278;
 
   const KNOWN_BRANDS = new Set([
     "samsung",
@@ -39,6 +40,75 @@
   const ACCOUNT_KEY = "mobilescope_account_v1";
   const LEADS_KEY = "mobilescope_leads_v1";
   const EMAIL_COLLECTOR_URL = "https://mobilescope-email-collector.miansameer11000.workers.dev";
+
+  function slugifyModel(val) {
+    return String(val || "")
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "");
+  }
+
+  function getPhoneSlug(phone) {
+    if (!phone) return "";
+    return slugifyModel(phone.slug || phone.id || phone.name || "");
+  }
+
+  function getPhoneDetailUrl(phone) {
+    const slug = getPhoneSlug(phone) || String(phone.id || "");
+    return `phone.html?model=${encodeURIComponent(slug)}`;
+  }
+
+  function getPhoneImageSrc(phone) {
+    if (!phone) return "";
+    if (typeof phone.image === "string" && phone.image.trim()) {
+      return phone.image.trim();
+    }
+    const slug = getPhoneSlug(phone);
+    return slug ? `images/phones/${slug}.webp` : "";
+  }
+
+  function parsePriceNumber(phone) {
+    const direct = Number(phone && phone.priceNum);
+    if (!Number.isNaN(direct) && direct > 0) return direct;
+
+    const rawLabel = String((phone && (phone.priceLabel || phone.price)) || "");
+    const match = rawLabel.match(/(\d[\d,]{2,})/);
+    if (match) {
+      const parsed = Number(match[1].replace(/,/g, ""));
+      if (!Number.isNaN(parsed) && parsed > 0) return parsed;
+    }
+    return 0;
+  }
+
+  function formatPkrAndUsdt(phone, options = {}) {
+    const pkrVal = parsePriceNumber(phone);
+    const rawLabel = String((phone && phone.priceLabel) || "").trim();
+
+    if (pkrVal > 0) {
+      const formattedPkr = `PKR ${pkrVal.toLocaleString("en-PK")}`;
+      const usdtVal = (pkrVal / USD_TO_PKR_RATE).toFixed(0);
+      return `${formattedPkr} (~${usdtVal} USDT)`;
+    }
+
+    if (options.comingSoonFallback) {
+      return rawLabel && !/not confirmed/i.test(rawLabel) ? rawLabel : "Expected / Price TBA";
+    }
+
+    return rawLabel && !/not confirmed/i.test(rawLabel) ? rawLabel : "Price TBA";
+  }
+
+  function buildPhoneAltText(phone) {
+    const parts = [phone.name];
+    if (phone.ptaStatus && !/not confirmed/i.test(phone.ptaStatus)) {
+      parts.push(phone.ptaStatus);
+    }
+    const priceText = formatPkrAndUsdt(phone);
+    if (priceText && !/TBA|Not confirmed/i.test(priceText)) {
+      parts.push(priceText);
+    }
+    parts.push("Price & Specs in Pakistan");
+    return parts.join(" - ");
+  }
 
   function loadIdList(storageKey) {
     try {
@@ -241,17 +311,18 @@
       .join(" ")
       .toLowerCase();
 
+    const pNum = parsePriceNumber(phone);
     return (
       combined.includes("keypad") ||
       combined.includes("feature") ||
       combined.includes("vga") ||
       combined.includes("without camera") ||
-      (Number(phone.priceNum || 0) > 0 && Number(phone.priceNum) <= 9500)
+      (pNum > 0 && pNum <= 9500)
     );
   }
 
   function matchesWmFilters(phone) {
-    const pVal = Number(phone.priceNum || 0);
+    const pVal = parsePriceNumber(phone);
     const allText = [
       phone.name,
       phone.brand,
@@ -422,7 +493,7 @@
 
   function matchesQuickPrice(phone) {
     if (!state.quickMaxPrice) return true;
-    return Number(phone.priceNum || 0) <= state.quickMaxPrice;
+    return parsePriceNumber(phone) <= state.quickMaxPrice;
   }
 
   function matchesQuickTag(phone) {
@@ -435,9 +506,10 @@
     const proc = String(phone.processor || "").toLowerCase();
     const net = String(phone.network || "").toLowerCase();
     const esimFlag = Boolean(phone.esim);
+    const pNum = parsePriceNumber(phone);
 
     if (state.quickTag === "flagship") {
-      return Number(phone.priceNum || 0) >= 120000;
+      return pNum >= 120000;
     }
 
     if (state.quickTag === "pta") {
@@ -502,7 +574,7 @@
       if (!bMatch) return false;
     }
     if (state.brackets.size > 0) {
-      const priceVal = Number(phone.priceNum || 0);
+      const priceVal = parsePriceNumber(phone);
       const bMatch = Array.from(state.brackets).some((b) => {
         if (b.includes("under 10k") || b.includes("under 10,000")) return priceVal > 0 && priceVal <= 10000;
         if (b.includes("under 15k") || b.includes("under 15,000")) return priceVal > 0 && priceVal <= 15000;
@@ -534,7 +606,7 @@
     return matchesWmFilters(phone);
   }
 
-  function updateSeoMeta(count) {
+  function updateSeoMeta(count, filteredPhones = []) {
     const brandList = Array.from(state.brands);
     const queryText = String(state.search || "").trim();
 
@@ -545,7 +617,7 @@
     if (queryText) {
       titleParts.unshift(queryText);
     }
-    titleParts.push("Prices & Specs in Pakistan");
+    titleParts.push("Mobile Prices in Pakistan, Specs, PTA & USDT Rates");
 
     document.title = titleParts.join(" — ");
 
@@ -556,10 +628,66 @@
       document.head.appendChild(metaDesc);
     }
 
+    const focusLabel = brandList.length > 0
+      ? `${brandList.map((b) => b.toUpperCase()).join(", ")} mobile phones`
+      : queryText
+        ? `${queryText} mobile phones`
+        : "latest mobile phones";
+
     metaDesc.setAttribute(
       "content",
-      `Browse ${count} verified mobile models on MobileScopePk with latest Pakistan prices, PTA approval status, RAM/storage, chipset, camera, and battery specs.`
+      `Compare ${focusLabel} in Pakistan (${count} models) on MobileScopePk with PKR & USDT prices, PTA approved status, RAM/storage, chipset, camera, battery specs, and buying guides.`
     );
+
+    let canonical = document.querySelector('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement("link");
+      canonical.setAttribute("rel", "canonical");
+      document.head.appendChild(canonical);
+    }
+    const baseHref = window.location.origin ? `${window.location.origin}${window.location.pathname}` : "phone.html";
+    canonical.setAttribute("href", baseHref);
+
+    let schemaEl = document.getElementById("msDynamicItemListSchema");
+    if (!schemaEl) {
+      schemaEl = document.createElement("script");
+      schemaEl.id = "msDynamicItemListSchema";
+      schemaEl.type = "application/ld+json";
+      document.head.appendChild(schemaEl);
+    }
+
+    const topItems = filteredPhones.slice(0, 12).map((p, idx) => {
+      const itemObj = {
+        "@type": "ListItem",
+        position: idx + 1,
+        name: p.name,
+        url: getPhoneDetailUrl(p)
+      };
+      const priceVal = parsePriceNumber(p);
+      if (priceVal > 0) {
+        itemObj.item = {
+          "@type": "Product",
+          name: p.name,
+          brand: p.brand ? { "@type": "Brand", name: p.brand } : undefined,
+          image: getPhoneImageSrc(p),
+          offers: {
+            "@type": "Offer",
+            priceCurrency: "PKR",
+            price: priceVal,
+            availability: "https://schema.org/InStock"
+          }
+        };
+      }
+      return itemObj;
+    });
+
+    schemaEl.textContent = JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      name: `${focusLabel} Price List in Pakistan`,
+      numberOfItems: count,
+      itemListElement: topItems
+    });
   }
 
   function syncUtilityButtons() {
@@ -623,7 +751,7 @@
     if (existing) existing.remove();
 
     const savedPhones = favoriteIds
-      .map((id) => PHONE_DATA.find((p) => String(p.id) === String(id)))
+      .map((id) => PHONE_DATA.find((p) => String(p.id) === String(id) || getPhoneSlug(p) === String(id)))
       .filter(Boolean);
 
     const modal = document.createElement("div");
@@ -636,12 +764,12 @@
         ? `<div style="padding:18px;border:1px dashed #cbd5e1;border-radius:10px;text-align:center;color:#475569;font-size:13px;">No saved phones yet. Click <strong>Save</strong> on any phone card to keep it here.</div>`
         : savedPhones
             .map((p) => {
-              const url = `phone.html?model=${encodeURIComponent(p.id)}`;
+              const url = getPhoneDetailUrl(p);
               return (
                 `<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;">` +
                 `<div>` +
                 `<div style="font-weight:600;font-size:14px;color:#0f172a;"><a href="${url}" style="color:#0f172a;text-decoration:none;">${escapeAttr(p.name)}</a></div>` +
-                `<div style="font-size:12px;color:#475569;">${escapeAttr(p.priceLabel || "Not confirmed")} • ${escapeAttr(p.ptaStatus || "Not confirmed")}</div>` +
+                `<div style="font-size:12px;color:#475569;">${escapeAttr(formatPkrAndUsdt(p))} • ${escapeAttr(p.ptaStatus || "PTA status check")}</div>` +
                 `</div>` +
                 `<div style="display:flex;gap:8px;">` +
                 `<button type="button" onclick="window.__msToggleCmp && window.__msToggleCmp('${escapeAttr(p.id)}')" style="padding:5px 9px;border-radius:7px;border:1px solid #2563eb;background:#ffffff;color:#2563eb;font-size:12px;cursor:pointer;">Compare</button>` +
@@ -689,7 +817,7 @@
     if (existing) existing.remove();
 
     const comparedPhones = compareIds
-      .map((id) => PHONE_DATA.find((p) => String(p.id) === String(id)))
+      .map((id) => PHONE_DATA.find((p) => String(p.id) === String(id) || getPhoneSlug(p) === String(id)))
       .filter(Boolean);
 
     const modal = document.createElement("div");
@@ -864,7 +992,7 @@
 
   function openCompareModal() {
     const selectedPhones = compareIds
-      .map((id) => PHONE_DATA.find((p) => String(p.id) === String(id)))
+      .map((id) => PHONE_DATA.find((p) => String(p.id) === String(id) || getPhoneSlug(p) === String(id)))
       .filter(Boolean);
 
     if (selectedPhones.length < 2) return;
@@ -873,13 +1001,13 @@
     if (existing) existing.remove();
 
     const rows = [
-      { label: "Price", getVal: (p) => p.priceLabel || "Not confirmed" },
-      { label: "PTA Status", getVal: (p) => p.ptaStatus || "Not confirmed" },
-      { label: "RAM / Storage", getVal: (p) => p.ramStorage || "Not confirmed" },
-      { label: "Processor / Chipset", getVal: (p) => p.chipsetText || p.processor || "Not confirmed" },
-      { label: "Camera", getVal: (p) => p.camera || "Not confirmed" },
-      { label: "Display", getVal: (p) => p.display || "Not confirmed" },
-      { label: "Battery", getVal: (p) => p.battery || "Not confirmed" }
+      { label: "Price (PKR / USDT)", getVal: (p) => formatPkrAndUsdt(p) },
+      { label: "PTA Status", getVal: (p) => p.ptaStatus || "PTA status check" },
+      { label: "RAM / Storage", getVal: (p) => p.ramStorage || "Specs in detail" },
+      { label: "Processor / Chipset", getVal: (p) => p.chipsetText || p.processor || "Specs in detail" },
+      { label: "Camera", getVal: (p) => p.camera || "Specs in detail" },
+      { label: "Display", getVal: (p) => p.display || "Specs in detail" },
+      { label: "Battery", getVal: (p) => p.battery || "Specs in detail" }
     ];
 
     const modal = document.createElement("div");
@@ -927,7 +1055,7 @@
   function renderCompareBar() {
     let bar = document.getElementById("msCompareBar");
     const selectedPhones = compareIds
-      .map((id) => PHONE_DATA.find((p) => String(p.id) === String(id)))
+      .map((id) => PHONE_DATA.find((p) => String(p.id) === String(id) || getPhoneSlug(p) === String(id)))
       .filter(Boolean);
 
     if (selectedPhones.length === 0) {
@@ -983,7 +1111,7 @@
       );
     });
 
-    updateSeoMeta(filtered.length);
+    updateSeoMeta(filtered.length, filtered);
 
     if (filtered.length === 0) {
       container.innerHTML =
@@ -996,27 +1124,29 @@
     container.innerHTML = filtered
       .map((p) => {
         const badge = getPhoneBadge(p);
-        const displayPrice =
-          state.viewTab === "coming-soon" && !p.priceNum
-            ? "Expected / Price TBA"
-            : p.priceLabel || "Not confirmed";
+        const displayPrice = formatPkrAndUsdt(p, {
+          comingSoonFallback: state.viewTab === "coming-soon"
+        });
+        const imgSrc = getPhoneImageSrc(p);
+        const imgAlt = buildPhoneAltText(p);
 
-        const imgHtml = p.image
-          ? `<img src="${escapeAttr(p.image)}" alt="${escapeAttr(p.name)}" loading="lazy" style="width:100%;height:100%;object-fit:contain;display:block;" onerror="this.outerHTML='<div class=\\'ms-card-img-fallback\\'>${escapeAttr(p.brand)}<span>Image Coming Soon</span></div>';" />`
-          : `<div class="ms-card-img-fallback">${escapeAttr(p.brand)}<span>${escapeAttr(p.name)}</span></div>`;
+        const imgHtml = imgSrc
+          ? `<img src="${escapeAttr(imgSrc)}" alt="${escapeAttr(imgAlt)}" loading="lazy" style="width:100%;height:100%;object-fit:contain;display:block;" onerror="this.outerHTML='<div class=\\'ms-card-img-fallback\\'>${escapeAttr(p.brand || "Mobile")}<span>${escapeAttr(p.name)}</span></div>';" />`
+          : `<div class="ms-card-img-fallback">${escapeAttr(p.brand || "Mobile")}<span>${escapeAttr(p.name)}</span></div>`;
 
         const shortSpecs = [
-          p.ramStorage || "Not confirmed",
-          p.chipsetText || "Not confirmed",
-          p.camera || "Not confirmed",
+          p.ramStorage || "",
+          p.chipsetText || p.processor || "",
+          p.camera || "",
           p.battery || ""
         ]
-          .filter(Boolean)
-          .join(" • ");
+          .filter((val) => val && !/not confirmed/i.test(val))
+          .slice(0, 3)
+          .join(" • ") || "Full specs available on detail page";
 
-        const detailUrl = `phone.html?model=${encodeURIComponent(p.id)}`;
-        const isFav = favoriteIds.includes(String(p.id));
-        const isCmp = compareIds.includes(String(p.id));
+        const detailUrl = getPhoneDetailUrl(p);
+        const isFav = favoriteIds.includes(String(p.id)) || favoriteIds.includes(getPhoneSlug(p));
+        const isCmp = compareIds.includes(String(p.id)) || compareIds.includes(getPhoneSlug(p));
 
         return (
           `<article class="ms-showcase-card" onclick="if(!event.target.closest('a')){window.location.href='${escapeAttr(detailUrl)}';}" style="cursor:pointer;">` +
@@ -1025,7 +1155,7 @@
           `<h3 class="ms-card-title"><a href="${detailUrl}">${escapeAttr(p.name)}</a></h3>` +
           `<div class="ms-price-row">` +
           `<span class="ms-card-price">${escapeAttr(displayPrice)}</span>` +
-          `<span class="ms-pta-tag">${escapeAttr(p.ptaStatus || "Not confirmed")}</span>` +
+          `<span class="ms-pta-tag">${escapeAttr(p.ptaStatus || "PTA status check")}</span>` +
           `</div>` +
           `<div class="ms-short-specs">${escapeAttr(shortSpecs)}</div>` +
           `<div style="display:flex;gap:8px;margin-top:10px;" onclick="event.stopPropagation();">` +
@@ -1051,11 +1181,11 @@
       } else {
         latestBody.innerHTML = sourceList
           .map((p) => {
-            const url = `phone.html?model=${encodeURIComponent(p.id)}`;
+            const url = getPhoneDetailUrl(p);
             return (
               `<tr>` +
               `<td><a href="${url}">${escapeAttr(p.name)}</a></td>` +
-              `<td class="ms-list-price-val">${escapeAttr(p.priceLabel || "Not confirmed")}</td>` +
+              `<td class="ms-list-price-val">${escapeAttr(formatPkrAndUsdt(p))}</td>` +
               `</tr>`
             );
           })
@@ -1073,8 +1203,8 @@
       } else {
         comingSoonBody.innerHTML = comingList
           .map((p) => {
-            const url = `phone.html?model=${encodeURIComponent(p.id)}`;
-            const priceText = p.priceLabel || "Expected Price TBA";
+            const url = getPhoneDetailUrl(p);
+            const priceText = formatPkrAndUsdt(p, { comingSoonFallback: true });
             return (
               `<tr>` +
               `<td><a href="${url}">${escapeAttr(p.name)}</a></td>` +
