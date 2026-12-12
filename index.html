@@ -213,21 +213,10 @@
       color: #ffffff;
     }
 
-    .ms-tag-blue {
-      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
-    }
-
-    .ms-tag-teal {
-      background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
-    }
-
-    .ms-tag-amber {
-      background: linear-gradient(135deg, #f59e0b 0%, #b45309 100%);
-    }
-
-    .ms-tag-indigo {
-      background: linear-gradient(135deg, #4f46e5 0%, #3730a3 100%);
-    }
+    .ms-tag-blue { background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); }
+    .ms-tag-teal { background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%); }
+    .ms-tag-amber { background: linear-gradient(135deg, #f59e0b 0%, #b45309 100%); }
+    .ms-tag-indigo { background: linear-gradient(135deg, #4f46e5 0%, #3730a3 100%); }
 
     .ms-side-title {
       margin: 0 0 3px;
@@ -304,39 +293,13 @@
       cursor: pointer;
     }
 
-    .ms-shortcut-chip:hover {
-      background: #bae6fd;
-    }
-
-    .ms-shortcut-chip-mint {
-      background: #d1fae5;
-      color: #065f46;
-      border-color: #a7f3d0;
-    }
-
-    .ms-shortcut-chip-mint:hover {
-      background: #a7f3d0;
-    }
-
-    .ms-shortcut-chip-lav {
-      background: #ede9fe;
-      color: #5b21b6;
-      border-color: #ddd6fe;
-    }
-
-    .ms-shortcut-chip-lav:hover {
-      background: #ddd6fe;
-    }
-
-    .ms-shortcut-chip-amber {
-      background: #fef3c7;
-      color: #92400e;
-      border-color: #fde68a;
-    }
-
-    .ms-shortcut-chip-amber:hover {
-      background: #fde68a;
-    }
+    .ms-shortcut-chip:hover { background: #bae6fd; }
+    .ms-shortcut-chip-mint { background: #d1fae5; color: #065f46; border-color: #a7f3d0; }
+    .ms-shortcut-chip-mint:hover { background: #a7f3d0; }
+    .ms-shortcut-chip-lav { background: #ede9fe; color: #5b21b6; border-color: #ddd6fe; }
+    .ms-shortcut-chip-lav:hover { background: #ddd6fe; }
+    .ms-shortcut-chip-amber { background: #fef3c7; color: #92400e; border-color: #fde68a; }
+    .ms-shortcut-chip-amber:hover { background: #fde68a; }
 
     .ms-fake-clone-box {
       display: none;
@@ -349,9 +312,7 @@
       color: #1e293b;
     }
 
-    .ms-fake-clone-box.open {
-      display: block;
-    }
+    .ms-fake-clone-box.open { display: block; }
 
     .ms-fake-clone-head {
       display: flex;
@@ -421,9 +382,7 @@
       transition: transform 0.12s ease, box-shadow 0.12s ease;
     }
 
-    .ms-inline-pills .pill:hover {
-      transform: translateY(-1px);
-    }
+    .ms-inline-pills .pill:hover { transform: translateY(-1px); }
 
     .ms-group-brand .pill { background: #eff6ff; color: #1e3a8a; border-color: #bfdbfe; }
     .ms-group-price .pill { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
@@ -544,36 +503,45 @@
     .ms-badge-expected { background: linear-gradient(135deg, #f59e0b 0%, #b45309 100%); }
     .ms-badge-old { background: linear-gradient(135deg, #64748b 0%, #334155 100%); }
 
+    /* WhatMobile-style clean white studio photo frame with upright shadow & hover zoom */
     .ms-card-img-box {
-      height: 175px;
-      border-radius: 12px;
-      background: linear-gradient(180deg, #f8fafc 0%, #eef4ff 100%);
-      border: 1px solid #e2e8f0;
+      height: 185px;
+      border-radius: 10px;
+      background: #ffffff;
+      border: 1px solid #eef2f7;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      padding: 10px;
+      padding: 12px 8px;
     }
 
     .ms-card-img-box img {
       max-width: 100%;
       max-height: 100%;
-      object-fit: contain;
+      width: auto !important;
+      height: 100% !important;
+      object-fit: contain !important;
+      filter: drop-shadow(0 6px 10px rgba(15, 23, 42, 0.1));
+      transition: transform 0.2s ease;
+    }
+
+    .ms-showcase-card:hover .ms-card-img-box img {
+      transform: scale(1.04);
     }
 
     .ms-card-img-fallback {
       width: 100%;
       height: 100%;
       border-radius: 10px;
-      background: linear-gradient(135deg, #dbeafe 0%, #e0f2fe 50%, #f1f5f9 100%);
+      background: #f8fafc;
       color: #0c1d37;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       font-weight: 800;
-      font-size: 18px;
+      font-size: 17px;
       gap: 4px;
       text-align: center;
     }
@@ -581,7 +549,7 @@
     .ms-card-img-fallback span {
       font-size: 12px;
       font-weight: 600;
-      color: #334155;
+      color: #475569;
     }
 
     .ms-card-title {
@@ -781,9 +749,7 @@
       text-decoration: none;
     }
 
-    .ms-compare-all-link:hover {
-      text-decoration: underline;
-    }
+    .ms-compare-all-link:hover { text-decoration: underline; }
 
     .ms-compares-grid {
       display: grid;
@@ -984,9 +950,7 @@
       text-decoration: none;
     }
 
-    .ms-news-media-title a:hover {
-      color: #1d4ed8;
-    }
+    .ms-news-media-title a:hover { color: #1d4ed8; }
 
     .ms-news-media-meta {
       font-size: 11.5px;
@@ -1016,9 +980,7 @@
         gap: 6px !important;
       }
 
-      .header-actions {
-        margin-left: auto;
-      }
+      .header-actions { margin-left: auto; }
 
       .main-nav {
         order: 3;
@@ -1033,9 +995,7 @@
         max-height: 44px !important;
       }
 
-      .main-nav::-webkit-scrollbar {
-        display: none;
-      }
+      .main-nav::-webkit-scrollbar { display: none; }
 
       .main-nav a {
         font-size: 12px !important;
@@ -1117,9 +1077,7 @@
         border-radius: 10px !important;
       }
 
-      .ms-side-title {
-        font-size: 12px !important;
-      }
+      .ms-side-title { font-size: 12px !important; }
 
       .ms-side-desc {
         font-size: 10.5px !important;
@@ -1201,9 +1159,11 @@
       }
 
       .ms-card-img-box {
-        height: 126px !important;
-        padding: 5px !important;
+        height: 122px !important;
+        padding: 6px 4px !important;
         border-radius: 8px !important;
+        background: #ffffff !important;
+        border: 1px solid #eef2f7 !important;
       }
 
       .ms-card-img-fallback {
@@ -1211,9 +1171,7 @@
         padding: 4px !important;
       }
 
-      .ms-card-img-fallback span {
-        font-size: 9.5px !important;
-      }
+      .ms-card-img-fallback span { font-size: 9.5px !important; }
 
       .ms-card-title {
         font-size: 11.5px !important;
@@ -1221,9 +1179,7 @@
         text-align: center !important;
       }
 
-      .ms-price-row {
-        justify-content: center !important;
-      }
+      .ms-price-row { justify-content: center !important; }
 
       .ms-card-price {
         font-size: 11px !important;
@@ -1297,9 +1253,7 @@
         box-shadow: -8px 0 24px rgba(0, 0, 0, 0.22) !important;
       }
 
-      .ms-right-sidebar.ms-drawer-open {
-        right: 0 !important;
-      }
+      .ms-right-sidebar.ms-drawer-open { right: 0 !important; }
 
       .ms-mobile-drawer-close {
         display: inline-flex !important;
