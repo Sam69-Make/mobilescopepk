@@ -477,6 +477,34 @@
     return matchesWmFilters(phone);
   }
 
+  function updateSeoMeta(count) {
+    const brandList = Array.from(state.brands);
+    const queryText = String(state.search || "").trim();
+
+    const titleParts = ["MobileScopePk"];
+    if (brandList.length > 0) {
+      titleParts.unshift(brandList.map((b) => b.toUpperCase()).join(", "));
+    }
+    if (queryText) {
+      titleParts.unshift(queryText);
+    }
+    titleParts.push("Prices & Specs in Pakistan");
+
+    document.title = titleParts.join(" — ");
+
+    let metaDesc = document.querySelector('meta[name="description"]');
+    if (!metaDesc) {
+      metaDesc = document.createElement("meta");
+      metaDesc.setAttribute("name", "description");
+      document.head.appendChild(metaDesc);
+    }
+
+    metaDesc.setAttribute(
+      "content",
+      `Browse ${count} verified mobile models on MobileScopePk with latest Pakistan prices, PTA approval status, RAM/storage, chipset, camera, and battery specs.`
+    );
+  }
+
   function toggleFavoritePhone(phoneId) {
     const id = String(phoneId);
     if (favoriteIds.includes(id)) {
@@ -633,6 +661,8 @@
         matchesDrawerFilters(phone)
       );
     });
+
+    updateSeoMeta(filtered.length);
 
     if (filtered.length === 0) {
       container.innerHTML =
