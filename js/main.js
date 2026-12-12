@@ -34,12 +34,35 @@
     "motorola"
   ]);
 
+  const FAVORITES_KEY = "mobilescope_favorites_v1";
+  const COMPARE_KEY = "mobilescope_compare_v1";
+
+  function loadIdList(storageKey) {
+    try {
+      const raw = localStorage.getItem(storageKey);
+      const parsed = JSON.parse(raw || "[]");
+      return Array.isArray(parsed) ? parsed.map(String) : [];
+    } catch (_) {
+      return [];
+    }
+  }
+
+  function saveIdList(storageKey, list) {
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(list.slice(0, 20)));
+    } catch (_) {}
+  }
+
+  let favoriteIds = loadIdList(FAVORITES_KEY);
+  let compareIds = loadIdList(COMPARE_KEY).slice(0, 3);
+
   const state = {
     viewTab: "prices",
     search: "",
     quickMaxPrice: null,
     quickTag: null,
     keypadOnly: false,
+    favoritesOnly: false,
     brands: new Set(),
     brackets: new Set(),
     processors: new Set(),
@@ -391,6 +414,9 @@
   }
 
   function matchesDrawerFilters(phone) {
+    if (state.favoritesOnly && !favoriteIds.includes(String(phone.id))) {
+      return false;
+    }
     if (state.keypadOnly && !isKeypadPhone(phone)) {
       return false;
     }
@@ -451,6 +477,149 @@
     return matchesWmFilters(phone);
   }
 
+  function toggleFavoritePhone(phoneId) {
+    const id = String(phoneId);
+    if (favoriteIds.includes(id)) {
+      favoriteIds = favoriteIds.filter((item) => item !== id);
+    } else {
+      favoriteIds.unshift(id);
+    }
+    saveIdList(FAVORITES_KEY, favoriteIds);
+    renderPhones();
+    renderCompareBar();
+  }
+
+  function toggleComparePhone(phoneId) {
+    const id = String(phoneId);
+    if (compareIds.includes(id)) {
+      compareIds = compareIds.filter((item) => item !== id);
+    } else {
+      if (compareIds.length >= 3) {
+        compareIds.shift();
+      }
+      compareIds.push(id);
+    }
+    saveIdList(COMPARE_KEY, compareIds);
+    renderPhones();
+    renderCompareBar();
+  }
+
+  function clearComparePhones() {
+    compareIds = [];
+    saveIdList(COMPARE_KEY, compareIds);
+    const modal = document.getElementById("msCompareModal");
+    if (modal) modal.remove();
+    renderPhones();
+    renderCompareBar();
+  }
+
+  function openCompareModal() {
+    const selectedPhones = compareIds
+      .map((id) => PHONE_DATA.find((p) => String(p.id) === String(id)))
+      .filter(Boolean);
+
+    if (selectedPhones.length < 2) return;
+
+    const existing = document.getElementById("msCompareModal");
+    if (existing) existing.remove();
+
+    const rows = [
+      { label: "Price", getVal: (p) => p.priceLabel || "Not confirmed" },
+      { label: "PTA Status", getVal: (p) => p.ptaStatus || "Not confirmed" },
+      { label: "RAM / Storage", getVal: (p) => p.ramStorage || "Not confirmed" },
+      { label: "Processor / Chipset", getVal: (p) => p.chipsetText || p.processor || "Not confirmed" },
+      { label: "Camera", getVal: (p) => p.camera || "Not confirmed" },
+      { label: "Display", getVal: (p) => p.display || "Not confirmed" },
+      { label: "Battery", getVal: (p) => p.battery || "Not confirmed" }
+    ];
+
+    const modal = document.createElement("div");
+    modal.id = "msCompareModal";
+    modal.style.cssText =
+      "position:fixed;inset:0;background:rgba(15,23,42,0.65);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto;";
+
+    const thModels = selectedPhones
+      .map(
+        (p) =>
+          `<th style="padding:10px;border:1px solid #cbd5e1;background:#f8fafc;text-align:left;min-width:160px;">${escapeAttr(p.name)}</th>`
+      )
+      .join("");
+
+    const bodyRows = rows
+      .map((r) => {
+        const tds = selectedPhones
+          .map(
+            (p) =>
+              `<td style="padding:10px;border:1px solid #e2e8f0;background:#ffffff;font-size:13px;">${escapeAttr(r.getVal(p))}</td>`
+          )
+          .join("");
+        return `<tr><th style="padding:10px;border:1px solid #e2e8f0;background:#f1f5f9;text-align:left;font-size:13px;">${escapeAttr(r.label)}</th>${tds}</tr>`;
+      })
+      .join("");
+
+    modal.innerHTML =
+      `<div style="background:#ffffff;border-radius:14px;max-width:920px;width:100%;max-height:85vh;overflow:auto;padding:18px;box-shadow:0 20px 50px rgba(0,0,0,0.25);">` +
+      `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">` +
+      `<strong style="font-size:16px;color:#0f172a;">Phone Comparison (${selectedPhones.length})</strong>` +
+      `<button type="button" id="msCloseCompareModalBtn" style="padding:6px 12px;border-radius:8px;border:1px solid #cbd5e1;background:#f8fafc;cursor:pointer;">Close</button>` +
+      `</div>` +
+      `<div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;"><thead><tr><th style="padding:10px;border:1px solid #cbd5e1;background:#f8fafc;text-align:left;">Spec</th>${thModels}</tr></thead><tbody>${bodyRows}</tbody></table></div>` +
+      `</div>`;
+
+    modal.addEventListener("click", function (ev) {
+      if (ev.target === modal || ev.target.closest("#msCloseCompareModalBtn")) {
+        modal.remove();
+      }
+    });
+
+    document.body.appendChild(modal);
+  }
+
+  function renderCompareBar() {
+    let bar = document.getElementById("msCompareBar");
+    const selectedPhones = compareIds
+      .map((id) => PHONE_DATA.find((p) => String(p.id) === String(id)))
+      .filter(Boolean);
+
+    if (selectedPhones.length === 0) {
+      if (bar) bar.remove();
+      return;
+    }
+
+    if (!bar) {
+      bar = document.createElement("div");
+      bar.id = "msCompareBar";
+      bar.style.cssText =
+        "position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:#0f172a;color:#ffffff;padding:10px 14px;border-radius:12px;display:flex;flex-wrap:wrap;align-items:center;gap:10px;z-index:9990;box-shadow:0 10px 25px rgba(0,0,0,0.3);max-width:95vw;";
+      document.body.appendChild(bar);
+    }
+
+    const chips = selectedPhones
+      .map(
+        (p) =>
+          `<span style="background:#1e293b;padding:5px 9px;border-radius:8px;font-size:12px;display:inline-flex;align-items:center;gap:6px;">` +
+          `${escapeAttr(p.name)} ` +
+          `<button type="button" onclick="window.__msToggleCmp && window.__msToggleCmp('${escapeAttr(p.id)}')" style="background:none;border:none;color:#f87171;cursor:pointer;font-weight:bold;">×</button>` +
+          `</span>`
+      )
+      .join("");
+
+    bar.innerHTML =
+      `<span style="font-size:12px;font-weight:600;">Compare (${selectedPhones.length}/3):</span>` +
+      chips +
+      `<button type="button" id="msOpenCompareBtn" ${selectedPhones.length < 2 ? "disabled" : ""} style="padding:6px 12px;border-radius:8px;border:none;background:${selectedPhones.length >= 2 ? "#2563eb" : "#475569"};color:#ffffff;font-size:12px;cursor:${selectedPhones.length >= 2 ? "pointer" : "not-allowed"};">Compare Now</button>` +
+      `<button type="button" id="msClearCompareBtn" style="padding:6px 10px;border-radius:8px;border:1px solid #475569;background:transparent;color:#e2e8f0;font-size:12px;cursor:pointer;">Clear</button>`;
+
+    const openBtn = document.getElementById("msOpenCompareBtn");
+    if (openBtn && selectedPhones.length >= 2) {
+      openBtn.addEventListener("click", openCompareModal);
+    }
+    const clearBtn = document.getElementById("msClearCompareBtn");
+    if (clearBtn) {
+      clearBtn.addEventListener("click", clearComparePhones);
+    }
+  }
+
   function renderPhones() {
     const container = document.getElementById("verifiedPhoneCards");
     if (!container) return;
@@ -495,6 +664,8 @@
           .join(" • ");
 
         const detailUrl = `phone.html?model=${encodeURIComponent(p.id)}`;
+        const isFav = favoriteIds.includes(String(p.id));
+        const isCmp = compareIds.includes(String(p.id));
 
         return (
           `<article class="ms-showcase-card" onclick="if(!event.target.closest('a')){window.location.href='${escapeAttr(detailUrl)}';}" style="cursor:pointer;">` +
@@ -506,6 +677,10 @@
           `<span class="ms-pta-tag">${escapeAttr(p.ptaStatus || "Not confirmed")}</span>` +
           `</div>` +
           `<div class="ms-short-specs">${escapeAttr(shortSpecs)}</div>` +
+          `<div style="display:flex;gap:8px;margin-top:10px;" onclick="event.stopPropagation();">` +
+          `<button type="button" onclick="window.__msToggleFav && window.__msToggleFav('${escapeAttr(p.id)}')" style="flex:1;padding:6px 8px;border-radius:8px;border:1px solid #cbd5e1;background:${isFav ? "#0f172a" : "#ffffff"};color:${isFav ? "#ffffff" : "#0f172a"};cursor:pointer;font-size:12px;">${isFav ? "Saved" : "Save"}</button>` +
+          `<button type="button" onclick="window.__msToggleCmp && window.__msToggleCmp('${escapeAttr(p.id)}')" style="flex:1;padding:6px 8px;border-radius:8px;border:1px solid #2563eb;background:${isCmp ? "#2563eb" : "#ffffff"};color:${isCmp ? "#ffffff" : "#2563eb"};cursor:pointer;font-size:12px;">${isCmp ? "Comparing" : "Compare"}</button>` +
+          `</div>` +
           `</article>`
         );
       })
@@ -809,8 +984,12 @@
       state.quickMaxPrice = null;
       state.quickTag = null;
       state.keypadOnly = false;
+      state.favoritesOnly = false;
 
-      if (txt.includes("all")) {
+      if (txt.includes("saved") || txt.includes("favorite")) {
+        state.favoritesOnly = true;
+        pill.classList.add("active");
+      } else if (txt.includes("all")) {
         pill.classList.add("active");
       } else if (txt.includes("20k") || txt.includes("20,000")) {
         state.quickMaxPrice = 20000;
@@ -876,6 +1055,7 @@
       state.quickMaxPrice = null;
       state.quickTag = null;
       state.keypadOnly = false;
+      state.favoritesOnly = false;
       state.wmNetwork = null;
       state.wmPriceFilter = null;
       state.wmRamFilter = null;
@@ -910,6 +1090,7 @@
     renderPhones();
     renderPriceLists();
     renderFallbackNewsWithPics();
+    renderCompareBar();
   });
 
   document.addEventListener("click", function (e) {
@@ -943,4 +1124,7 @@
       renderPhones();
     }
   });
+
+  window.__msToggleFav = toggleFavoritePhone;
+  window.__msToggleCmp = toggleComparePhone;
 })();
