@@ -218,6 +218,12 @@
       cursor: pointer;
     }
 
+    .ms-btn-active {
+      background: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+
     .ms-section-box {
       margin-top: 18px;
       background: #ffffff;
@@ -426,7 +432,10 @@
         </div>
 
         <div class="ms-detail-actions">
-          <a href="compare/index.html" id="compareModelLink" class="ms-btn-primary-link">Add to Compare</a>
+          <button type="button" id="saveDetailBtn" class="ms-btn-secondary-link">Save Phone</button>
+          <button type="button" id="toggleCompareDetailBtn" class="ms-btn-primary-link">Add to Compare</button>
+          <a href="compare/index.html" id="compareModelLink" class="ms-btn-secondary-link">Open Compare Page</a>
+          <button type="button" id="copyLinkDetailBtn" class="ms-btn-secondary-link">Copy Link</button>
           <a href="#picturesSection" class="ms-btn-secondary-link">Pictures</a>
           <a href="#fullSpecsSection" class="ms-btn-secondary-link">Full Specifications</a>
           <a href="index.html" class="ms-btn-secondary-link">Back to List</a>
@@ -510,6 +519,8 @@
   <script>
     (function () {
       const NC = "Not confirmed";
+      const FAVORITES_KEY = "mobilescope_favorites_v1";
+      const COMPARE_KEY = "mobilescope_compare_v1";
       const params = new URLSearchParams(window.location.search);
       const rawParam = (params.get("model") || "").trim();
       const targetKey = rawParam.toLowerCase();
@@ -542,6 +553,21 @@
           .replace(/"/g, "&quot;");
       }
 
+      function loadIdList(key) {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(key) || "[]");
+          return Array.isArray(parsed) ? parsed.map(String) : [];
+        } catch (_e) {
+          return [];
+        }
+      }
+
+      function saveIdList(key, list) {
+        try {
+          localStorage.setItem(key, JSON.stringify(list.slice(0, 20)));
+        } catch (_e) {}
+      }
+
       if (!phone) {
         document.getElementById("detailTitle").textContent = "Model Not Found";
         document.getElementById("verdictText").textContent =
@@ -557,7 +583,8 @@
       const priceLabel = valOrNC(phone.priceLabel || phone.price);
       const usdPrice = valOrNC(phone.usdPrice || specsObj.usdPrice);
       const ptaStatus = valOrNC(phone.ptaStatus || phone.pta);
-      const modelId = encodeURIComponent(String(phone.id || phone.slug || name));
+      const canonicalId = String(phone.id || phone.slug || name);
+      const modelId = encodeURIComponent(canonicalId);
 
       document.title = name + " Price & Full Specs in Pakistan — MobileScopePk";
       document.getElementById("detailTitle").textContent = name;
@@ -570,6 +597,68 @@
       document.getElementById("detailPta").textContent = ptaStatus;
       document.getElementById("compareModelLink").setAttribute("href", "compare/index.html?model=" + modelId);
       document.getElementById("fullSpecsHeading").textContent = name + " Detailed Specifications";
+
+      const saveBtn = document.getElementById("saveDetailBtn");
+      const cmpBtn = document.getElementById("toggleCompareDetailBtn");
+      const copyBtn = document.getElementById("copyLinkDetailBtn");
+
+      function syncActionButtons() {
+        const favs = loadIdList(FAVORITES_KEY);
+        const cmps = loadIdList(COMPARE_KEY);
+        const isSaved = favs.indexOf(canonicalId) !== -1;
+        const isCompared = cmps.indexOf(canonicalId) !== -1;
+
+        if (saveBtn) {
+          saveBtn.textContent = isSaved ? "Saved" : "Save Phone";
+          saveBtn.classList.toggle("ms-btn-active", isSaved);
+        }
+        if (cmpBtn) {
+          cmpBtn.textContent = isCompared ? "In Compare (" + cmps.length + "/3)" : "Add to Compare (" + cmps.length + "/3)";
+        }
+      }
+
+      if (saveBtn) {
+        saveBtn.addEventListener("click", function () {
+          let favs = loadIdList(FAVORITES_KEY);
+          if (favs.indexOf(canonicalId) !== -1) {
+            favs = favs.filter(function (id) { return id !== canonicalId; });
+          } else {
+            favs.unshift(canonicalId);
+          }
+          saveIdList(FAVORITES_KEY, favs);
+          syncActionButtons();
+        });
+      }
+
+      if (cmpBtn) {
+        cmpBtn.addEventListener("click", function () {
+          let cmps = loadIdList(COMPARE_KEY).slice(0, 3);
+          if (cmps.indexOf(canonicalId) !== -1) {
+            cmps = cmps.filter(function (id) { return id !== canonicalId; });
+          } else {
+            if (cmps.length >= 3) cmps.shift();
+            cmps.push(canonicalId);
+          }
+          saveIdList(COMPARE_KEY, cmps);
+          syncActionButtons();
+        });
+      }
+
+      if (copyBtn) {
+        copyBtn.addEventListener("click", function () {
+          const url = window.location.href;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(function () {
+              copyBtn.textContent = "Link Copied";
+              setTimeout(function () { copyBtn.textContent = "Copy Link"; }, 1800);
+            }).catch(function () {
+              copyBtn.textContent = "Copy Failed";
+            });
+          }
+        });
+      }
+
+      syncActionButtons();
 
       document.getElementById("specProcessor").textContent = valOrNC(
         specsObj.chipset || phone.chipsetText || phone.processor
@@ -738,7 +827,7 @@
         ptaStatus +
         ". Review the structured specifications and verify local market pricing and IMEI registration before buying.";
 
-      const storageKey = "ms_reviews_" + String(phone.id || phone.slug || name);
+      const storageKey = "ms_reviews_" + canonicalId;
       const summaryEl = document.getElementById("ratingSummary");
       const listEl = document.getElementById("reviewsList");
       const formEl = document.getElementById("reviewForm");
