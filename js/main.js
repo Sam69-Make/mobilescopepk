@@ -1,6 +1,37 @@
 (function () {
   const PHONE_DATA = Array.isArray(window.MOBILESCOPE_PHONES) ? window.MOBILESCOPE_PHONES : [];
 
+  const KNOWN_BRANDS = new Set([
+    "samsung",
+    "vivo",
+    "tecno",
+    "nokia",
+    "vgotel",
+    "apple",
+    "oppo",
+    "itel",
+    "sony",
+    "qmobile",
+    "google",
+    "realme",
+    "sparx",
+    "zte",
+    "xiaomi",
+    "infinix",
+    "oneplus",
+    "honor",
+    "dcode",
+    "huawei",
+    "lenovo",
+    "nothing",
+    "telenor",
+    "alcatel",
+    "htc",
+    "gright",
+    "g'five",
+    "motorola"
+  ]);
+
   const state = {
     viewTab: "prices",
     search: "",
@@ -18,6 +49,18 @@
     wmTypeFilter: null,
     wmOsFilter: null
   };
+
+  function getFilterContainers() {
+    const selectors = ["#filterDrawer", "#rightInlineFilters"];
+    return selectors
+      .map((sel) => document.querySelector(sel))
+      .filter(Boolean);
+  }
+
+  function isInsideFilterArea(el) {
+    if (!el) return false;
+    return Boolean(el.closest("#filterDrawer, #rightInlineFilters"));
+  }
 
   function injectMobileTouchStyles() {
     if (document.getElementById("mobilescope-touch-fix")) return;
@@ -50,14 +93,17 @@
   }
 
   function extractRamGb(ramText) {
-    const combined = String(ramText || "");
-    const match = combined.match(/(\d+)\s*GB/i);
+    const text = String(ramText || "");
+    const slashMatch = text.match(/(\d+)\s*GB\s*\//i);
+    if (slashMatch) return parseInt(slashMatch[1], 10) || 0;
+    const match = text.match(/(\d+)\s*GB/i);
     if (!match) return 0;
     return parseInt(match[1], 10) || 0;
   }
 
   function extractScreenInches(screenText) {
-    const match = String(screenText || "").match(/(\d+(?:\.\d+)?)\s*(?:inch|in|")/i);
+    const text = String(screenText || "");
+    const match = text.match(/(\d+(?:\.\d+)?)\s*(?:inch(?:es)?|in|"|″)/i) || text.match(/\b([2-9](?:\.\d+)?)\b/);
     if (!match) return 0;
     return parseFloat(match[1]) || 0;
   }
@@ -76,8 +122,9 @@
         phoneMp === 0 &&
         (camLower.includes("without camera") ||
           camLower.includes("no camera") ||
-          camLower === "none" ||
-          camLower === "n/a")
+          camLower.includes("none") ||
+          camLower === "n/a" ||
+          camLower === "")
       );
     }
 
@@ -105,8 +152,10 @@
       phone.ramStorage,
       phone.chipsetText,
       phone.camera,
-      phone.status
+      phone.status,
+      phone.os
     ]
+      .filter(Boolean)
       .join(" ")
       .toLowerCase();
 
@@ -149,31 +198,40 @@
 
     if (state.wmPriceFilter) {
       const pf = state.wmPriceFilter;
-      if (pf.type === "min" && !(pVal >= pf.min)) return false;
+      if (pf.type === "min" && !(pVal > 0 && pVal >= pf.min)) return false;
       if (pf.type === "max" && !(pVal > 0 && pVal <= pf.max)) return false;
-      if (pf.type === "range" && !(pVal >= pf.min && pVal <= pf.max)) return false;
+      if (pf.type === "range" && !(pVal > 0 && pVal >= pf.min && pVal <= pf.max)) return false;
     }
 
     if (state.wmRamFilter) {
       const ramGb = extractRamGb(phone.ramStorage || allText);
-      if (state.wmRamFilter === "12gb+" && !(ramGb >= 12)) return false;
-      if (["2gb", "3gb", "4gb", "6gb", "8gb"].includes(state.wmRamFilter)) {
-        const target = parseInt(state.wmRamFilter, 10);
-        if (ramGb !== target) return false;
+      const rf = String(state.wmRamFilter).toLowerCase().trim();
+      if (rf === "12gb+" || rf === "12gb") {
+        if (!(ramGb >= 12)) return false;
+      } else {
+        const target = parseInt(rf, 10);
+        if (!Number.isNaN(target) && ramGb !== target) return false;
       }
     }
 
     if (state.wmScreenFilter) {
       const inch = extractScreenInches(phone.display || allText);
-      if (state.wmScreenFilter === "under-3" && !(inch > 0 && inch < 3)) return false;
-      if (state.wmScreenFilter === "3-4" && !(inch >= 3 && inch <= 4)) return false;
-      if (state.wmScreenFilter === "4.1-4.9" && !(inch >= 4.1 && inch <= 4.9)) return false;
-      if (state.wmScreenFilter === "5-6.9" && !(inch >= 5 && inch <= 6.9)) return false;
-      if (state.wmScreenFilter === "7-8.9" && !(inch >= 7 && inch <= 8.9)) return false;
+      const sf = String(state.wmScreenFilter).toLowerCase().replace(/\s+/g, "");
+      if (sf === "under-3" || sf === "lessthan3" || sf === "<3") {
+        if (!(inch > 0 && inch < 3)) return false;
+      } else if (sf === "3-4" || sf === "3.0-4.0") {
+        if (!(inch >= 3 && inch <= 4)) return false;
+      } else if (sf === "4.1-4.9") {
+        if (!(inch >= 4.1 && inch <= 4.9)) return false;
+      } else if (sf === "5-6.9" || sf === "5.0-6.9") {
+        if (!(inch >= 5 && inch <= 6.9)) return false;
+      } else if (sf === "7-8.9" || sf === "7.0-8.9") {
+        if (!(inch >= 7 && inch <= 8.9)) return false;
+      }
     }
 
     if (state.wmTypeFilter) {
-      const tf = state.wmTypeFilter;
+      const tf = String(state.wmTypeFilter).toLowerCase().trim();
       if (tf === "camera" && extractMaxMp(phone.camera) === 0) return false;
       if (tf === "video" && !allText.includes("video") && extractMaxMp(phone.camera) === 0) return false;
       if (tf === "bluetooth" && !allText.includes("bluetooth") && isKeypadPhone(phone)) return false;
@@ -185,7 +243,7 @@
     }
 
     if (state.wmOsFilter) {
-      const osf = state.wmOsFilter;
+      const osf = String(state.wmOsFilter).toLowerCase().trim();
       if (osf === "feature" && !isKeypadPhone(phone)) return false;
       if (osf === "windows" && !allText.includes("windows")) return false;
       if (osf === "android" && (isKeypadPhone(phone) || allText.includes("iphone") || allText.includes("ios"))) return false;
@@ -351,11 +409,16 @@
       if (!bMatch) return false;
     }
     if (state.processors.size > 0) {
-      const pMatch = Array.from(state.processors).some(
-        (proc) =>
-          String(phone.processor || "").toLowerCase().includes(proc) ||
-          String(phone.chipsetText || "").toLowerCase().includes(proc)
-      );
+      const pMatch = Array.from(state.processors).some((proc) => {
+        const cleanProc = String(proc || "").toLowerCase().trim();
+        const tokens = cleanProc
+          .replace(/\b(qualcomm|mediatek|apple|a-series|series|processor|chipset)\b/g, " ")
+          .split(/\s+/)
+          .filter((t) => t.length >= 2);
+        const hay = `${phone.processor || ""} ${phone.chipsetText || ""}`.toLowerCase();
+        if (hay.includes(cleanProc)) return true;
+        return tokens.length > 0 && tokens.every((tok) => hay.includes(tok));
+      });
       if (!pMatch) return false;
     }
     if (state.cameras.size > 0) {
@@ -526,19 +589,41 @@
 
   function toggleDrawerPill(pill) {
     if (!pill) return;
+    const parentGroup = pill.closest(".filter-group, .ms-filter-group, [data-filter-group]");
+    const isSingleSelect =
+      pill.hasAttribute("data-wm-network") ||
+      pill.hasAttribute("data-wm-price-all") ||
+      pill.hasAttribute("data-wm-price-min") ||
+      pill.hasAttribute("data-wm-price-max") ||
+      pill.hasAttribute("data-wm-price-range") ||
+      pill.hasAttribute("data-wm-ram") ||
+      pill.hasAttribute("data-wm-screen") ||
+      pill.hasAttribute("data-wm-type") ||
+      pill.hasAttribute("data-wm-os");
+
+    if (isSingleSelect && parentGroup) {
+      const willActivate = !pill.classList.contains("active");
+      parentGroup.querySelectorAll(".pill.active").forEach((el) => {
+        if (el !== pill) el.classList.remove("active");
+      });
+      pill.classList.toggle("active", willActivate);
+      return;
+    }
+
     pill.classList.toggle("active");
   }
 
   function bindDrawerPills() {
-    const drawer = document.getElementById("filterDrawer");
-    if (!drawer) return;
-
-    drawer.querySelectorAll(".pill").forEach((pill) => {
-      if (pill.dataset.boundToggle === "1") return;
-      pill.dataset.boundToggle = "1";
-      pill.addEventListener("click", function (e) {
-        e.preventDefault();
-        toggleDrawerPill(pill);
+    getFilterContainers().forEach((container) => {
+      container.querySelectorAll(".pill").forEach((pill) => {
+        if (pill.dataset.boundToggle === "1") return;
+        pill.dataset.boundToggle = "1";
+        pill.addEventListener("click", function (e) {
+          e.preventDefault();
+          toggleDrawerPill(pill);
+          syncStateFromActiveDrawerPills();
+          renderPhones();
+        });
       });
     });
   }
@@ -560,7 +645,7 @@
     state.wmTypeFilter = null;
     state.wmOsFilter = null;
 
-    document.querySelectorAll("#filterDrawer .pill.active").forEach((activePill) => {
+    document.querySelectorAll("#filterDrawer .pill.active, #rightInlineFilters .pill.active").forEach((activePill) => {
       if (activePill.hasAttribute("data-wm-network")) {
         state.wmNetwork = activePill.getAttribute("data-wm-network");
         return;
@@ -579,7 +664,7 @@
         return;
       }
       if (activePill.hasAttribute("data-wm-price-range")) {
-        const parts = String(activePill.getAttribute("data-wm-price-range")).split("-");
+        const parts = String(activePill.getAttribute("data-wm-price-range")).split(/[-–]/);
         state.wmPriceFilter = { type: "range", min: Number(parts[0]), max: Number(parts[1]) };
         return;
       }
@@ -608,39 +693,9 @@
         return;
       }
 
-      const brandKeyAttr = activePill.getAttribute("data-brand-key");
+      const brandKeyAttr = activePill.getAttribute("data-brand-key") || activePill.getAttribute("data-brand");
       const val = (brandKeyAttr || activePill.textContent || "").trim().toLowerCase();
-      if (
-        [
-          "samsung",
-          "vivo",
-          "tecno",
-          "nokia",
-          "vgotel",
-          "apple",
-          "oppo",
-          "itel",
-          "sony",
-          "qmobile",
-          "google",
-          "realme",
-          "sparx",
-          "zte",
-          "xiaomi",
-          "infinix",
-          "oneplus",
-          "honor",
-          "dcode",
-          "huawei",
-          "lenovo",
-          "nothing",
-          "telenor",
-          "alcatel",
-          "htc",
-          "gright",
-          "g'five"
-        ].includes(val)
-      ) {
+      if (KNOWN_BRANDS.has(val)) {
         state.brands.add(val);
       } else if (
         val.includes("10k") ||
@@ -719,11 +774,11 @@
     }
 
     const pill = e.target.closest(".pill");
-    if (pill && !pill.closest("#filterDrawer")) {
+    if (pill && !isInsideFilterArea(pill)) {
       e.preventDefault();
       const txt = (pill.textContent || "").toLowerCase();
       document.querySelectorAll("button.pill, a.pill").forEach((el) => {
-        if (!el.closest("#filterDrawer") && !el.hasAttribute("data-view-tab")) {
+        if (!isInsideFilterArea(el) && !el.hasAttribute("data-view-tab")) {
           el.classList.remove("active");
         }
       });
@@ -788,7 +843,9 @@
     const resetBtn = e.target.closest("#resetFiltersBtn");
     if (resetBtn) {
       e.preventDefault();
-      document.querySelectorAll("#filterDrawer .pill.active").forEach((el) => el.classList.remove("active"));
+      document.querySelectorAll("#filterDrawer .pill.active, #rightInlineFilters .pill.active").forEach((el) => {
+        el.classList.remove("active");
+      });
       state.brands.clear();
       state.brackets.clear();
       state.processors.clear();
@@ -831,36 +888,36 @@
     renderPriceLists();
     renderFallbackNewsWithPics();
   });
+
   document.addEventListener("click", function (e) {
-  const btn = e.target.closest("[data-brand], [data-brand-key], .filter-pill, .ms-brand-pill");
-  if (!btn) return;
+    const btn = e.target.closest("[data-brand], [data-brand-key], .filter-pill, .ms-brand-pill");
+    if (!btn || isInsideFilterArea(btn)) return;
 
-  const selectedBrand = (
-    btn.getAttribute("data-brand-key") ||
-    btn.getAttribute("data-brand") ||
-    btn.textContent ||
-    ""
-  ).trim().toLowerCase();
+    const selectedBrand = (
+      btn.getAttribute("data-brand-key") ||
+      btn.getAttribute("data-brand") ||
+      btn.textContent ||
+      ""
+    ).trim().toLowerCase();
 
-  if (!selectedBrand || selectedBrand === "all") return;
-if (state && state.brands instanceof Set) {
-  if (state.brands.has(selectedBrand)) {
-    state.brands.delete(selectedBrand);
-    if (Array.isArray(btn._prevBrands)) {
-      btn._prevBrands.forEach(function (b) {
-        state.brands.add(b);
-      });
+    if (!selectedBrand || selectedBrand === "all") return;
+    if (state && state.brands instanceof Set) {
+      if (state.brands.has(selectedBrand)) {
+        state.brands.delete(selectedBrand);
+        if (Array.isArray(btn._prevBrands)) {
+          btn._prevBrands.forEach(function (b) {
+            state.brands.add(b);
+          });
+        }
+      } else {
+        btn._prevBrands = Array.from(state.brands);
+        state.brands.clear();
+        state.brands.add(selectedBrand);
+      }
     }
-  } else {
-    btn._prevBrands = Array.from(state.brands);
-    state.brands.clear();
-    state.brands.add(selectedBrand);
-  }
-}
 
-if (typeof renderPhones === "function") {
-  renderPhones();
-}
-});
+    if (typeof renderPhones === "function") {
+      renderPhones();
+    }
+  });
 })();
-
