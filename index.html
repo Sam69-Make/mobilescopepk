@@ -731,6 +731,7 @@
       text-decoration: none;
       font-size: 12.5px;
       font-weight: 700;
+      cursor: pointer;
     }
 
     .ms-btn-compare:hover {
@@ -1273,7 +1274,7 @@
         padding: 2px 5px !important;
       }
 
-      /* Bigger Mobile Photo Area + Hide PTA Tag, Short Specs, and View Specs & Gallery Button */
+      /* Bigger Mobile Photo Area + Hide PTA Tag, Short Specs, and Save/View Specs Button */
       .ms-card-img-box {
         height: 126px !important;
         padding: 5px !important;
@@ -1307,7 +1308,8 @@
 
       .ms-pta-tag,
       .ms-short-specs,
-      .ms-btn-specs {
+      .ms-btn-specs,
+      .ms-card-actions > button[onclick*="__msToggleFav"] {
         display: none !important;
       }
 
@@ -2023,9 +2025,14 @@
             });
           }
 
-          const compareBtn = card.querySelector(".ms-btn-compare");
-          if (compareBtn && window.innerWidth <= 900) {
-            compareBtn.textContent = "Add to Compare";
+          const actionButtons = card.querySelectorAll("button");
+          const compareBtn = actionButtons.length > 1 ? actionButtons[1] : actionButtons[0];
+          if (compareBtn) {
+            compareBtn.classList.add("ms-btn-compare");
+            if (window.innerWidth <= 900) {
+              const isSelected = /comparing/i.test(compareBtn.textContent || "");
+              compareBtn.textContent = isSelected ? "Added to Compare" : "Add to Compare";
+            }
           }
         });
       }
@@ -2079,7 +2086,15 @@
 
           if (matched.length) {
             matched.forEach(function (card) {
-              row.appendChild(card.cloneNode(true));
+              const clone = card.cloneNode(true);
+              const origButtons = card.querySelectorAll("button");
+              const cloneButtons = clone.querySelectorAll("button");
+              origButtons.forEach(function (origBtn, idx) {
+                if (cloneButtons[idx] && origBtn.getAttribute("onclick")) {
+                  cloneButtons[idx].setAttribute("onclick", origBtn.getAttribute("onclick"));
+                }
+              });
+              row.appendChild(clone);
             });
             syncTabBadges(row);
             enhanceMobileCards(row);
