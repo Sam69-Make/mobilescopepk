@@ -505,6 +505,114 @@
     );
   }
 
+  function renderSavedTrigger() {
+    let btn = document.getElementById("msSavedDashboardBtn");
+    if (!btn) {
+      btn = document.createElement("button");
+      btn.id = "msSavedDashboardBtn";
+      btn.type = "button";
+      btn.style.cssText =
+        "position:fixed;top:14px;right:14px;z-index:9985;padding:8px 13px;border-radius:999px;border:1px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:12px;font-weight:600;cursor:pointer;box-shadow:0 6px 18px rgba(15,23,42,0.12);";
+      btn.addEventListener("click", openSavedDashboardModal);
+      document.body.appendChild(btn);
+    }
+    btn.textContent = `Saved (${favoriteIds.length})`;
+  }
+
+  function clearAllSavedPhones() {
+    favoriteIds = [];
+    state.favoritesOnly = false;
+    saveIdList(FAVORITES_KEY, favoriteIds);
+    openSavedDashboardModal();
+    renderPhones();
+    renderSavedTrigger();
+  }
+
+  function toggleSavedGridFilter() {
+    state.favoritesOnly = !state.favoritesOnly;
+    const modal = document.getElementById("msSavedModal");
+    if (modal) modal.remove();
+    renderPhones();
+    scrollToCatalog();
+  }
+
+  function openSavedDashboardModal() {
+    const existing = document.getElementById("msSavedModal");
+    if (existing) existing.remove();
+
+    const savedPhones = favoriteIds
+      .map((id) => PHONE_DATA.find((p) => String(p.id) === String(id)))
+      .filter(Boolean);
+
+    const modal = document.createElement("div");
+    modal.id = "msSavedModal";
+    modal.style.cssText =
+      "position:fixed;inset:0;background:rgba(15,23,42,0.65);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto;";
+
+    const cardsHtml =
+      savedPhones.length === 0
+        ? `<div style="padding:18px;border:1px dashed #cbd5e1;border-radius:10px;text-align:center;color:#475569;font-size:13px;">No saved phones yet. Click <strong>Save</strong> on any phone card to keep it here.</div>`
+        : savedPhones
+            .map((p) => {
+              const url = `phone.html?model=${encodeURIComponent(p.id)}`;
+              return (
+                `<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;">` +
+                `<div>` +
+                `<div style="font-weight:600;font-size:14px;color:#0f172a;"><a href="${url}" style="color:#0f172a;text-decoration:none;">${escapeAttr(p.name)}</a></div>` +
+                `<div style="font-size:12px;color:#475569;">${escapeAttr(p.priceLabel || "Not confirmed")} • ${escapeAttr(p.ptaStatus || "Not confirmed")}</div>` +
+                `</div>` +
+                `<div style="display:flex;gap:8px;">` +
+                `<button type="button" onclick="window.__msToggleCmp && window.__msToggleCmp('${escapeAttr(p.id)}')" style="padding:5px 9px;border-radius:7px;border:1px solid #2563eb;background:#ffffff;color:#2563eb;font-size:12px;cursor:pointer;">Compare</button>` +
+                `<button type="button" onclick="window.__msRemoveSaved && window.__msRemoveSaved('${escapeAttr(p.id)}')" style="padding:5px 9px;border-radius:7px;border:1px solid #ef4444;background:#ffffff;color:#dc2626;font-size:12px;cursor:pointer;">Remove</button>` +
+                `</div>` +
+                `</div>`
+              );
+            })
+            .join("");
+
+    modal.innerHTML =
+      `<div style="background:#ffffff;border-radius:14px;max-width:680px;width:100%;max-height:85vh;overflow:auto;padding:18px;box-shadow:0 20px 50px rgba(0,0,0,0.25);">` +
+      `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap;">` +
+      `<strong style="font-size:16px;color:#0f172a;">My Saved Phones (${savedPhones.length})</strong>` +
+      `<div style="display:flex;gap:8px;flex-wrap:wrap;">` +
+      `<button type="button" id="msToggleSavedGridBtn" style="padding:6px 11px;border-radius:8px;border:1px solid #0f172a;background:${state.favoritesOnly ? "#0f172a" : "#ffffff"};color:${state.favoritesOnly ? "#ffffff" : "#0f172a"};font-size:12px;cursor:pointer;">${state.favoritesOnly ? "Showing Saved in Grid" : "Show Saved in Grid"}</button>` +
+      `<button type="button" id="msClearAllSavedBtn" style="padding:6px 11px;border-radius:8px;border:1px solid #cbd5e1;background:#f8fafc;color:#0f172a;font-size:12px;cursor:pointer;">Clear All</button>` +
+      `<button type="button" id="msCloseSavedModalBtn" style="padding:6px 11px;border-radius:8px;border:1px solid #cbd5e1;background:#f8fafc;color:#0f172a;font-size:12px;cursor:pointer;">Close</button>` +
+      `</div>` +
+      `</div>` +
+      `<div style="display:flex;flex-direction:column;gap:8px;">${cardsHtml}</div>` +
+      `</div>`;
+
+    modal.addEventListener("click", function (ev) {
+      if (ev.target === modal || ev.target.closest("#msCloseSavedModalBtn")) {
+        modal.remove();
+      }
+    });
+
+    const toggleGridBtn = modal.querySelector("#msToggleSavedGridBtn");
+    if (toggleGridBtn) {
+      toggleGridBtn.addEventListener("click", toggleSavedGridFilter);
+    }
+
+    const clearAllBtn = modal.querySelector("#msClearAllSavedBtn");
+    if (clearAllBtn) {
+      clearAllBtn.addEventListener("click", clearAllSavedPhones);
+    }
+
+    document.body.appendChild(modal);
+  }
+
+  function removeSavedAndRefreshModal(phoneId) {
+    const id = String(phoneId);
+    favoriteIds = favoriteIds.filter((item) => item !== id);
+    saveIdList(FAVORITES_KEY, favoriteIds);
+    renderPhones();
+    renderSavedTrigger();
+    if (document.getElementById("msSavedModal")) {
+      openSavedDashboardModal();
+    }
+  }
+
   function toggleFavoritePhone(phoneId) {
     const id = String(phoneId);
     if (favoriteIds.includes(id)) {
@@ -515,6 +623,7 @@
     saveIdList(FAVORITES_KEY, favoriteIds);
     renderPhones();
     renderCompareBar();
+    renderSavedTrigger();
   }
 
   function toggleComparePhone(phoneId) {
@@ -1121,6 +1230,7 @@
     renderPriceLists();
     renderFallbackNewsWithPics();
     renderCompareBar();
+    renderSavedTrigger();
   });
 
   document.addEventListener("click", function (e) {
@@ -1157,4 +1267,5 @@
 
   window.__msToggleFav = toggleFavoritePhone;
   window.__msToggleCmp = toggleComparePhone;
+  window.__msRemoveSaved = removeSavedAndRefreshModal;
 })();
