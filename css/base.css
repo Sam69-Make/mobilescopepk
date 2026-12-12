@@ -193,6 +193,7 @@ select {
 }
 
 .pill.is-active,
+.pill.active,
 .pill:hover {
   background-color: var(--bg-navy);
   color: var(--text-on-navy);
@@ -225,8 +226,8 @@ select {
 
 .grid-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 14px;
 }
 
 .card {
@@ -251,6 +252,143 @@ select {
   margin: 0;
   font-size: var(--text-sm);
   color: var(--text-secondary);
+}
+
+/* Showcase Phone Cards (Used by main.js) */
+.ms-showcase-card {
+  position: relative;
+  background: #ffffff;
+  border: 1px solid #dce4ef;
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.ms-showcase-card:hover {
+  transform: translateY(-2px);
+  border-color: #2563eb;
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.1);
+}
+
+.ms-card-img-box {
+  height: 152px;
+  width: 100%;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.ms-card-img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.ms-card-img-fallback {
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #eff6ff 0%, #f1f5f9 100%);
+  color: #0f172a;
+  font-weight: 700;
+  font-size: 13px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 6px;
+  gap: 4px;
+}
+
+.ms-card-img-fallback span {
+  font-size: 11px;
+  font-weight: 600;
+  color: #475569;
+}
+
+.ms-card-title {
+  margin: 2px 0 0;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.3;
+}
+
+.ms-card-title a:hover {
+  color: #1d4ed8;
+}
+
+.ms-price-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.ms-card-price {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #047857;
+}
+
+.ms-pta-tag {
+  font-size: 11px;
+  font-weight: 700;
+  color: #1e40af;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.ms-short-specs {
+  font-size: 12px;
+  color: #475569;
+  line-height: 1.4;
+}
+
+.ms-status-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.ms-badge-latest {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.ms-badge-new {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.ms-badge-expected {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.ms-badge-old {
+  background: #e2e8f0;
+  color: #334155;
 }
 
 .badge {
@@ -361,6 +499,7 @@ select {
 .footer-links a:hover {
   color: var(--text-on-navy);
 }
+
 #filterDrawer .pill {
   cursor: pointer;
   user-select: none;
@@ -371,6 +510,7 @@ select {
   color: #ffffff;
   border-color: #0b1f3a;
 }
+
 /* ================= WHATMOBILE-STYLE PHONE CARDS ================= */
 .wm-phones-grid {
   display: grid;
@@ -414,8 +554,8 @@ select {
 .wm-phone-img-wrap img {
   max-width: 100%;
   max-height: 100%;
-  width: auto;
-  height: auto;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
   display: block;
 }
