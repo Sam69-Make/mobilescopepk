@@ -831,4 +831,26 @@
     renderPriceLists();
     renderFallbackNewsWithPics();
   });
+  document.addEventListener("click", function (e) {
+  const btn = e.target.closest("[data-brand], [data-brand-key], .filter-pill, .ms-brand-pill");
+  if (!btn) return;
+
+  const selectedBrand = (
+    btn.getAttribute("data-brand-key") ||
+    btn.getAttribute("data-brand") ||
+    btn.textContent ||
+    ""
+  ).trim().toLowerCase();
+
+  if (!selectedBrand || selectedBrand === "all") return;
+
+  if (state && state.brands instanceof Set) {
+    state.brands.clear();
+    state.brands.add(selectedBrand);
+  }
+
+  if (typeof renderPhones === "function") {
+    renderPhones();
+  }
+});
 })();
