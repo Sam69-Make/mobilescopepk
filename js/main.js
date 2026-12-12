@@ -845,8 +845,17 @@
   if (!selectedBrand || selectedBrand === "all") return;
 
   if (state && state.brands instanceof Set) {
+  if (state.brands.has(selectedBrand)) {
+    state.brands.delete(selectedBrand);
+    if (Array.isArray(btn._prevBrands)) {
+      btn._prevBrands.forEach((b) => state.brands.add(b));
+    }
+  } else {
+    btn._prevBrands = Array.from(state.brands);
     state.brands.clear();
     state.brands.add(selectedBrand);
+  }
+}
   }
 
   if (typeof renderPhones === "function") {
