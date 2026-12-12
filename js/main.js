@@ -37,6 +37,7 @@
   const FAVORITES_KEY = "mobilescope_favorites_v1";
   const COMPARE_KEY = "mobilescope_compare_v1";
   const ACCOUNT_KEY = "mobilescope_account_v1";
+  const LEADS_KEY = "mobilescope_leads_v1";
 
   function loadIdList(storageKey) {
     try {
@@ -60,25 +61,52 @@
       const parsed = JSON.parse(raw || "{}");
       return {
         name: typeof parsed.name === "string" && parsed.name.trim() ? parsed.name.trim() : "Guest User",
+        email: typeof parsed.email === "string" ? parsed.email.trim() : "",
         city: typeof parsed.city === "string" && parsed.city.trim() ? parsed.city.trim() : "Pakistan",
-        note: typeof parsed.note === "string" ? parsed.note : ""
+        note: typeof parsed.note === "string" ? parsed.note : "",
+        emailOptIn: Boolean(parsed.emailOptIn)
       };
     } catch (_) {
-      return { name: "Guest User", city: "Pakistan", note: "" };
+      return { name: "Guest User", email: "", city: "Pakistan", note: "", emailOptIn: false };
     }
   }
 
   function saveAccountProfile(profile) {
+    const cleanProfile = {
+      name: String(profile.name || "Guest User").trim() || "Guest User",
+      email: String(profile.email || "").trim(),
+      city: String(profile.city || "Pakistan").trim() || "Pakistan",
+      note: String(profile.note || ""),
+      emailOptIn: Boolean(profile.emailOptIn)
+    };
+
     try {
-      localStorage.setItem(
-        ACCOUNT_KEY,
-        JSON.stringify({
-          name: String(profile.name || "Guest User").trim() || "Guest User",
-          city: String(profile.city || "Pakistan").trim() || "Pakistan",
-          note: String(profile.note || "")
-        })
-      );
+      localStorage.setItem(ACCOUNT_KEY, JSON.stringify(cleanProfile));
+
+      if (cleanProfile.email) {
+        const existingLeads = JSON.parse(localStorage.getItem(LEADS_KEY) || "[]");
+        const list = Array.isArray(existingLeads) ? existingLeads : [];
+        const filtered = list.filter((item) => item && item.email !== cleanProfile.email);
+        filtered.unshift({
+          name: cleanProfile.name,
+          email: cleanProfile.email,
+          city: cleanProfile.city,
+          note: cleanProfile.note,
+          emailOptIn: cleanProfile.emailOptIn,
+          updatedAt: new Date().toISOString()
+        });
+        localStorage.setItem(LEADS_KEY, JSON.stringify(filtered.slice(0, 50)));
+      }
     } catch (_) {}
+
+    // Optional: Agar aapke paas Formspree / Cloudflare Worker endpoint ho to yahan POST karein:
+    // if (cleanProfile.email && cleanProfile.emailOptIn) {
+    //   fetch("YOUR_ENDPOINT_URL", {
+    //     method: "POST",
+    //     headers: { "Content-Type": "application/json" },
+    //     body: JSON.stringify(cleanProfile)
+    //   }).catch(() => {});
+    // }
   }
 
   let favoriteIds = loadIdList(FAVORITES_KEY);
@@ -674,7 +702,7 @@
       `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid #e2e8f0;">` +
       `<div>` +
       `<strong style="font-size:16px;color:#0f172a;display:block;">MobileScopePk Account Dashboard</strong>` +
-      `<span style="font-size:12px;color:#64748b;">Saved locally in your browser • ${favoriteIds.length} Saved • ${comparedPhones.length}/3 Compare</span>` +
+      `<span style="font-size:12px;color:#64748b;">${favoriteIds.length} Saved • ${comparedPhones.length}/3 Compare${accountProfile.email ? " • " + escapeAttr(accountProfile.email) : ""}</span>` +
       `</div>` +
       `<button type="button" id="msCloseAccountModalBtn" style="padding:6px 12px;border-radius:8px;border:1px solid #cbd5e1;background:#f8fafc;cursor:pointer;font-size:12px;">Close</button>` +
       `</div>` +
@@ -685,12 +713,22 @@
       `<input type="text" id="msAccNameInput" value="${escapeAttr(accountProfile.name)}" style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;" />` +
       `</div>` +
       `<div>` +
+      `<label style="display:block;font-size:12px;font-weight:600;color:#334155;margin-bottom:4px;">Email Address</label>` +
+      `<input type="email" id="msAccEmailInput" value="${escapeAttr(accountProfile.email)}" placeholder="name@example.com" style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;" />` +
+      `</div>` +
+      `<div>` +
       `<label style="display:block;font-size:12px;font-weight:600;color:#334155;margin-bottom:4px;">City (Pakistan)</label>` +
       `<input type="text" id="msAccCityInput" value="${escapeAttr(accountProfile.city)}" style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;" />` +
       `</div>` +
-      `<div style="grid-column:1/-1;">` +
+      `<div>` +
       `<label style="display:block;font-size:12px;font-weight:600;color:#334155;margin-bottom:4px;">Buying Note / Budget Target</label>` +
-      `<input type="text" id="msAccNoteInput" value="${escapeAttr(accountProfile.note)}" placeholder="e.g., Looking for 8GB RAM PTA approved phone under 50k" style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;" />` +
+      `<input type="text" id="msAccNoteInput" value="${escapeAttr(accountProfile.note)}" placeholder="e.g., 8GB RAM PTA phone under 50k" style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;" />` +
+      `</div>` +
+      `<div style="grid-column:1/-1;">` +
+      `<label style="display:flex;align-items:center;gap:8px;font-size:12px;color:#334155;cursor:pointer;">` +
+      `<input type="checkbox" id="msAccEmailOptIn" ${accountProfile.emailOptIn ? "checked" : ""} />` +
+      `<span>Send me price drops, new phone alerts &amp; updates via email</span>` +
+      `</label>` +
       `</div>` +
       `<div style="grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">` +
       `<button type="submit" style="padding:7px 14px;border-radius:8px;border:none;background:#1d4ed8;color:#ffffff;font-size:12px;font-weight:600;cursor:pointer;">Save Profile</button>` +
@@ -713,15 +751,30 @@
     if (form) {
       form.addEventListener("submit", function (ev) {
         ev.preventDefault();
+        const emailVal = (document.getElementById("msAccEmailInput")?.value || "").trim();
+        const statusEl = document.getElementById("msAccountStatusMsg");
+
+        if (emailVal && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+          if (statusEl) {
+            statusEl.style.color = "#dc2626";
+            statusEl.textContent = "Please enter a valid email address.";
+          }
+          return;
+        }
+
         accountProfile = {
           name: (document.getElementById("msAccNameInput")?.value || "Guest User").trim() || "Guest User",
+          email: emailVal,
           city: (document.getElementById("msAccCityInput")?.value || "Pakistan").trim() || "Pakistan",
-          note: document.getElementById("msAccNoteInput")?.value || ""
+          note: document.getElementById("msAccNoteInput")?.value || "",
+          emailOptIn: Boolean(document.getElementById("msAccEmailOptIn")?.checked)
         };
         saveAccountProfile(accountProfile);
         syncUtilityButtons();
-        const statusEl = document.getElementById("msAccountStatusMsg");
-        if (statusEl) statusEl.textContent = "Profile updated.";
+        if (statusEl) {
+          statusEl.style.color = "#047857";
+          statusEl.textContent = "Profile & email preferences saved.";
+        }
       });
     }
 
