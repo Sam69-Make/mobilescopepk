@@ -264,12 +264,6 @@
       "  -webkit-tap-highlight-color: transparent;" +
       "  user-select: none;" +
       "}" +
-      ".ms-card-img-box img {" +
-      "  width: 100%;" +
-      "  height: 100%;" +
-      "  object-fit: contain;" +
-      "  display: block;" +
-      "}" +
       ".ms-load-more-wrap {" +
       "  grid-column: 1 / -1;" +
       "  display: flex;" +
@@ -1173,7 +1167,7 @@
         const imgAlt = buildPhoneAltText(p);
 
         const imgHtml = imgSrc
-          ? `<img src="${escapeAttr(imgSrc)}" alt="${escapeAttr(imgAlt)}" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:contain;display:block;" onerror="this.outerHTML='<div class=\\'ms-card-img-fallback\\'>${escapeAttr(p.brand || "Mobile")}<span>${escapeAttr(p.name)}</span></div>';" />`
+          ? `<img src="${escapeAttr(imgSrc)}" alt="${escapeAttr(imgAlt)}" loading="lazy" decoding="async" onerror="this.outerHTML='<div class=\\'ms-card-img-fallback\\'>${escapeAttr(p.brand || "Mobile")}<span>${escapeAttr(p.name)}</span></div>';" />`
           : `<div class="ms-card-img-fallback">${escapeAttr(p.brand || "Mobile")}<span>${escapeAttr(p.name)}</span></div>`;
 
         const shortSpecs = [
