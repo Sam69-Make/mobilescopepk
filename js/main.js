@@ -574,7 +574,7 @@
       btn.id = "msSavedDashboardBtn";
       btn.type = "button";
       btn.style.cssText =
-        "position:fixed;top:14px;right:104px;z-index:9985;padding:8px 13px;border-radius:999px;border:1px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:12px;font-weight:600;cursor:pointer;box-shadow:0 6px 18px rgba(15,23,42,0.12);";
+        "position:fixed;top:76px;right:118px;z-index:9985;padding:8px 13px;border-radius:999px;border:1px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:12px;font-weight:600;cursor:pointer;box-shadow:0 6px 18px rgba(15,23,42,0.12);";
       btn.addEventListener("click", openSavedDashboardModal);
       document.body.appendChild(btn);
     }
@@ -588,7 +588,7 @@
       btn.id = "msAccountDashboardBtn";
       btn.type = "button";
       btn.style.cssText =
-        "position:fixed;top:14px;right:14px;z-index:9985;padding:8px 12px;border-radius:999px;border:1px solid #1d4ed8;background:#1d4ed8;color:#ffffff;font-size:12px;font-weight:600;cursor:pointer;box-shadow:0 6px 18px rgba(29,78,216,0.22);";
+        "position:fixed;top:76px;right:14px;z-index:9985;padding:8px 12px;border-radius:999px;border:1px solid #1d4ed8;background:#1d4ed8;color:#ffffff;font-size:12px;font-weight:600;cursor:pointer;box-shadow:0 6px 18px rgba(29,78,216,0.22);";
       btn.addEventListener("click", openAccountDashboardModal);
       document.body.appendChild(btn);
     }
