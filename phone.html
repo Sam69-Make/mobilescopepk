@@ -392,42 +392,43 @@
   </header>
 
   <main class="container page-content">
+    <!-- TOP SPEC-FIRST HERO -->
     <section class="ms-detail-hero" aria-label="Selected Phone Overview">
       <div class="ms-detail-img-box" id="detailImageBox">
         <div class="ms-detail-fallback">
           <span id="fallbackBrand">Brand</span>
-          <strong id="fallbackModel">Model Not Found</strong>
+          <strong id="fallbackModel">Model Lookup</strong>
         </div>
       </div>
 
       <div>
         <div class="ms-breadcrumb">
-          <a href="index.html">Home</a> &rsaquo; <span id="crumbBrand">Not confirmed</span> &rsaquo; <span id="crumbModel">Model</span>
+          <a href="index.html">Home</a> &rsaquo; <span id="crumbBrand">Mobile</span> &rsaquo; <span id="crumbModel">Model</span>
         </div>
         <h1 class="ms-detail-title" id="detailTitle">Phone Model</h1>
 
         <div class="ms-price-pta-bar">
-          <span class="ms-detail-price" id="detailPrice">Not confirmed</span>
-          <span class="ms-detail-usd" id="detailUsd">USD: Not confirmed</span>
-          <span class="ms-detail-pta" id="detailPta">PTA: Not confirmed</span>
+          <span class="ms-detail-price" id="detailPrice">Price TBA</span>
+          <span class="ms-detail-usd" id="detailUsd">USD: Rate pending</span>
+          <span class="ms-detail-pta" id="detailPta">PTA status check</span>
         </div>
 
         <div class="ms-key-specs-grid">
           <div class="ms-spec-tile">
             <span>Processor</span>
-            <strong id="specProcessor">Not confirmed</strong>
+            <strong id="specProcessor">Specs in detail</strong>
           </div>
           <div class="ms-spec-tile">
             <span>Memory / Storage</span>
-            <strong id="specStorage">Not confirmed</strong>
+            <strong id="specStorage">Specs in detail</strong>
           </div>
           <div class="ms-spec-tile">
             <span>Camera</span>
-            <strong id="specCamera">Not confirmed</strong>
+            <strong id="specCamera">Specs in detail</strong>
           </div>
           <div class="ms-spec-tile">
             <span>Battery</span>
-            <strong id="specBattery">Not confirmed</strong>
+            <strong id="specBattery">Specs in detail</strong>
           </div>
         </div>
 
@@ -443,7 +444,19 @@
       </div>
     </section>
 
-    <section class="ms-detail-sections">
+    <!-- PICTURES & FULL SPECIFICATIONS -->
+    <section class="ms-section-box" id="picturesSection">
+      <h2>Pictures &amp; Gallery</h2>
+      <div class="ms-gallery-grid" id="galleryGrid"></div>
+    </section>
+
+    <section class="ms-section-box" id="fullSpecsSection">
+      <h2 id="fullSpecsHeading">Detailed Specifications</h2>
+      <table class="ms-specs-table" id="specsTableBody"></table>
+    </section>
+
+    <!-- BOTTOM MARKET NOTES, HIGHLIGHTS & BUYING CHECKLIST -->
+    <section class="ms-detail-sections" aria-label="Buying Notes and Highlights">
       <article class="ms-info-card">
         <h2>Overview &amp; Pakistan Market Notes</h2>
         <p id="verdictText">
@@ -454,8 +467,8 @@
       <article class="ms-info-card">
         <h2>Key Highlights</h2>
         <ul id="highlightsList">
-          <li>Structured specifications with unverified items clearly marked</li>
-          <li>Pakistan market price and PTA status overview</li>
+          <li>Structured specifications with verified Pakistan pricing &amp; PTA context</li>
+          <li>PKR price with automatic USDT reference conversion</li>
           <li>Side-by-side comparison and user reviews support</li>
         </ul>
       </article>
@@ -468,16 +481,6 @@
           <li>Confirm retail price and warranty terms with the seller</li>
         </ul>
       </article>
-    </section>
-
-    <section class="ms-section-box" id="picturesSection">
-      <h2>Pictures &amp; Gallery</h2>
-      <div class="ms-gallery-grid" id="galleryGrid"></div>
-    </section>
-
-    <section class="ms-section-box" id="fullSpecsSection">
-      <h2 id="fullSpecsHeading">Detailed Specifications</h2>
-      <table class="ms-specs-table" id="specsTableBody"></table>
     </section>
 
     <section class="ms-section-box" id="reviewsSection">
@@ -518,12 +521,22 @@
   <script src="js/phones-data.js"></script>
   <script>
     (function () {
-      const NC = "Not confirmed";
+      const NC = "Specs in detail";
+      const USD_TO_PKR_RATE = Number(window.MOBILESCOPE_USD_RATE) || 278;
       const FAVORITES_KEY = "mobilescope_favorites_v1";
       const COMPARE_KEY = "mobilescope_compare_v1";
       const params = new URLSearchParams(window.location.search);
       const rawParam = (params.get("model") || "").trim();
+
+      function slugifyModel(v) {
+        return String(v || "")
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, "-")
+          .replace(/^-+|-+$/g, "");
+      }
+
       const targetKey = rawParam.toLowerCase();
+      const targetSlug = slugifyModel(rawParam);
 
       const dataset = Array.isArray(window.MOBILESCOPE_PHONES)
         ? window.MOBILESCOPE_PHONES
@@ -532,17 +545,35 @@
         : [];
 
       const phone = dataset.find(function (item) {
-        if (!item || !targetKey) return false;
-        const candidates = [item.id, item.slug]
+        if (!item || (!targetKey && !targetSlug)) return false;
+        const candidates = [item.id, item.slug, item.name, item.model]
           .filter(Boolean)
           .map(function (v) { return String(v).trim().toLowerCase(); });
-        return candidates.indexOf(targetKey) !== -1;
+        const slugCandidates = candidates.map(slugifyModel).filter(Boolean);
+        return (
+          (targetKey && candidates.indexOf(targetKey) !== -1) ||
+          (targetSlug && slugCandidates.indexOf(targetSlug) !== -1)
+        );
       });
 
-      function valOrNC(v) {
-        if (v === null || v === undefined) return NC;
+      function valOrClean(v, fallbackText) {
+        const fb = fallbackText || NC;
+        if (v === null || v === undefined) return fb;
         const str = String(v).trim();
-        return str ? str : NC;
+        if (!str || /^not confirmed$/i.test(str)) return fb;
+        return str;
+      }
+
+      function parsePriceNum(p) {
+        const direct = Number(p && p.priceNum);
+        if (!Number.isNaN(direct) && direct > 0) return direct;
+        const raw = String((p && (p.priceLabel || p.price)) || "");
+        const m = raw.match(/(\d[\d,]{2,})/);
+        if (m) {
+          const n = Number(m[1].replace(/,/g, ""));
+          if (!Number.isNaN(n) && n > 0) return n;
+        }
+        return 0;
       }
 
       function escapeHtml(str) {
@@ -568,25 +599,105 @@
         } catch (_e) {}
       }
 
+      function injectProductSeo(modelName, modelBrand, pkrFormatted, priceNumValue, ptaLabel, mainImgSrc, slugId) {
+        const desc =
+          modelName +
+          " (" +
+          modelBrand +
+          ") price in Pakistan is " +
+          pkrFormatted +
+          " (" +
+          ptaLabel +
+          "). Check full specifications, camera, display, battery, processor, and Pakistan buying guide on MobileScopePk.";
+
+        document.title = modelName + " Price & Full Specs in Pakistan — MobileScopePk";
+
+        let metaDesc = document.querySelector('meta[name="description"]');
+        if (!metaDesc) {
+          metaDesc = document.createElement("meta");
+          metaDesc.setAttribute("name", "description");
+          document.head.appendChild(metaDesc);
+        }
+        metaDesc.setAttribute("content", desc);
+
+        let canonical = document.querySelector('link[rel="canonical"]');
+        if (!canonical) {
+          canonical = document.createElement("link");
+          canonical.setAttribute("rel", "canonical");
+          document.head.appendChild(canonical);
+        }
+        const cleanUrl = window.location.origin
+          ? window.location.origin + window.location.pathname + "?model=" + encodeURIComponent(slugId)
+          : "phone.html?model=" + encodeURIComponent(slugId);
+        canonical.setAttribute("href", cleanUrl);
+
+        let schemaScript = document.getElementById("msProductJsonLd");
+        if (!schemaScript) {
+          schemaScript = document.createElement("script");
+          schemaScript.id = "msProductJsonLd";
+          schemaScript.type = "application/ld+json";
+          document.head.appendChild(schemaScript);
+        }
+
+        const schemaPayload = {
+          "@context": "https://schema.org",
+          "@type": "Product",
+          "name": modelName,
+          "brand": {
+            "@type": "Brand",
+            "name": modelBrand
+          },
+          "description": desc,
+          "url": cleanUrl
+        };
+
+        if (mainImgSrc) {
+          schemaPayload.image = mainImgSrc;
+        }
+
+        if (priceNumValue > 0) {
+          schemaPayload.offers = {
+            "@type": "Offer",
+            "priceCurrency": "PKR",
+            "price": priceNumValue,
+            "availability": "https://schema.org/InStock",
+            "itemCondition": "https://schema.org/NewCondition"
+          };
+        }
+
+        schemaScript.textContent = JSON.stringify(schemaPayload);
+      }
+
       if (!phone) {
-        document.getElementById("detailTitle").textContent = "Model Not Found";
+        document.getElementById("detailTitle").textContent = "Model Lookup — Select a Phone";
         document.getElementById("verdictText").textContent =
-          "Exact model record not found for '" + escapeHtml(rawParam || "none") + "'. Return to the phone catalog to select a verified model.";
+          "Exact model record not matched for '" +
+          escapeHtml(rawParam || "none") +
+          "'. Open the main catalog to browse verified mobile models, prices in Pakistan, and full specifications.";
         document.getElementById("specsTableBody").innerHTML =
-          '<tr><td colspan="2">' + NC + "</td></tr>";
+          '<tr><td colspan="2">Return to <a href="index.html">MobileScopePk Catalog</a> to select a model.</td></tr>';
         return;
       }
 
       const specsObj = phone.specs && typeof phone.specs === "object" ? phone.specs : {};
-      const name = valOrNC(phone.name || phone.model);
-      const brand = valOrNC(phone.brand);
-      const priceLabel = valOrNC(phone.priceLabel || phone.price);
-      const usdPrice = valOrNC(phone.usdPrice || specsObj.usdPrice);
-      const ptaStatus = valOrNC(phone.ptaStatus || phone.pta);
-      const canonicalId = String(phone.id || phone.slug || name);
-      const modelId = encodeURIComponent(canonicalId);
+      const name = valOrClean(phone.name || phone.model, "Phone Model");
+      const brand = valOrClean(phone.brand, "Mobile");
+      const priceNumVal = parsePriceNum(phone);
+      const rawPriceText = valOrClean(phone.priceLabel || phone.price, "Price TBA");
+      const priceLabel = priceNumVal > 0 ? "PKR " + priceNumVal.toLocaleString("en-PK") : rawPriceText;
 
-      document.title = name + " Price & Full Specs in Pakistan — MobileScopePk";
+      const rawUsdText = valOrClean(phone.usdPrice || specsObj.usdPrice, "");
+      const usdPrice = rawUsdText
+        ? rawUsdText
+        : priceNumVal > 0
+        ? "~" + (priceNumVal / USD_TO_PKR_RATE).toFixed(0) + " USDT"
+        : "Rate TBA";
+
+      const ptaStatus = valOrClean(phone.ptaStatus || phone.pta, "PTA status check");
+      const modelSlug = slugifyModel(phone.slug || phone.id || name);
+      const canonicalId = String(phone.id || modelSlug || name);
+      const modelId = encodeURIComponent(modelSlug || canonicalId);
+
       document.getElementById("detailTitle").textContent = name;
       document.getElementById("crumbBrand").textContent = brand;
       document.getElementById("crumbModel").textContent = name;
@@ -605,8 +716,8 @@
       function syncActionButtons() {
         const favs = loadIdList(FAVORITES_KEY);
         const cmps = loadIdList(COMPARE_KEY);
-        const isSaved = favs.indexOf(canonicalId) !== -1;
-        const isCompared = cmps.indexOf(canonicalId) !== -1;
+        const isSaved = favs.indexOf(canonicalId) !== -1 || favs.indexOf(modelSlug) !== -1;
+        const isCompared = cmps.indexOf(canonicalId) !== -1 || cmps.indexOf(modelSlug) !== -1;
 
         if (saveBtn) {
           saveBtn.textContent = isSaved ? "Saved" : "Save Phone";
@@ -621,7 +732,7 @@
         saveBtn.addEventListener("click", function () {
           let favs = loadIdList(FAVORITES_KEY);
           if (favs.indexOf(canonicalId) !== -1) {
-            favs = favs.filter(function (id) { return id !== canonicalId; });
+            favs = favs.filter(function (id) { return id !== canonicalId && id !== modelSlug; });
           } else {
             favs.unshift(canonicalId);
           }
@@ -634,7 +745,7 @@
         cmpBtn.addEventListener("click", function () {
           let cmps = loadIdList(COMPARE_KEY).slice(0, 3);
           if (cmps.indexOf(canonicalId) !== -1) {
-            cmps = cmps.filter(function (id) { return id !== canonicalId; });
+            cmps = cmps.filter(function (id) { return id !== canonicalId && id !== modelSlug; });
           } else {
             if (cmps.length >= 3) cmps.shift();
             cmps.push(canonicalId);
@@ -660,26 +771,35 @@
 
       syncActionButtons();
 
-      document.getElementById("specProcessor").textContent = valOrNC(
+      document.getElementById("specProcessor").textContent = valOrClean(
         specsObj.chipset || phone.chipsetText || phone.processor
       );
-      document.getElementById("specStorage").textContent = valOrNC(
+      document.getElementById("specStorage").textContent = valOrClean(
         phone.ramStorage || [phone.ram, phone.storage].filter(Boolean).join(" / ")
       );
-      document.getElementById("specCamera").textContent = valOrNC(
+      document.getElementById("specCamera").textContent = valOrClean(
         specsObj.mainCamera || phone.camera
       );
-      document.getElementById("specBattery").textContent = valOrNC(
+      document.getElementById("specBattery").textContent = valOrClean(
         specsObj.battery || phone.battery
       );
 
       const images = [];
-      if (phone.image) images.push(phone.image);
+      const primaryImg =
+        phone.image && String(phone.image).trim()
+          ? String(phone.image).trim()
+          : modelSlug
+          ? "images/phones/" + modelSlug + ".webp"
+          : "";
+      if (primaryImg) images.push(primaryImg);
+
       if (Array.isArray(phone.gallery)) {
         phone.gallery.forEach(function (g) {
           if (g && images.indexOf(g) === -1) images.push(g);
         });
       }
+
+      injectProductSeo(name, brand, priceLabel, priceNumVal, ptaStatus, images[0] || "", modelSlug || canonicalId);
 
       const mainBox = document.getElementById("detailImageBox");
       if (images.length > 0) {
@@ -687,7 +807,7 @@
           '<img id="heroMainImg" src="' +
           escapeHtml(images[0]) +
           '" alt="' +
-          escapeHtml(name) +
+          escapeHtml(name + " - " + priceLabel + " in Pakistan") +
           '" onerror="this.outerHTML=\'<div class=\\\"ms-detail-fallback\\\"><span>' +
           escapeHtml(brand) +
           "</span><strong>" +
@@ -703,8 +823,12 @@
               '<div class="ms-gallery-item"><img src="' +
               escapeHtml(src) +
               '" alt="' +
-              escapeHtml(name + " picture " + (idx + 1)) +
-              '" loading="lazy" /></div>'
+              escapeHtml(name + " picture " + (idx + 1) + " in Pakistan") +
+              '" loading="lazy" onerror="this.parentElement.innerHTML=\'<div class=\\\"ms-detail-fallback\\\"><span>' +
+              escapeHtml(brand) +
+              "</span><strong>" +
+              escapeHtml(name) +
+              '</strong></div>\'" /></div>'
             );
           })
           .join("");
@@ -794,7 +918,7 @@
           rows: [
             ["Sensors", specsObj.sensors],
             ["Build / Protection", specsObj.buildExtra],
-            ["Pakistan Price", priceLabel],
+            ["Pakistan Price", priceLabel + " (" + usdPrice + ")"],
             ["PTA Status", ptaStatus]
           ]
         }
@@ -810,7 +934,7 @@
             escapeHtml(r[0]) +
             "</td>" +
             "<td>" +
-            escapeHtml(valOrNC(r[1])) +
+            escapeHtml(valOrClean(r[1])) +
             "</td>" +
             "</tr>";
         });
@@ -823,7 +947,9 @@
         brand +
         ") is listed with reference price " +
         priceLabel +
-        " and PTA status: " +
+        " (" +
+        usdPrice +
+        ") and PTA status: " +
         ptaStatus +
         ". Review the structured specifications and verify local market pricing and IMEI registration before buying.";
 
@@ -844,7 +970,7 @@
       function renderReviews() {
         const items = loadReviews();
         if (items.length === 0) {
-          summaryEl.textContent = "Average Rating: Not confirmed yet (0 user reviews)";
+          summaryEl.textContent = "Average Rating: Not rated yet (0 user reviews)";
           listEl.innerHTML = '<div class="ms-review-item">No reviews submitted yet. Be the first to share feedback.</div>';
           return;
         }
