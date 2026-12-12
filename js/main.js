@@ -36,6 +36,7 @@
 
   const FAVORITES_KEY = "mobilescope_favorites_v1";
   const COMPARE_KEY = "mobilescope_compare_v1";
+  const ACCOUNT_KEY = "mobilescope_account_v1";
 
   function loadIdList(storageKey) {
     try {
@@ -53,8 +54,36 @@
     } catch (_) {}
   }
 
+  function loadAccountProfile() {
+    try {
+      const raw = localStorage.getItem(ACCOUNT_KEY);
+      const parsed = JSON.parse(raw || "{}");
+      return {
+        name: typeof parsed.name === "string" && parsed.name.trim() ? parsed.name.trim() : "Guest User",
+        city: typeof parsed.city === "string" && parsed.city.trim() ? parsed.city.trim() : "Pakistan",
+        note: typeof parsed.note === "string" ? parsed.note : ""
+      };
+    } catch (_) {
+      return { name: "Guest User", city: "Pakistan", note: "" };
+    }
+  }
+
+  function saveAccountProfile(profile) {
+    try {
+      localStorage.setItem(
+        ACCOUNT_KEY,
+        JSON.stringify({
+          name: String(profile.name || "Guest User").trim() || "Guest User",
+          city: String(profile.city || "Pakistan").trim() || "Pakistan",
+          note: String(profile.note || "")
+        })
+      );
+    } catch (_) {}
+  }
+
   let favoriteIds = loadIdList(FAVORITES_KEY);
   let compareIds = loadIdList(COMPARE_KEY).slice(0, 3);
+  let accountProfile = loadAccountProfile();
 
   const state = {
     viewTab: "prices",
@@ -505,6 +534,11 @@
     );
   }
 
+  function syncUtilityButtons() {
+    renderSavedTrigger();
+    renderAccountDashboardTrigger();
+  }
+
   function renderSavedTrigger() {
     let btn = document.getElementById("msSavedDashboardBtn");
     if (!btn) {
@@ -512,26 +546,46 @@
       btn.id = "msSavedDashboardBtn";
       btn.type = "button";
       btn.style.cssText =
-        "position:fixed;top:14px;right:14px;z-index:9985;padding:8px 13px;border-radius:999px;border:1px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:12px;font-weight:600;cursor:pointer;box-shadow:0 6px 18px rgba(15,23,42,0.12);";
+        "position:fixed;top:14px;right:104px;z-index:9985;padding:8px 13px;border-radius:999px;border:1px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:12px;font-weight:600;cursor:pointer;box-shadow:0 6px 18px rgba(15,23,42,0.12);";
       btn.addEventListener("click", openSavedDashboardModal);
       document.body.appendChild(btn);
     }
     btn.textContent = `Saved (${favoriteIds.length})`;
   }
 
+  function renderAccountDashboardTrigger() {
+    let btn = document.getElementById("msAccountDashboardBtn");
+    if (!btn) {
+      btn = document.createElement("button");
+      btn.id = "msAccountDashboardBtn";
+      btn.type = "button";
+      btn.style.cssText =
+        "position:fixed;top:14px;right:14px;z-index:9985;padding:8px 12px;border-radius:999px;border:1px solid #1d4ed8;background:#1d4ed8;color:#ffffff;font-size:12px;font-weight:600;cursor:pointer;box-shadow:0 6px 18px rgba(29,78,216,0.22);";
+      btn.addEventListener("click", openAccountDashboardModal);
+      document.body.appendChild(btn);
+    }
+    const shortName = accountProfile.name && accountProfile.name !== "Guest User"
+      ? accountProfile.name.split(/\s+/)[0]
+      : "Account";
+    btn.textContent = shortName;
+  }
+
   function clearAllSavedPhones() {
     favoriteIds = [];
     state.favoritesOnly = false;
     saveIdList(FAVORITES_KEY, favoriteIds);
-    openSavedDashboardModal();
+    if (document.getElementById("msSavedModal")) openSavedDashboardModal();
+    if (document.getElementById("msAccountModal")) openAccountDashboardModal();
     renderPhones();
-    renderSavedTrigger();
+    syncUtilityButtons();
   }
 
   function toggleSavedGridFilter() {
     state.favoritesOnly = !state.favoritesOnly;
     const modal = document.getElementById("msSavedModal");
     if (modal) modal.remove();
+    const accModal = document.getElementById("msAccountModal");
+    if (accModal) accModal.remove();
     renderPhones();
     scrollToCatalog();
   }
@@ -602,12 +656,115 @@
     document.body.appendChild(modal);
   }
 
+  function openAccountDashboardModal() {
+    const existing = document.getElementById("msAccountModal");
+    if (existing) existing.remove();
+
+    const comparedPhones = compareIds
+      .map((id) => PHONE_DATA.find((p) => String(p.id) === String(id)))
+      .filter(Boolean);
+
+    const modal = document.createElement("div");
+    modal.id = "msAccountModal";
+    modal.style.cssText =
+      "position:fixed;inset:0;background:rgba(15,23,42,0.65);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto;";
+
+    modal.innerHTML =
+      `<div style="background:#ffffff;border-radius:14px;max-width:640px;width:100%;max-height:86vh;overflow:auto;padding:18px;box-shadow:0 20px 50px rgba(0,0,0,0.25);">` +
+      `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid #e2e8f0;">` +
+      `<div>` +
+      `<strong style="font-size:16px;color:#0f172a;display:block;">MobileScopePk Account Dashboard</strong>` +
+      `<span style="font-size:12px;color:#64748b;">Saved locally in your browser • ${favoriteIds.length} Saved • ${comparedPhones.length}/3 Compare</span>` +
+      `</div>` +
+      `<button type="button" id="msCloseAccountModalBtn" style="padding:6px 12px;border-radius:8px;border:1px solid #cbd5e1;background:#f8fafc;cursor:pointer;font-size:12px;">Close</button>` +
+      `</div>` +
+
+      `<form id="msAccountProfileForm" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;">` +
+      `<div>` +
+      `<label style="display:block;font-size:12px;font-weight:600;color:#334155;margin-bottom:4px;">Display Name</label>` +
+      `<input type="text" id="msAccNameInput" value="${escapeAttr(accountProfile.name)}" style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;" />` +
+      `</div>` +
+      `<div>` +
+      `<label style="display:block;font-size:12px;font-weight:600;color:#334155;margin-bottom:4px;">City (Pakistan)</label>` +
+      `<input type="text" id="msAccCityInput" value="${escapeAttr(accountProfile.city)}" style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;" />` +
+      `</div>` +
+      `<div style="grid-column:1/-1;">` +
+      `<label style="display:block;font-size:12px;font-weight:600;color:#334155;margin-bottom:4px;">Buying Note / Budget Target</label>` +
+      `<input type="text" id="msAccNoteInput" value="${escapeAttr(accountProfile.note)}" placeholder="e.g., Looking for 8GB RAM PTA approved phone under 50k" style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;" />` +
+      `</div>` +
+      `<div style="grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">` +
+      `<button type="submit" style="padding:7px 14px;border-radius:8px;border:none;background:#1d4ed8;color:#ffffff;font-size:12px;font-weight:600;cursor:pointer;">Save Profile</button>` +
+      `<button type="button" id="msAccOpenSavedBtn" style="padding:7px 12px;border-radius:8px;border:1px solid #cbd5e1;background:#f8fafc;color:#0f172a;font-size:12px;font-weight:600;cursor:pointer;">Manage Saved (${favoriteIds.length})</button>` +
+      `<button type="button" id="msAccOpenCmpBtn" ${comparedPhones.length < 2 ? "disabled" : ""} style="padding:7px 12px;border-radius:8px;border:1px solid #2563eb;background:#eff6ff;color:#1d4ed8;font-size:12px;font-weight:600;cursor:${comparedPhones.length >= 2 ? "pointer" : "not-allowed"};">Compare Selected (${comparedPhones.length})</button>` +
+      `<button type="button" id="msAccResetAllBtn" style="padding:7px 12px;border-radius:8px;border:1px solid #fecaca;background:#fef2f2;color:#b91c1c;font-size:12px;font-weight:600;cursor:pointer;">Reset Saved &amp; Compare</button>` +
+      `</div>` +
+      `</form>` +
+
+      `<div id="msAccountStatusMsg" style="font-size:12px;color:#047857;min-height:16px;"></div>` +
+      `</div>`;
+
+    modal.addEventListener("click", function (ev) {
+      if (ev.target === modal || ev.target.closest("#msCloseAccountModalBtn")) {
+        modal.remove();
+      }
+    });
+
+    const form = modal.querySelector("#msAccountProfileForm");
+    if (form) {
+      form.addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        accountProfile = {
+          name: (document.getElementById("msAccNameInput")?.value || "Guest User").trim() || "Guest User",
+          city: (document.getElementById("msAccCityInput")?.value || "Pakistan").trim() || "Pakistan",
+          note: document.getElementById("msAccNoteInput")?.value || ""
+        };
+        saveAccountProfile(accountProfile);
+        syncUtilityButtons();
+        const statusEl = document.getElementById("msAccountStatusMsg");
+        if (statusEl) statusEl.textContent = "Profile updated.";
+      });
+    }
+
+    const openSavedBtn = modal.querySelector("#msAccOpenSavedBtn");
+    if (openSavedBtn) {
+      openSavedBtn.addEventListener("click", function () {
+        modal.remove();
+        openSavedDashboardModal();
+      });
+    }
+
+    const openCmpBtn = modal.querySelector("#msAccOpenCmpBtn");
+    if (openCmpBtn && comparedPhones.length >= 2) {
+      openCmpBtn.addEventListener("click", function () {
+        modal.remove();
+        openCompareModal();
+      });
+    }
+
+    const resetAllBtn = modal.querySelector("#msAccResetAllBtn");
+    if (resetAllBtn) {
+      resetAllBtn.addEventListener("click", function () {
+        favoriteIds = [];
+        compareIds = [];
+        state.favoritesOnly = false;
+        saveIdList(FAVORITES_KEY, favoriteIds);
+        saveIdList(COMPARE_KEY, compareIds);
+        modal.remove();
+        renderPhones();
+        renderCompareBar();
+        syncUtilityButtons();
+      });
+    }
+
+    document.body.appendChild(modal);
+  }
+
   function removeSavedAndRefreshModal(phoneId) {
     const id = String(phoneId);
     favoriteIds = favoriteIds.filter((item) => item !== id);
     saveIdList(FAVORITES_KEY, favoriteIds);
     renderPhones();
-    renderSavedTrigger();
+    syncUtilityButtons();
     if (document.getElementById("msSavedModal")) {
       openSavedDashboardModal();
     }
@@ -623,7 +780,7 @@
     saveIdList(FAVORITES_KEY, favoriteIds);
     renderPhones();
     renderCompareBar();
-    renderSavedTrigger();
+    syncUtilityButtons();
   }
 
   function toggleComparePhone(phoneId) {
@@ -639,6 +796,7 @@
     saveIdList(COMPARE_KEY, compareIds);
     renderPhones();
     renderCompareBar();
+    syncUtilityButtons();
   }
 
   function clearComparePhones() {
@@ -648,6 +806,7 @@
     if (modal) modal.remove();
     renderPhones();
     renderCompareBar();
+    syncUtilityButtons();
   }
 
   function openCompareModal() {
@@ -1230,7 +1389,7 @@
     renderPriceLists();
     renderFallbackNewsWithPics();
     renderCompareBar();
-    renderSavedTrigger();
+    syncUtilityButtons();
   });
 
   document.addEventListener("click", function (e) {
@@ -1268,4 +1427,5 @@
   window.__msToggleFav = toggleFavoritePhone;
   window.__msToggleCmp = toggleComparePhone;
   window.__msRemoveSaved = removeSavedAndRefreshModal;
+  window.__msOpenAccount = openAccountDashboardModal;
 })();
