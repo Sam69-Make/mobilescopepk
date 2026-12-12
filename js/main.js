@@ -110,6 +110,41 @@
     return parts.join(" - ");
   }
 
+  function isComingSoonPhone(phone) {
+    return (
+      Boolean(phone && phone.isComingSoon) ||
+      String((phone && phone.status) || "").toLowerCase().includes("coming")
+    );
+  }
+
+  const searchIndexMap = new WeakMap();
+  function getSearchHaystack(phone) {
+    if (!phone || typeof phone !== "object") return "";
+    if (searchIndexMap.has(phone)) return searchIndexMap.get(phone);
+    const text = [
+      phone.name,
+      phone.brand,
+      phone.category,
+      phone.deviceType,
+      phone.ramStorage,
+      phone.chipsetText,
+      phone.processor,
+      phone.camera,
+      phone.battery,
+      phone.display,
+      phone.network,
+      phone.os,
+      phone.ptaStatus,
+      phone.status,
+      phone.priceLabel
+    ]
+      .filter(Boolean)
+      .join(" ")
+      .toLowerCase();
+    searchIndexMap.set(phone, text);
+    return text;
+  }
+
   function loadIdList(storageKey) {
     try {
       const raw = localStorage.getItem(storageKey);
@@ -203,8 +238,7 @@
   };
 
   function getFilterContainers() {
-    const selectors = ["#filterDrawer", "#rightInlineFilters"];
-    return selectors
+    return ["#filterDrawer", "#rightInlineFilters"]
       .map((sel) => document.querySelector(sel))
       .filter(Boolean);
   }
@@ -255,7 +289,9 @@
 
   function extractScreenInches(screenText) {
     const text = String(screenText || "");
-    const match = text.match(/(\d+(?:\.\d+)?)\s*(?:inch(?:es)?|in|"|″)/i) || text.match(/\b([2-9](?:\.\d+)?)\b/);
+    const match =
+      text.match(/(\d+(?:\.\d+)?)\s*(?:inch(?:es)?|in|"|″)/i) ||
+      text.match(/\b([2-9](?:\.\d+)?)\b/);
     if (!match) return 0;
     return parseFloat(match[1]) || 0;
   }
@@ -265,18 +301,13 @@
     const reqLower = String(reqFilter || "").toLowerCase().trim();
     const phoneMp = extractMaxMp(cameraText);
 
-    if (
-      reqLower === "without camera" ||
-      reqLower === "no camera" ||
-      reqLower === "none"
-    ) {
+    if (reqLower === "without camera" || reqLower === "no camera" || reqLower === "none") {
       return (
         phoneMp === 0 &&
         (camLower.includes("without camera") ||
           camLower.includes("no camera") ||
           camLower.includes("none") ||
-          camLower === "n/a" ||
-          camLower === "")
+          camLower === "n/a")
       );
     }
 
@@ -288,9 +319,7 @@
 
     const minMp = parseInt(reqLower, 10);
     if (!Number.isNaN(minMp)) {
-      if (reqLower.includes("+")) {
-        return phoneMp >= minMp;
-      }
+      if (reqLower.includes("+")) return phoneMp >= minMp;
       return phoneMp === minMp;
     }
 
@@ -298,6 +327,10 @@
   }
 
   function isKeypadPhone(phone) {
+    const devType = String((phone && phone.deviceType) || "").toLowerCase().trim();
+    if (devType.includes("feature") || devType.includes("keypad")) return true;
+    if (devType === "smartphone") return false;
+
     const combined = [
       phone.name,
       phone.brand,
@@ -317,7 +350,7 @@
       combined.includes("feature") ||
       combined.includes("vga") ||
       combined.includes("without camera") ||
-      (pNum > 0 && pNum <= 9500)
+      (pNum > 0 && pNum <= 7500)
     );
   }
 
@@ -385,7 +418,14 @@
 
     if (state.wmTypeFilter) {
       const tf = String(state.wmTypeFilter).toLowerCase().trim();
-      if (tf === "camera" && extractMaxMp(phone.camera) === 0) return false;
+      const camLower = String(phone.camera || "").toLowerCase().trim();
+      if (
+        tf === "camera" &&
+        extractMaxMp(phone.camera) === 0 &&
+        (camLower.includes("without camera") || camLower.includes("no camera") || camLower === "none")
+      ) {
+        return false;
+      }
       if (tf === "video" && !allText.includes("video") && extractMaxMp(phone.camera) === 0) return false;
       if (tf === "bluetooth" && !allText.includes("bluetooth") && isKeypadPhone(phone)) return false;
       if (tf === "dual-sim" && !allText.includes("dual") && !allText.includes("sim")) return false;
@@ -399,7 +439,9 @@
       const osf = String(state.wmOsFilter).toLowerCase().trim();
       if (osf === "feature" && !isKeypadPhone(phone)) return false;
       if (osf === "windows" && !allText.includes("windows")) return false;
-      if (osf === "android" && (isKeypadPhone(phone) || allText.includes("iphone") || allText.includes("ios"))) return false;
+      if (osf === "android" && (isKeypadPhone(phone) || allText.includes("iphone") || allText.includes("ios"))) {
+        return false;
+      }
     }
 
     return true;
@@ -413,37 +455,15 @@
       .filter(Boolean);
 
     if (terms.length === 0) return true;
-
-    const searchableText = [
-      phone.name,
-      phone.brand,
-      phone.ramStorage,
-      phone.chipsetText,
-      phone.processor,
-      phone.camera,
-      phone.battery,
-      phone.display,
-      phone.network,
-      phone.os,
-      phone.ptaStatus,
-      phone.priceLabel
-    ]
-      .filter(Boolean)
-      .join(" ")
-      .toLowerCase();
-
-    return terms.every((term) => searchableText.includes(term));
+    const haystack = getSearchHaystack(phone);
+    return terms.every((term) => haystack.includes(term));
   }
 
   function getPhoneBadge(phone) {
     const statusText = String(phone.status || "").toLowerCase();
     const updatedText = String(phone.updated || "").toLowerCase();
 
-    if (
-      Boolean(phone.isComingSoon) ||
-      statusText.includes("coming") ||
-      statusText.includes("expected")
-    ) {
+    if (isComingSoonPhone(phone) || statusText.includes("expected")) {
       return { label: "EXPECTED", cssClass: "ms-badge-expected" };
     }
 
@@ -483,12 +503,9 @@
       return Boolean(phone.isLatest);
     }
     if (state.viewTab === "coming-soon") {
-      return (
-        Boolean(phone.isComingSoon) ||
-        String(phone.status || "").toLowerCase().includes("coming")
-      );
+      return isComingSoonPhone(phone);
     }
-    return !Boolean(phone.isComingSoon);
+    return !isComingSoonPhone(phone);
   }
 
   function matchesQuickPrice(phone) {
@@ -508,14 +525,8 @@
     const esimFlag = Boolean(phone.esim);
     const pNum = parsePriceNumber(phone);
 
-    if (state.quickTag === "flagship") {
-      return pNum >= 120000;
-    }
-
-    if (state.quickTag === "pta") {
-      return pta.includes("pta") || pta.includes("approved");
-    }
-
+    if (state.quickTag === "flagship") return pNum >= 120000;
+    if (state.quickTag === "pta") return pta.includes("pta") || pta.includes("approved");
     if (state.quickTag === "kit") {
       return (
         pta.includes("kit") ||
@@ -527,7 +538,6 @@
         name.includes("used")
       );
     }
-
     if (state.quickTag === "5g-esim") {
       return (
         esimFlag ||
@@ -628,11 +638,12 @@
       document.head.appendChild(metaDesc);
     }
 
-    const focusLabel = brandList.length > 0
-      ? `${brandList.map((b) => b.toUpperCase()).join(", ")} mobile phones`
-      : queryText
-        ? `${queryText} mobile phones`
-        : "latest mobile phones";
+    const focusLabel =
+      brandList.length > 0
+        ? `${brandList.map((b) => b.toUpperCase()).join(", ")} mobile phones`
+        : queryText
+          ? `${queryText} mobile phones`
+          : "latest mobile phones";
 
     metaDesc.setAttribute(
       "content",
@@ -720,9 +731,10 @@
       btn.addEventListener("click", openAccountDashboardModal);
       document.body.appendChild(btn);
     }
-    const shortName = accountProfile.name && accountProfile.name !== "Guest User"
-      ? accountProfile.name.split(/\s+/)[0]
-      : "Account";
+    const shortName =
+      accountProfile.name && accountProfile.name !== "Guest User"
+        ? accountProfile.name.split(/\s+/)[0]
+        : "Account";
     btn.textContent = shortName;
   }
 
@@ -800,14 +812,10 @@
     });
 
     const toggleGridBtn = modal.querySelector("#msToggleSavedGridBtn");
-    if (toggleGridBtn) {
-      toggleGridBtn.addEventListener("click", toggleSavedGridFilter);
-    }
+    if (toggleGridBtn) toggleGridBtn.addEventListener("click", toggleSavedGridFilter);
 
     const clearAllBtn = modal.querySelector("#msClearAllSavedBtn");
-    if (clearAllBtn) {
-      clearAllBtn.addEventListener("click", clearAllSavedPhones);
-    }
+    if (clearAllBtn) clearAllBtn.addEventListener("click", clearAllSavedPhones);
 
     document.body.appendChild(modal);
   }
@@ -1140,7 +1148,7 @@
           p.camera || "",
           p.battery || ""
         ]
-          .filter((val) => val && !/not confirmed/i.test(val))
+          .filter((val) => val && !/not confirmed|tba/i.test(val))
           .slice(0, 3)
           .join(" • ") || "Full specs available on detail page";
 
@@ -1173,8 +1181,11 @@
     const comingSoonBody = document.getElementById("comingSoonPriceBody");
 
     if (latestBody) {
-      const latestModels = PHONE_DATA.filter((p) => Boolean(p.isLatest) && !Boolean(p.isComingSoon)).slice(0, 20);
-      const sourceList = latestModels.length > 0 ? latestModels : PHONE_DATA.filter((p) => !Boolean(p.isComingSoon)).slice(0, 20);
+      const latestModels = PHONE_DATA.filter((p) => Boolean(p.isLatest) && !isComingSoonPhone(p)).slice(0, 20);
+      const sourceList =
+        latestModels.length > 0
+          ? latestModels
+          : PHONE_DATA.filter((p) => !isComingSoonPhone(p)).slice(0, 20);
 
       if (sourceList.length === 0) {
         latestBody.innerHTML = '<tr><td colspan="2">Verified models will appear here.</td></tr>';
@@ -1194,9 +1205,7 @@
     }
 
     if (comingSoonBody) {
-      const comingList = PHONE_DATA.filter(
-        (p) => Boolean(p.isComingSoon) || String(p.status || "").toLowerCase().includes("coming")
-      ).slice(0, 20);
+      const comingList = PHONE_DATA.filter((p) => isComingSoonPhone(p)).slice(0, 20);
 
       if (comingList.length === 0) {
         comingSoonBody.innerHTML = '<tr><td colspan="2">Upcoming models will appear here as verified.</td></tr>';
@@ -1290,6 +1299,23 @@
     }
 
     pill.classList.toggle("active");
+  }
+
+  function syncBrandPillActiveStates() {
+    document.querySelectorAll("#filterDrawer .pill, #rightInlineFilters .pill").forEach((pill) => {
+      const rawKey = (
+        pill.getAttribute("data-brand-key") ||
+        pill.getAttribute("data-brand") ||
+        ""
+      )
+        .trim()
+        .toLowerCase();
+      const rawText = (pill.textContent || "").trim().toLowerCase();
+      const key = KNOWN_BRANDS.has(rawKey) ? rawKey : KNOWN_BRANDS.has(rawText) ? rawText : "";
+      if (key) {
+        pill.classList.toggle("active", state.brands.has(key));
+      }
+    });
   }
 
   function bindDrawerPills() {
@@ -1452,10 +1478,47 @@
       return;
     }
 
+    const externalBrandBtn = e.target.closest("[data-brand], [data-brand-key], .filter-pill, .ms-brand-pill");
+    if (externalBrandBtn && !externalBrandBtn.matches(".pill") && !isInsideFilterArea(externalBrandBtn)) {
+      const selectedBrand = (
+        externalBrandBtn.getAttribute("data-brand-key") ||
+        externalBrandBtn.getAttribute("data-brand") ||
+        externalBrandBtn.textContent ||
+        ""
+      )
+        .trim()
+        .toLowerCase();
+
+      if (selectedBrand && selectedBrand !== "all") {
+        e.preventDefault();
+        if (state.brands.has(selectedBrand)) {
+          state.brands.delete(selectedBrand);
+          if (Array.isArray(externalBrandBtn._prevBrands)) {
+            externalBrandBtn._prevBrands.forEach((b) => state.brands.add(b));
+          }
+        } else {
+          externalBrandBtn._prevBrands = Array.from(state.brands);
+          state.brands.clear();
+          state.brands.add(selectedBrand);
+        }
+        syncBrandPillActiveStates();
+        renderPhones();
+        return;
+      }
+    }
+
     const pill = e.target.closest(".pill");
     if (pill && !isInsideFilterArea(pill)) {
       e.preventDefault();
       const txt = (pill.textContent || "").toLowerCase();
+      const attrBrand = (
+        pill.getAttribute("data-brand-key") ||
+        pill.getAttribute("data-brand") ||
+        ""
+      )
+        .trim()
+        .toLowerCase();
+
       document.querySelectorAll("button.pill, a.pill").forEach((el) => {
         if (!isInsideFilterArea(el) && !el.hasAttribute("data-view-tab")) {
           el.classList.remove("active");
@@ -1467,10 +1530,21 @@
       state.keypadOnly = false;
       state.favoritesOnly = false;
 
-      if (txt.includes("saved") || txt.includes("favorite")) {
+      if (attrBrand && attrBrand !== "all" && KNOWN_BRANDS.has(attrBrand)) {
+        if (state.brands.size === 1 && state.brands.has(attrBrand)) {
+          state.brands.clear();
+        } else {
+          state.brands.clear();
+          state.brands.add(attrBrand);
+          pill.classList.add("active");
+        }
+        syncBrandPillActiveStates();
+      } else if (txt.includes("saved") || txt.includes("favorite")) {
         state.favoritesOnly = true;
         pill.classList.add("active");
       } else if (txt.includes("all")) {
+        state.brands.clear();
+        syncBrandPillActiveStates();
         pill.classList.add("active");
       } else if (txt.includes("20k") || txt.includes("20,000")) {
         state.quickMaxPrice = 20000;
@@ -1573,38 +1647,6 @@
     renderFallbackNewsWithPics();
     renderCompareBar();
     syncUtilityButtons();
-  });
-
-  document.addEventListener("click", function (e) {
-    const btn = e.target.closest("[data-brand], [data-brand-key], .filter-pill, .ms-brand-pill");
-    if (!btn || isInsideFilterArea(btn)) return;
-
-    const selectedBrand = (
-      btn.getAttribute("data-brand-key") ||
-      btn.getAttribute("data-brand") ||
-      btn.textContent ||
-      ""
-    ).trim().toLowerCase();
-
-    if (!selectedBrand || selectedBrand === "all") return;
-    if (state && state.brands instanceof Set) {
-      if (state.brands.has(selectedBrand)) {
-        state.brands.delete(selectedBrand);
-        if (Array.isArray(btn._prevBrands)) {
-          btn._prevBrands.forEach(function (b) {
-            state.brands.add(b);
-          });
-        }
-      } else {
-        btn._prevBrands = Array.from(state.brands);
-        state.brands.clear();
-        state.brands.add(selectedBrand);
-      }
-    }
-
-    if (typeof renderPhones === "function") {
-      renderPhones();
-    }
   });
 
   window.__msToggleFav = toggleFavoritePhone;
