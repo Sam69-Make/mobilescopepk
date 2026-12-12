@@ -242,29 +242,79 @@
   <script src="../js/phones-data.js"></script>
   <script>
     (function () {
+      const COMPARE_KEY = "mobilescope_compare_v1";
       const fallbackModels = [
-        { name: "Samsung Galaxy A15 (4G)", priceBracket: "30k - 50k PKR", pta: "PTA Approved / Box Pack", processor: "MediaTek Helio G99", storage: "6GB / 128GB", camera: "50MP Triple Camera", battery: "5000mAh (25W)" },
-        { name: "Infinix Hot 40i", priceBracket: "Under 30,000 PKR", pta: "PTA Approved / Box Pack", processor: "Unisoc T606", storage: "8GB / 128GB", camera: "50MP AI Dual Camera", battery: "5000mAh (18W)" },
-        { name: "Samsung Galaxy A08 6GB", priceBracket: "Rs. 78,999", pta: "PTA Approved", processor: "Octa-Core", storage: "6GB / 128GB", camera: "50MP Dual", battery: "5000mAh" },
-        { name: "Samsung Galaxy S26 FE", priceBracket: "Rs. 249,999", pta: "PTA Approved", processor: "Flagship Octa-Core", storage: "8GB / 256GB", camera: "50MP Triple", battery: "4700mAh+" }
+        { id: "galaxy-a15-4g", name: "Samsung Galaxy A15 (4G)", priceBracket: "30k - 50k PKR", pta: "PTA Approved / Box Pack", processor: "MediaTek Helio G99", storage: "6GB / 128GB", camera: "50MP Triple Camera", battery: "5000mAh (25W)" },
+        { id: "infinix-hot-40i", name: "Infinix Hot 40i", priceBracket: "Under 30,000 PKR", pta: "PTA Approved / Box Pack", processor: "Unisoc T606", storage: "8GB / 128GB", camera: "50MP AI Dual Camera", battery: "5000mAh (18W)" },
+        { id: "galaxy-a08-6gb", name: "Samsung Galaxy A08 6GB", priceBracket: "Rs. 78,999", pta: "PTA Approved", processor: "Octa-Core", storage: "6GB / 128GB", camera: "50MP Dual", battery: "5000mAh" },
+        { id: "galaxy-s26-fe", name: "Samsung Galaxy S26 FE", priceBracket: "Rs. 249,999", pta: "PTA Approved", processor: "Flagship Octa-Core", storage: "8GB / 256GB", camera: "50MP Triple", battery: "4700mAh+" }
       ];
 
-      const rawData = Array.isArray(window.PHONES_DATA) && window.PHONES_DATA.length ? window.PHONES_DATA : fallbackModels;
+      const rawData =
+        Array.isArray(window.MOBILESCOPE_PHONES) && window.MOBILESCOPE_PHONES.length
+          ? window.MOBILESCOPE_PHONES
+          : Array.isArray(window.PHONES_DATA) && window.PHONES_DATA.length
+          ? window.PHONES_DATA
+          : fallbackModels;
+
       const models = rawData.map(function (m, idx) {
         const fb = fallbackModels[idx % fallbackModels.length];
+        const specsObj = m.specs && typeof m.specs === "object" ? m.specs : {};
         return {
+          id: String(m.id || m.slug || m.name || idx),
           name: m.name || m.model || fb.name,
-          priceBracket: m.price || m.priceBracket || fb.priceBracket,
-          pta: m.pta || m.ptaStatus || fb.pta,
-          processor: m.processor || fb.processor,
-          storage: [m.ram, m.storage].filter(Boolean).join(" / ") || m.storage || fb.storage,
-          camera: m.camera || fb.camera,
-          battery: m.battery || fb.battery
+          priceBracket: m.priceLabel || m.price || m.priceBracket || fb.priceBracket,
+          pta: m.ptaStatus || m.pta || fb.pta,
+          processor: specsObj.chipset || m.chipsetText || m.processor || fb.processor,
+          storage: m.ramStorage || [m.ram, m.storage].filter(Boolean).join(" / ") || m.storage || fb.storage,
+          camera: specsObj.mainCamera || m.camera || fb.camera,
+          battery: specsObj.battery || m.battery || fb.battery
         };
       });
 
-      let slotCount = 2;
-      let selectedIndices = [0, 1, 2, 3];
+      function loadSavedCompareIds() {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(COMPARE_KEY) || "[]");
+          return Array.isArray(parsed) ? parsed.map(String) : [];
+        } catch (_e) {
+          return [];
+        }
+      }
+
+      function saveCompareIds(indices) {
+        try {
+          const ids = indices
+            .slice(0, slotCount)
+            .map(function (idx) { return models[idx % models.length].id; });
+          localStorage.setItem(COMPARE_KEY, JSON.stringify(ids.slice(0, 3)));
+        } catch (_e) {}
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      const queryModel = String(params.get("model") || "").trim().toLowerCase();
+      const savedIds = loadSavedCompareIds();
+
+      const initialIndices = [];
+      if (queryModel) {
+        const qIdx = models.findIndex(function (m) {
+          return m.id.toLowerCase() === queryModel || m.name.toLowerCase() === queryModel;
+        });
+        if (qIdx !== -1) initialIndices.push(qIdx);
+      }
+
+      savedIds.forEach(function (sid) {
+        const sIdx = models.findIndex(function (m) { return m.id === sid; });
+        if (sIdx !== -1 && initialIndices.indexOf(sIdx) === -1) {
+          initialIndices.push(sIdx);
+        }
+      });
+
+      for (let i = 0; initialIndices.length < 4 && i < models.length; i++) {
+        if (initialIndices.indexOf(i) === -1) initialIndices.push(i);
+      }
+
+      let slotCount = Math.min(4, Math.max(2, savedIds.length || 2));
+      let selectedIndices = initialIndices.slice(0, 4);
 
       const slotsGrid = document.getElementById("compareSlotsGrid");
       const headerRow = document.getElementById("compareHeaderRow");
@@ -300,6 +350,7 @@
 
           select.addEventListener("change", function () {
             selectedIndices[i] = parseInt(select.value, 10) || 0;
+            saveCompareIds(selectedIndices);
             renderTableOnly();
           });
 
@@ -312,6 +363,7 @@
           headerRow.appendChild(th);
         }
 
+        saveCompareIds(selectedIndices);
         renderTableOnly();
       }
 
