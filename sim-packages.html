@@ -3,10 +3,91 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pakistan SIM Packages &amp; Essential USSD Codes — MobileScopePk</title>
-  <meta name="description" content="Quick reference for Jazz, Zong, Ufone, and Telenor internet and call bundle tiers, balance check, remaining MBs, balance save codes, and SIM number codes in Pakistan." />
+  <title>All Network SIM Packages &amp; USSD Codes Pakistan — Jazz, Zong, Ufone, Telenor | MobileScopePk</title>
+  <meta name="description" content="Complete Pakistan SIM packages & verified USSD codes for Jazz, Zong, Ufone & Telenor. Check hourly (1-2 hr), daily, weekly, 15-day, monthly, 3-month, 6-month & yearly call, SMS, data & all-in-one bundles on MobileScopePk." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="MobileScopePk" />
+  <meta property="og:title" content="All Network SIM Packages & USSD Codes Pakistan — Jazz, Zong, Ufone, Telenor | MobileScopePk" />
+  <meta property="og:description" content="Find Jazz, Zong, Ufone & Telenor all-in-one, call, SMS & internet bundles across hourly, daily, weekly, 15-day, monthly & yearly validity plus balance check, MB check & balance save USSD codes." />
+  <link rel="canonical" href="sim-packages.html" />
   <link rel="stylesheet" href="css/tokens.css" />
   <link rel="stylesheet" href="css/base.css" />
+
+  <script type="application/ld+json" id="msSimSeoJsonLd">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "sim-packages.html#webpage",
+          "url": "sim-packages.html",
+          "name": "All Network SIM Packages & USSD Codes Pakistan — Jazz, Zong, Ufone, Telenor",
+          "description": "Searchable directory of Jazz, Zong, Ufone, and Telenor call, SMS, data, and all-in-one packages across hourly, daily, weekly, 15-day, monthly, 3-month, 6-month, and yearly durations with verified USSD codes.",
+          "isPartOf": {
+            "@type": "WebSite",
+            "name": "MobileScopePk"
+          },
+          "inLanguage": "en"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "./"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "SIM Packages & USSD Codes",
+              "item": "sim-packages.html"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "What are the main balance check USSD codes for Jazz, Zong, Ufone, and Telenor?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The standard balance check codes in Pakistan are *111# for Jazz, *222# for Zong, *124# for Ufone, and *444# for Telenor."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How do I check remaining internet MBs on Jazz, Zong, Ufone, and Telenor?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Dial *114*1*2# on Jazz, *102# on Zong, *706# on Ufone, and *999# on Telenor, or view real-time usage inside each operator's official app."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What are the balance save / data lock codes for Pakistani SIM networks?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Balance saver codes include *275# for Jazz, *4004# for Zong, *6611# or *666# for Ufone, and *342# or *7799# for Telenor to help prevent out-of-bundle data deductions."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How do I check how many SIMs are registered on my CNIC in Pakistan?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Send your 13-digit CNIC number (without dashes) via SMS to 668 or check the official PTA CNIC SIM Information System portal."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  </script>
+
   <style>
     :root {
       --ms-navy: #0c1d37;
@@ -74,51 +155,84 @@
       color: #e2e8f0;
     }
 
-    .ms-network-filter-bar {
+    .ms-controls-panel {
       margin-top: 16px;
+      background: #ffffff;
+      border: 1px solid var(--ms-border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: grid;
+      gap: 12px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+
+    .ms-filter-row {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
+      align-items: center;
     }
 
-    .ms-net-btn {
-      padding: 7px 14px;
+    .ms-filter-label {
+      font-size: 12px;
+      font-weight: 800;
+      color: #475569;
+      min-width: 78px;
+    }
+
+    .ms-net-btn,
+    .ms-dur-btn {
+      padding: 6px 13px;
       border-radius: 999px;
       border: 1px solid #cbd5e1;
-      background: #ffffff;
+      background: #f8fafc;
       color: var(--ms-navy);
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
     }
 
-    .ms-net-btn.active {
+    .ms-net-btn.active,
+    .ms-dur-btn.active {
       background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
       color: #ffffff;
       border-color: transparent;
     }
 
+    .ms-pkg-search {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      font-size: 13.5px;
+      color: var(--ms-navy);
+    }
+
     .ms-sim-grid {
       margin-top: 18px;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+      gap: 14px;
     }
 
     .ms-sim-card {
       background: #ffffff;
       border: 1px solid var(--ms-border);
       border-radius: 16px;
-      padding: 18px;
+      padding: 16px 18px;
       box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
+    }
+
+    .ms-sim-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
     }
 
     .ms-sim-badge {
-      display: inline-block;
-      width: fit-content;
       font-size: 11px;
       font-weight: 800;
       padding: 3px 9px;
@@ -128,22 +242,37 @@
       border: 1px solid #bfdbfe;
     }
 
+    .ms-sim-badge-dur {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #ecfdf5;
+      color: #047857;
+      border: 1px solid #a7f3d0;
+    }
+
     .ms-sim-card h2 {
       margin: 0;
-      font-size: 17px;
+      font-size: 16.5px;
       font-weight: 800;
       color: var(--ms-navy);
     }
 
-    .ms-sim-card ul {
+    .ms-sim-card p {
       margin: 0;
-      padding-left: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      font-size: 13.5px;
-      line-height: 1.55;
+      font-size: 13px;
+      line-height: 1.5;
       color: #334155;
+    }
+
+    .ms-sim-code-line {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid #f1f5f9;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #0f172a;
     }
 
     .ms-ussd-box {
@@ -166,7 +295,7 @@
     .ms-ussd-table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 560px;
+      min-width: 680px;
     }
 
     .ms-ussd-table th,
@@ -174,13 +303,47 @@
       padding: 10px 12px;
       border-bottom: 1px solid #e2e8f0;
       text-align: left;
-      font-size: 13.5px;
+      font-size: 13px;
     }
 
     .ms-ussd-table th {
       background: #f8fafc;
       font-weight: 800;
       color: var(--ms-navy);
+    }
+
+    .ms-seo-guide-box {
+      margin-top: 20px;
+      background: #ffffff;
+      border: 1px solid var(--ms-border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+    }
+
+    .ms-seo-guide-box h2 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ms-navy);
+    }
+
+    .ms-seo-guide-box p {
+      margin: 0 0 10px;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: #334155;
+    }
+
+    .ms-disclaimer-note {
+      margin-top: 16px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #78350f;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      line-height: 1.5;
     }
 
     @media (max-width: 900px) {
@@ -262,104 +425,100 @@
 
   <main class="container page-content">
     <section class="ms-sim-hero">
-      <h1>Pakistan SIM Packages &amp; Essential USSD Codes</h1>
-      <p>Quick reference for Jazz, Zong, Ufone, and Telenor internet and call bundle tiers, balance check codes, remaining MBs, and SIM number codes.</p>
+      <h1>Pakistan SIM Packages &amp; USSD Codes — Jazz, Zong, Ufone &amp; Telenor</h1>
+      <p>Complete searchable guide for All-in-One, Call, SMS, and Internet Data bundles across Hourly (1–2 Hr), Daily, Weekly, 15-Day, Monthly, 3-Month, 6-Month, and Yearly validity with verified USSD codes.</p>
     </section>
 
-    <div class="ms-network-filter-bar" role="group" aria-label="Filter by Mobile Network">
-      <button type="button" class="ms-net-btn active" data-net="all">All Networks</button>
-      <button type="button" class="ms-net-btn" data-net="jazz">Jazz</button>
-      <button type="button" class="ms-net-btn" data-net="zong">Zong</button>
-      <button type="button" class="ms-net-btn" data-net="ufone">Ufone</button>
-      <button type="button" class="ms-net-btn" data-net="telenor">Telenor</button>
-    </div>
+    <section class="ms-controls-panel" aria-label="Filter SIM Packages">
+      <div class="ms-filter-row" role="group" aria-label="Filter by Network">
+        <span class="ms-filter-label">Network:</span>
+        <button type="button" class="ms-net-btn active" data-net="all">All Networks</button>
+        <button type="button" class="ms-net-btn" data-net="jazz">Jazz</button>
+        <button type="button" class="ms-net-btn" data-net="zong">Zong</button>
+        <button type="button" class="ms-net-btn" data-net="ufone">Ufone</button>
+        <button type="button" class="ms-net-btn" data-net="telenor">Telenor</button>
+      </div>
 
-    <section class="ms-sim-grid" id="simBundleGrid" aria-label="Network Bundle Tiers">
-      <article class="ms-sim-card" data-net="jazz">
-        <span class="ms-sim-badge">Jazz 4G</span>
-        <h2>Jazz Weekly &amp; Monthly Bundles</h2>
-        <ul>
-          <li><strong>Weekly Super Plus / Hybrid:</strong> Balanced data + on-net/off-net minutes for weekly usage.</li>
-          <li><strong>Monthly Supreme / Super Duper:</strong> High-volume 4G data + minutes for 30 days.</li>
-          <li><strong>Official App:</strong> Confirm regional offers and taxes in SIMOSA.</li>
-        </ul>
-      </article>
+      <div class="ms-filter-row" role="group" aria-label="Filter by Validity Duration">
+        <span class="ms-filter-label">Duration:</span>
+        <button type="button" class="ms-dur-btn active" data-dur="all">All Durations</button>
+        <button type="button" class="ms-dur-btn" data-dur="hourly">1–2 Hr / Hourly</button>
+        <button type="button" class="ms-dur-btn" data-dur="daily">Daily</button>
+        <button type="button" class="ms-dur-btn" data-dur="weekly">Weekly</button>
+        <button type="button" class="ms-dur-btn" data-dur="15days">15 Days</button>
+        <button type="button" class="ms-dur-btn" data-dur="monthly">Monthly</button>
+        <button type="button" class="ms-dur-btn" data-dur="longterm">3M / 6M / Yearly</button>
+      </div>
 
-      <article class="ms-sim-card" data-net="zong">
-        <span class="ms-sim-badge">Zong 4G</span>
-        <h2>Zong Data &amp; All-in-One Bundles</h2>
-        <ul>
-          <li><strong>Weekly Pro / Super Weekly:</strong> Popular data bundles for browsing and streaming.</li>
-          <li><strong>Monthly Pro Max:</strong> Large monthly data quota with Zong and off-net minutes.</li>
-          <li><strong>Official App:</strong> Check current bundle prices in My Zong App.</li>
-        </ul>
-      </article>
-
-      <article class="ms-sim-card" data-net="ufone">
-        <span class="ms-sim-badge">Ufone 4G</span>
-        <h2>Ufone Super Card &amp; Weekly Offers</h2>
-        <ul>
-          <li><strong>Super Card Family:</strong> All-in-one 30-day bundle options with data and minutes.</li>
-          <li><strong>Weekly Internet / Sab Se Bari Offer:</strong> Affordable weekly data and call options.</li>
-          <li><strong>Official App:</strong> Manage active bundles in UPaisa / Ufone app.</li>
-        </ul>
-      </article>
-
-      <article class="ms-sim-card" data-net="telenor">
-        <span class="ms-sim-badge">Telenor 4G</span>
-        <h2>Telenor EasyCard &amp; Weekly Data</h2>
-        <ul>
-          <li><strong>EasyCard Monthly Series:</strong> All-in-one minutes, SMS, and 4G data for 30 days.</li>
-          <li><strong>Weekly Ultra / Mega Data:</strong> Budget-friendly 7-day internet bundles.</li>
-          <li><strong>Official App:</strong> Confirm live rates inside My Telenor App.</li>
-        </ul>
-      </article>
+      <input type="search" id="pkgSearchInput" class="ms-pkg-search" placeholder="Search by network, type (All-in-One, Call, SMS, Data), duration, or USSD code..." aria-label="Search packages and USSD codes" />
     </section>
 
-    <section class="ms-ussd-box" aria-label="Essential USSD Codes Table">
-      <h2>Essential USSD Codes Reference</h2>
+    <section class="ms-sim-grid" id="simBundleGrid" aria-label="Network Bundle Tiers"></section>
+
+    <section class="ms-ussd-box" aria-label="Essential USSD Codes Reference">
+      <h2>Verified Essential USSD Codes (All Pakistani Networks)</h2>
       <table class="ms-ussd-table">
         <thead>
           <tr>
             <th>Network</th>
-            <th>Check Balance</th>
-            <th>Remaining MBs</th>
+            <th>Balance Check</th>
+            <th>Remaining MBs / Data</th>
+            <th>Remaining Minutes</th>
             <th>Balance Save / Lock</th>
-            <th>Check SIM Number</th>
+            <th>Own SIM Number</th>
+            <th>Packages Menu</th>
           </tr>
         </thead>
         <tbody id="ussdTableBody">
           <tr data-net="jazz">
             <td><strong>Jazz</strong></td>
             <td><code>*111#</code></td>
-            <td><code>*114*1*2#</code></td>
+            <td><code>*114*1*2#</code> / <code>*101*2#</code></td>
+            <td><code>*110#</code></td>
             <td><code>*275#</code></td>
             <td><code>*99#</code></td>
+            <td><code>*443#</code> / <code>*117#</code></td>
           </tr>
           <tr data-net="zong">
             <td><strong>Zong</strong></td>
             <td><code>*222#</code></td>
-            <td><code>*102#</code></td>
+            <td><code>*102#</code> / <code>*102*3#</code></td>
+            <td><code>*102*2#</code></td>
             <td><code>*4004#</code></td>
             <td><code>*8#</code></td>
+            <td><code>*6464#</code></td>
           </tr>
           <tr data-net="ufone">
             <td><strong>Ufone</strong></td>
             <td><code>*124#</code></td>
             <td><code>*706#</code></td>
-            <td><code>*567#</code></td>
-            <td><code>*780*3#</code></td>
+            <td><code>*707#</code></td>
+            <td><code>*6611#</code> / <code>*666#</code></td>
+            <td><code>*888#</code> / <code>*780*3#</code></td>
+            <td><code>*3#</code> / <code>*7777#</code></td>
           </tr>
           <tr data-net="telenor">
             <td><strong>Telenor</strong></td>
             <td><code>*444#</code></td>
             <td><code>*999#</code></td>
-            <td><code>*777#</code></td>
-            <td><code>*7421#</code></td>
+            <td><code>*222#</code></td>
+            <td><code>*342#</code> / <code>*7799#</code></td>
+            <td><code>*888#</code> / <code>*7421#</code></td>
+            <td><code>*345#</code></td>
           </tr>
         </tbody>
       </table>
     </section>
+
+    <section class="ms-seo-guide-box" aria-label="SIM Packages and USSD Guide Pakistan">
+      <h2>How to Choose &amp; Verify SIM Bundles &amp; USSD Codes in Pakistan</h2>
+      <p>Before subscribing to any Jazz, Zong, Ufone, or Telenor hourly, daily, weekly, 15-day, monthly, 3-month, 6-month, or yearly offer, activate your network's balance saver code (<code>*275#</code> for Jazz, <code>*4004#</code> for Zong, <code>*6611#</code> for Ufone, and <code>*342#</code> for Telenor) so your main balance stays safe after MBs expire.</p>
+      <p>Also check <a href="pta-imei.html">PTA &amp; DIRBS IMEI Verification</a>, <a href="troubleshooting.html">4G APN &amp; Internet Speed Fixes</a>, and <a href="./">Latest Mobile Phone Prices in Pakistan</a> on MobileScopePk.</p>
+    </section>
+
+    <div class="ms-disclaimer-note">
+      <strong>Note on Bundle Codes &amp; Taxes:</strong> Core utility USSD codes (*111#, *222#, *124#, *444#, *102#, *999#, *706#, *6464#, *443#, *345#, *3#) are standard operator references, while promotional bundle prices, government taxes, and specific 1-hour/2-hour/15-day/3-month/6-month/yearly offers update periodically—always confirm live rates in your operator's official app or USSD menu before subscribing.
+    </div>
   </main>
 
   <footer class="site-footer" id="footerSection">
@@ -378,28 +537,155 @@
 
   <script>
     (function () {
-      const buttons = document.querySelectorAll(".ms-net-btn");
-      const cards = document.querySelectorAll("#simBundleGrid .ms-sim-card");
-      const rows = document.querySelectorAll("#ussdTableBody tr");
+      const PACKAGES = [
+        // JAZZ
+        { net: "jazz", netLabel: "Jazz 4G", dur: "hourly", durLabel: "1–2 Hr / Hourly", type: "Data Bundle", title: "Jazz Hourly / Short-Burst Internet", desc: "Short-duration mobile data options for quick browsing or downloads; check active hourly slots in SIMOSA / Jazz World or *117#.", code: "*117# / SIMOSA App" },
+        { net: "jazz", netLabel: "Jazz 4G", dur: "daily", durLabel: "Daily", type: "All-in-One / Data / Call", title: "Jazz Daily Data, Call & SMS Offers", desc: "24-hour internet MBs, on-net/off-net minutes, and SMS bundles available via master menu.", code: "*443# / *117*4#" },
+        { net: "jazz", netLabel: "Jazz 4G", dur: "weekly", durLabel: "Weekly", type: "All-in-One / Data", title: "Jazz Weekly Super Plus / Super Max / Freedom", desc: "7-day high-data and call/SMS tiers including Weekly Super Plus (*505#), Super Max (*506#), and Freedom (*737#).", code: "*505# / *506# / *737#" },
+        { net: "jazz", netLabel: "Jazz 4G", dur: "15days", durLabel: "15 Days", type: "All-in-One / Data", title: "Jazz 15-Day / Mid-Term Bundles", desc: "Two-week data and voice/SMS offers listed under Jazz active/available offers menus.", code: "*443# / *321#" },
+        { net: "jazz", netLabel: "Jazz 4G", dur: "monthly", durLabel: "Monthly", type: "All-in-One / Data / Social", title: "Jazz Monthly Freedom / X Plus / Social Bundles", desc: "30-day data and call/SMS plans including Monthly Freedom (*733#), X Plus (*872#), and social tiers (*620#).", code: "*733# / *872# / *620#" },
+        { net: "jazz", netLabel: "Jazz 4G", dur: "longterm", durLabel: "3M / 6M / Yearly", type: "All-in-One / Data", title: "Jazz 3-Month, 6-Month & Yearly Plans", desc: "Extended validity multi-month data/call packs and SIM retention/long-term options via SIMOSA App & *443#.", code: "*443# / SIMOSA App" },
 
-      buttons.forEach(function (btn) {
+        // ZONG
+        { net: "zong", netLabel: "Zong 4G", dur: "hourly", durLabel: "1–2 Hr / Hourly", type: "Data Bundle", title: "Zong Hourly / Short-Window Data", desc: "Short-term internet packs for instant high-speed browsing; view live offers in *6464# or My Zong App.", code: "*6464# / My Zong App" },
+        { net: "zong", netLabel: "Zong 4G", dur: "daily", durLabel: "Daily", type: "Call / SMS / Data", title: "Zong Daily Call, SMS & Data Bundles", desc: "24-hour data, Zong/other minutes, and SMS packages accessible through Zong's main bundle menu.", code: "*6464#" },
+        { net: "zong", netLabel: "Zong 4G", dur: "weekly", durLabel: "Weekly", type: "All-in-One / Data", title: "Zong Weekly Pro / Pro Plus / Digital Max", desc: "7-day data and call/SMS bundles including Weekly Pro (*7940#) and Weekly Pro Plus (*7373#).", code: "*7940# / *7373# / *6464#" },
+        { net: "zong", netLabel: "Zong 4G", dur: "15days", durLabel: "15 Days", type: "All-in-One / Data", title: "Zong 15-Day Bundles", desc: "15-day internet and combo bundles available on select numbers via *6464# and My Zong App.", code: "*6464# / My Zong App" },
+        { net: "zong", netLabel: "Zong 4G", dur: "monthly", durLabel: "Monthly", type: "All-in-One / Data / Gaming", title: "Zong Monthly Super Card / Supreme / Pro Max", desc: "30-day all-in-one, social/gaming, and heavy data plans managed through *6464# and My Zong App.", code: "*6464# / My Zong App" },
+        { net: "zong", netLabel: "Zong 4G", dur: "longterm", durLabel: "3M / 6M / Yearly", type: "All-in-One / Data", title: "Zong 3-Month, 6-Month & Yearly Bundles", desc: "Long-validity data and combo bundles—confirm eligible multi-month offers in My Zong App.", code: "My Zong App / *6464#" },
+
+        // UFONE
+        { net: "ufone", netLabel: "Ufone 4G", dur: "hourly", durLabel: "1–2 Hr / Hourly", type: "Data Bundle", title: "Ufone Hourly / Short-Validity Internet", desc: "Short-window data options checkable via Ufone internet menu (*3#) and My Ufone app.", code: "*3# / My Ufone App" },
+        { net: "ufone", netLabel: "Ufone 4G", dur: "daily", durLabel: "Daily", type: "Call / SMS / Data", title: "Ufone Daily Call, SMS & Data Offers", desc: "24-hour Ufone/PTCL minutes, SMS, and data bundles via *3# or *7777#.", code: "*3# / *7777#" },
+        { net: "ufone", netLabel: "Ufone 4G", dur: "weekly", durLabel: "Weekly", type: "All-in-One / Data", title: "Ufone Weekly Power / Super Internet Offers", desc: "7-day internet and combo bundles including Super Internet (*220#), Weekly Power Max (*7777*5#), and Power Prime (*7777#).", code: "*220# / *7777*5# / *7777#" },
+        { net: "ufone", netLabel: "Ufone 4G", dur: "15days", durLabel: "15 Days", type: "All-in-One / Data", title: "Ufone 15-Day / Fortnightly Offers", desc: "Two-week call/SMS/data options listed in *3# and My Ufone selfcare app.", code: "*3# / My Ufone App" },
+        { net: "ufone", netLabel: "Ufone 4G", dur: "monthly", durLabel: "Monthly", type: "All-in-One / Social", title: "Ufone Super Card & Monthly Offers", desc: "30-day Super Card tiers and monthly social/data bundles including *629#, *9111#, *900#, and *9080#.", code: "*629# / *9111# / *900#" },
+        { net: "ufone", netLabel: "Ufone 4G", dur: "longterm", durLabel: "3M / 6M / Yearly", type: "All-in-One / Data", title: "Ufone 3-Month, 6-Month & Yearly Plans", desc: "Extended validity bundles and SIM maintenance options via My Ufone App and *3#.", code: "*3# / My Ufone App" },
+
+        // TELENOR
+        { net: "telenor", netLabel: "Telenor 4G", dur: "hourly", durLabel: "1–2 Hr / Hourly", type: "Data Bundle", title: "Telenor Hourly / Short-Term Data", desc: "Short-duration internet offers available in *345# and My Telenor App.", code: "*345# / My Telenor App" },
+        { net: "telenor", netLabel: "Telenor 4G", dur: "daily", durLabel: "Daily", type: "Call / SMS / Data", title: "Telenor Daily Call, SMS & Data Bundles", desc: "24-hour call minutes, SMS, and data packs through *345#.", code: "*345#" },
+        { net: "telenor", netLabel: "Telenor 4G", dur: "weekly", durLabel: "Weekly", type: "All-in-One / Data", title: "Telenor Weekly EasyCard / AIO / Prime", desc: "7-day call, SMS, and data bundles including Weekly EasyCard Max (*345*106#) and *345# menu options.", code: "*345*106# / *345#" },
+        { net: "telenor", netLabel: "Telenor 4G", dur: "15days", durLabel: "15 Days", type: "All-in-One / Data", title: "Telenor 15-Day Bundles", desc: "15-day internet and call/SMS options checkable in My Telenor App and *345#.", code: "*345# / My Telenor App" },
+        { net: "telenor", netLabel: "Telenor 4G", dur: "monthly", durLabel: "Monthly", type: "All-in-One / Data", title: "Telenor EasyCard Monthly & Monthly Data", desc: "30-day all-in-one minutes, SMS, and 4G data packages via *345# and My Telenor App.", code: "*345# / My Telenor App" },
+        { net: "telenor", netLabel: "Telenor 4G", dur: "longterm", durLabel: "3M / 6M / Yearly", type: "All-in-One / Data", title: "Telenor 3-Month, 6-Month & Yearly Plans", desc: "Multi-month validity and extended bundle options inside My Telenor App and *345#.", code: "My Telenor App / *345#" }
+      ];
+
+      let activeNet = "all";
+      let activeDur = "all";
+      let searchQuery = "";
+
+      const gridEl = document.getElementById("simBundleGrid");
+      const searchInput = document.getElementById("pkgSearchInput");
+      const netButtons = document.querySelectorAll(".ms-net-btn");
+      const durButtons = document.querySelectorAll(".ms-dur-btn");
+      const ussdRows = document.querySelectorAll("#ussdTableBody tr");
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function updateDynamicSeo() {
+        const netNames = {
+          all: "Jazz, Zong, Ufone & Telenor",
+          jazz: "Jazz",
+          zong: "Zong",
+          ufone: "Ufone",
+          telenor: "Telenor"
+        };
+        const durNames = {
+          all: "All-in-One, Call, SMS & Internet",
+          hourly: "Hourly (1–2 Hr) Internet",
+          daily: "Daily",
+          weekly: "Weekly",
+          "15days": "15-Day",
+          monthly: "Monthly",
+          longterm: "3-Month, 6-Month & Yearly"
+        };
+        const nLabel = netNames[activeNet] || "All Networks";
+        const dLabel = durNames[activeDur] || "All";
+        document.title = nLabel + " " + dLabel + " Packages & USSD Codes Pakistan — MobileScopePk";
+        const metaDesc = document.querySelector('meta[name="description"]');
+        if (metaDesc) {
+          metaDesc.setAttribute(
+            "content",
+            "Check " + nLabel + " " + dLabel + " SIM packages, balance check, remaining MBs, and balance save USSD codes in Pakistan on MobileScopePk."
+          );
+        }
+      }
+
+      function renderPackages() {
+        updateDynamicSeo();
+        const q = searchQuery.trim().toLowerCase();
+        const filtered = PACKAGES.filter(function (p) {
+          if (activeNet !== "all" && p.net !== activeNet) return false;
+          if (activeDur !== "all" && p.dur !== activeDur) return false;
+          if (!q) return true;
+          const hay = (p.netLabel + " " + p.durLabel + " " + p.type + " " + p.title + " " + p.desc + " " + p.code).toLowerCase();
+          return hay.indexOf(q) !== -1;
+        });
+
+        if (filtered.length === 0) {
+          gridEl.innerHTML =
+            '<article class="ms-sim-card"><h2>No matching bundle tier</h2><p>Try selecting "All Networks" or "All Durations", or clear your search term.</p></article>';
+          return;
+        }
+
+        gridEl.innerHTML = filtered
+          .map(function (p) {
+            return (
+              '<article class="ms-sim-card">' +
+              '<div class="ms-sim-badges">' +
+              '<span class="ms-sim-badge">' + escapeHtml(p.netLabel) + "</span>" +
+              '<span class="ms-sim-badge-dur">' + escapeHtml(p.durLabel) + "</span>" +
+              '<span class="ms-sim-badge">' + escapeHtml(p.type) + "</span>" +
+              "</div>" +
+              "<h2>" + escapeHtml(p.title) + "</h2>" +
+              "<p>" + escapeHtml(p.desc) + "</p>" +
+              '<div class="ms-sim-code-line">Code / Menu: <code>' + escapeHtml(p.code) + "</code></div>" +
+              "</article>"
+            );
+          })
+          .join("");
+      }
+
+      function syncUssdTable() {
+        ussdRows.forEach(function (row) {
+          const match = activeNet === "all" || row.getAttribute("data-net") === activeNet;
+          row.style.display = match ? "" : "none";
+        });
+      }
+
+      netButtons.forEach(function (btn) {
         btn.addEventListener("click", function () {
-          const net = btn.getAttribute("data-net") || "all";
-          buttons.forEach(function (b) {
-            b.classList.toggle("active", b === btn);
-          });
-
-          cards.forEach(function (card) {
-            const match = net === "all" || card.getAttribute("data-net") === net;
-            card.style.display = match ? "" : "none";
-          });
-
-          rows.forEach(function (row) {
-            const match = net === "all" || row.getAttribute("data-net") === net;
-            row.style.display = match ? "" : "none";
-          });
+          activeNet = btn.getAttribute("data-net") || "all";
+          netButtons.forEach(function (b) { b.classList.toggle("active", b === btn); });
+          syncUssdTable();
+          renderPackages();
         });
       });
+
+      durButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          activeDur = btn.getAttribute("data-dur") || "all";
+          durButtons.forEach(function (b) { b.classList.toggle("active", b === btn); });
+          renderPackages();
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener("input", function (e) {
+          searchQuery = e.target.value || "";
+          renderPackages();
+        });
+      }
+
+      renderPackages();
+      syncUssdTable();
     })();
   </script>
 </body>
