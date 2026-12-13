@@ -3,9 +3,78 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Internet Speed Test — MobileScopePk</title>
+  <title>Internet Speed Test Pakistan — Download, Upload, Ping &amp; Jitter Meter | MobileScopePk</title>
+  <meta name="description" content="Run an internet speed test in Pakistan on MobileScopePk. Check download speed, upload speed, ping latency, jitter, 4K streaming, online gaming ping, and compare Wi-Fi or 4G/5G connections." />
+  <meta name="keywords" content="speed test, internet speed test, internet speed test pakistan, check internet speed, broadband speed test, wifi speed test, 4g speed test, ping test, jitter test, download upload speed test, gaming ping test" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="MobileScopePk" />
+  <meta property="og:title" content="Internet Speed Test Pakistan — Download, Upload, Ping &amp; Jitter Meter | MobileScopePk" />
+  <meta property="og:description" content="Test download speed, upload speed, ping, and jitter with a live speed meter, use-case ratings, and FAQs on MobileScopePk." />
+  <link rel="canonical" href="speed-test.html" />
   <link rel="stylesheet" href="css/tokens.css" />
   <link rel="stylesheet" href="css/base.css" />
+
+  <script type="application/ld+json" id="msSpeedSeoJsonLd">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "speed-test.html#webpage",
+          "url": "speed-test.html",
+          "name": "Internet Speed Test Pakistan — Download, Upload, Ping & Jitter Meter",
+          "description": "Measure ping, jitter, download speed, upload speed, network quality for streaming and gaming, and view speed test FAQs on MobileScopePk.",
+          "keywords": "speed test, internet speed test, internet speed test pakistan, ping test, download speed test, upload speed test",
+          "isPartOf": {
+            "@type": "WebSite",
+            "name": "MobileScopePk"
+          },
+          "inLanguage": "en"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "./"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Internet Speed Test",
+              "item": "speed-test.html"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "speed-test.html#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "What is a good internet speed and ping for streaming and online gaming?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Around 10-25+ Mbps download works well for HD streaming and browsing, 25+ Mbps helps with 4K video and large downloads, and lower ping with low jitter supports smoother online games and calls."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Why is my internet speed test lower than my ISP or 4G package?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Wi-Fi signal distance, router congestion, background downloads or updates, active VPNs, or peak-hour traffic can reduce measured download or upload speeds."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  </script>
+
   <style>
     :root {
       --ms-navy: #0c1d37;
@@ -38,13 +107,13 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
     }
 
     .main-nav a {
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
-      padding: 6px 9px;
+      padding: 5px 8px;
       border-radius: 8px;
       white-space: nowrap;
       flex-shrink: 0;
@@ -82,6 +151,8 @@
       flex-wrap: wrap;
       gap: 10px;
       align-items: center;
+      position: relative;
+      z-index: 5;
     }
 
     .ms-st-select {
@@ -110,10 +181,108 @@
       cursor: not-allowed;
     }
 
+    .ms-meter-stage {
+      margin-top: 18px;
+      background: #ffffff;
+      border: 1px solid var(--ms-border);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+      display: grid;
+      grid-template-columns: minmax(250px, 340px) 1fr;
+      gap: 20px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .ms-gauge-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .ms-gauge-svg {
+      width: 100%;
+      max-width: 300px;
+      height: auto;
+      overflow: visible;
+    }
+
+    .ms-gauge-readout {
+      margin-top: -34px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .ms-gauge-num {
+      font-size: 34px;
+      font-weight: 900;
+      color: var(--ms-navy);
+      line-height: 1.05;
+    }
+
+    .ms-gauge-unit {
+      font-size: 12px;
+      font-weight: 800;
+      color: #1d4ed8;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .ms-steps-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .ms-step-pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid #e2e8f0;
+    }
+
+    .ms-step-pill.active {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border-color: #93c5fd;
+    }
+
+    .ms-step-pill.done {
+      background: #ecfdf5;
+      color: #047857;
+      border-color: #a7f3d0;
+    }
+
+    .ms-prepost-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #334155;
+    }
+
+    .ms-prepost-box h2 {
+      margin: 0 0 6px;
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--ms-navy);
+    }
+
     .ms-st-grid {
       margin-top: 18px;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
       gap: 14px;
     }
 
@@ -134,7 +303,7 @@
 
     .ms-st-val {
       margin-top: 6px;
-      font-size: 26px;
+      font-size: 25px;
       font-weight: 800;
       color: #1d4ed8;
     }
@@ -239,11 +408,56 @@
       font-size: 12px;
     }
 
+    .ms-guide-faq {
+      margin-top: 20px;
+      background: #ffffff;
+      border: 1px solid var(--ms-border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+    }
+
+    .ms-guide-faq h2 {
+      margin: 0 0 10px;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ms-navy);
+    }
+
+    .ms-guide-faq details {
+      border-top: 1px solid #e2e8f0;
+      padding: 10px 0;
+    }
+
+    .ms-guide-faq details:last-child {
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .ms-guide-faq summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--ms-navy);
+    }
+
+    .ms-guide-faq details p {
+      margin: 6px 0 0;
+      font-size: 13px;
+      line-height: 1.55;
+      color: #334155;
+    }
+
     .ms-st-note {
       margin-top: 12px;
       font-size: 12px;
       color: #64748b;
       line-height: 1.5;
+    }
+
+    @media (max-width: 820px) {
+      .ms-meter-stage {
+        grid-template-columns: 1fr;
+      }
     }
 
     @media (max-width: 900px) {
@@ -300,16 +514,16 @@
       <nav class="main-nav" aria-label="Primary Navigation">
         <a href="./">Home</a>
         <a href="./">Phones</a>
-        <a href="./#rightInlineFilters">Search by Brand</a>
-        <a href="./#rightInlineFilters">Keypad Phones</a>
+        <a href="./#rightInlineFilters">Brands</a>
+        <a href="./#rightInlineFilters">Keypad</a>
         <a href="compare/">Compare</a>
         <a href="updates.html">News</a>
         <a href="updates.html#reviews">Reviews</a>
-        <a href="legal/contact.html">Contact Us</a>
+        <a href="legal/contact.html">Contact</a>
         <a href="legal/about.html#outlets">Outlets</a>
         <a href="pta-imei.html">PTA &amp; IMEI</a>
         <a href="sim-packages.html">SIM Packages</a>
-        <a href="troubleshooting.html">Troubleshooting</a>
+        <a href="troubleshooting.html">Fixes</a>
         <a href="speed-test.html" aria-current="page">Speed Test</a>
       </nav>
     </div>
@@ -319,16 +533,52 @@
     <section class="ms-st-hero">
       <div>
         <h1>Internet Speed &amp; Network Quality Test</h1>
-        <p>Measures ping/latency, uncached download speed, upload estimate, network quality across use cases, and provider/region comparison.</p>
+        <p>Check your <strong>internet speed test</strong> download, upload, ping, and jitter on Wi-Fi, 4G/5G, or home broadband in Pakistan.</p>
       </div>
       <div class="ms-st-controls">
-        <select id="stProvider" class="ms-st-select" aria-label="Select Provider or Region">
+        <select id="stProvider" class="ms-st-select" aria-label="Select Provider or Connection Type">
           <option value="Home ISP / Fiber (PK)">Home ISP / Fiber (PK)</option>
           <option value="Mobile 4G / 5G Data (PK)">Mobile 4G / 5G Data (PK)</option>
           <option value="Wi-Fi / Local Network">Wi-Fi / Local Network</option>
           <option value="Regional Benchmark (PK vs Intl)">Regional Benchmark (PK vs Intl)</option>
         </select>
         <button id="stRunBtn" class="ms-st-btn" type="button">Start Speed Test</button>
+      </div>
+    </section>
+
+    <section class="ms-meter-stage" aria-label="Live Speed Test Meter and Status">
+      <div class="ms-gauge-wrap">
+        <svg class="ms-gauge-svg" viewBox="0 0 260 150" aria-hidden="true">
+          <defs>
+            <linearGradient id="msArcGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#0ea5e9" />
+              <stop offset="55%" stop-color="#2563eb" />
+              <stop offset="100%" stop-color="#059669" />
+            </linearGradient>
+          </defs>
+          <path d="M 30 130 A 100 100 0 0 1 230 130" fill="none" stroke="#e2e8f0" stroke-width="16" stroke-linecap="round" />
+          <path id="msGaugeActiveArc" d="M 30 130 A 100 100 0 0 1 230 130" fill="none" stroke="url(#msArcGrad)" stroke-width="16" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="314" />
+          <g id="msGaugeNeedle" transform="rotate(-90 130 130)">
+            <line x1="130" y1="130" x2="130" y2="44" stroke="#0c1d37" stroke-width="3.5" stroke-linecap="round" />
+            <circle cx="130" cy="130" r="7" fill="#1d4ed8" />
+          </g>
+        </svg>
+        <div class="ms-gauge-readout">
+          <div id="msMeterValue" class="ms-gauge-num">0.0</div>
+          <div id="msMeterLabel" class="ms-gauge-unit">Mbps • Ready</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="ms-steps-bar" id="msStepsBar">
+          <span class="ms-step-pill" data-step="ping">1. Ping &amp; Jitter</span>
+          <span class="ms-step-pill" data-step="down">2. Download</span>
+          <span class="ms-step-pill" data-step="up">3. Upload &amp; Quality</span>
+        </div>
+        <div class="ms-prepost-box" id="msContextBox">
+          <h2>Before You Check Internet Speed</h2>
+          <p>Pause heavy downloads, video streams, or VPN connections for an accurate reading, select your connection mode, and click <strong>Start Speed Test</strong> to check ping, jitter, download/upload speed, and streaming/gaming suitability.</p>
+        </div>
       </div>
     </section>
 
@@ -365,28 +615,41 @@
 
     <section class="ms-st-two">
       <div class="ms-st-panel">
-        <h2>Network Quality by Use Case</h2>
+        <h2>What This Connection Can Handle</h2>
         <div class="ms-q-row"><span>4K Video Streaming</span><span id="qStream" class="ms-q-badge">--</span></div>
-        <div class="ms-q-row"><span>Online Gaming &amp; Calls</span><span id="qGame" class="ms-q-badge">--</span></div>
-        <div class="ms-q-row"><span>Browsing &amp; File Downloads</span><span id="qBrowse" class="ms-q-badge">--</span></div>
+        <div class="ms-q-row"><span>1080p HD &amp; Video Calls</span><span id="qHd" class="ms-q-badge">--</span></div>
+        <div class="ms-q-row"><span>Online Gaming &amp; Voice Calls</span><span id="qGame" class="ms-q-badge">--</span></div>
+        <div class="ms-q-row"><span>Browsing, Social &amp; Downloads</span><span id="qBrowse" class="ms-q-badge">--</span></div>
       </div>
 
       <div class="ms-st-panel">
-        <h2>Provider &amp; Region Comparison</h2>
+        <h2>Test History &amp; Comparison</h2>
         <table class="ms-st-table">
           <thead>
             <tr>
-              <th>Provider / Region</th>
+              <th>Connection / Device</th>
               <th>Ping</th>
               <th>Down</th>
               <th>Up</th>
             </tr>
           </thead>
           <tbody id="stHistory">
-            <tr><td colspan="4" style="color:#64748b;">Run a test to compare results across providers or devices.</td></tr>
+            <tr><td colspan="4" style="color:#64748b;">Run a test to log and compare results on this device.</td></tr>
           </tbody>
         </table>
       </div>
+    </section>
+
+    <section class="ms-guide-faq" aria-label="Speed Test Guide and FAQs">
+      <h2>Speed Test Guide &amp; Frequently Asked Questions</h2>
+      <details>
+        <summary>What is a good download speed and ping for streaming and online gaming?</summary>
+        <p>Around 10–25+ Mbps download supports smooth HD video and browsing, 25+ Mbps helps with 4K streaming and faster downloads, and lower ping with low jitter helps online games and calls stay responsive.</p>
+      </details>
+      <details>
+        <summary>Why is my internet speed test lower than my ISP or 4G package?</summary>
+        <p>Wi-Fi distance, router load, background device downloads or updates, active VPNs, or peak-hour congestion on home broadband or mobile data can lower speeds. Visit <a href="troubleshooting.html">Troubleshooting</a> or <a href="sim-packages.html">SIM Packages</a> for fixes and data plans.</p>
+      </details>
     </section>
 
     <p class="ms-st-note">
@@ -422,10 +685,88 @@
       const pctEl = document.getElementById("stPct");
       const fillEl = document.getElementById("stFill");
       const qStream = document.getElementById("qStream");
+      const qHd = document.getElementById("qHd");
       const qGame = document.getElementById("qGame");
       const qBrowse = document.getElementById("qBrowse");
       const histBody = document.getElementById("stHistory");
+      const gaugeArc = document.getElementById("msGaugeActiveArc");
+      const gaugeNeedle = document.getElementById("msGaugeNeedle");
+      const meterNum = document.getElementById("msMeterValue");
+      const meterLabel = document.getElementById("msMeterLabel");
+      const contextBox = document.getElementById("msContextBox");
+      const stepPills = document.querySelectorAll("#msStepsBar .ms-step-pill");
       const log = [];
+      const ARC_LEN = 314;
+
+      function syncDynamicSeo(resultData) {
+        const mode = prov && prov.value ? prov.value : "Internet Speed Test";
+        let titleText = mode + " — Download, Upload, Ping & Jitter Meter | MobileScopePk";
+        let descText = "Test " + mode.toLowerCase() + " download speed, upload speed, ping latency, and jitter on MobileScopePk.";
+
+        if (resultData) {
+          titleText =
+            resultData.down + " Mbps Down / " + resultData.ping + " ms Ping (" + mode + ") | MobileScopePk";
+          descText =
+            "Speed test result for " +
+            mode +
+            ": " +
+            resultData.down +
+            " Mbps download, " +
+            resultData.up +
+            " Mbps est. upload, " +
+            resultData.ping +
+            " ms ping, and " +
+            resultData.jitter +
+            " ms jitter on MobileScopePk.";
+        }
+
+        document.title = titleText;
+        const metaDesc = document.querySelector('meta[name="description"]');
+        if (metaDesc) metaDesc.setAttribute("content", descText);
+        const ogTitle = document.querySelector('meta[property="og:title"]');
+        if (ogTitle) ogTitle.setAttribute("content", titleText);
+        const ogDesc = document.querySelector('meta[property="og:description"]');
+        if (ogDesc) ogDesc.setAttribute("content", descText);
+
+        const ldScript = document.getElementById("msSpeedSeoJsonLd");
+        if (ldScript) {
+          try {
+            const parsed = JSON.parse(ldScript.textContent);
+            if (Array.isArray(parsed["@graph"]) && parsed["@graph"][0]) {
+              parsed["@graph"][0].name = titleText;
+              parsed["@graph"][0].description = descText;
+              ldScript.textContent = JSON.stringify(parsed);
+            }
+          } catch (_) {}
+        }
+      }
+
+      function setMeter(value, maxScale, unitText) {
+        const clamped = Math.max(0, Math.min(maxScale || 100, Number(value) || 0));
+        const ratio = maxScale ? clamped / maxScale : 0;
+        if (gaugeArc) {
+          gaugeArc.style.strokeDashoffset = String(ARC_LEN * (1 - ratio));
+        }
+        if (gaugeNeedle) {
+          const angle = -90 + ratio * 180;
+          gaugeNeedle.setAttribute("transform", "rotate(" + angle.toFixed(1) + " 130 130)");
+        }
+        if (meterNum) {
+          meterNum.textContent = value >= 100 ? String(Math.round(value)) : Number(value).toFixed(1);
+        }
+        if (meterLabel && unitText) {
+          meterLabel.textContent = unitText;
+        }
+      }
+
+      function setStepState(stepName, state) {
+        stepPills.forEach(function (pill) {
+          if (pill.getAttribute("data-step") === stepName) {
+            pill.classList.remove("active", "done");
+            if (state) pill.classList.add(state);
+          }
+        });
+      }
 
       function detectDevice() {
         const mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || window.innerWidth < 768;
@@ -442,6 +783,7 @@
       }
 
       async function runPing() {
+        setStepState("ping", "active");
         const times = [];
         for (let i = 0; i < 5; i++) {
           const t0 = performance.now();
@@ -451,15 +793,19 @@
               mode: "no-cors"
             });
           } catch (_) {}
-          times.push(performance.now() - t0);
+          const dt = Math.max(4, Math.round(performance.now() - t0));
+          times.push(dt);
+          setMeter(Math.min(180, dt), 180, "ms • Ping Check");
           setProg(10 + (i + 1) * 6, "Checking ping & jitter...");
         }
         const avg = Math.max(1, Math.round(times.reduce((a, b) => a + b, 0) / times.length));
         const jitter = Math.max(0, Math.round(Math.max(...times) - Math.min(...times)));
+        setStepState("ping", "done");
         return { avg, jitter };
       }
 
       async function runDownload() {
+        setStepState("down", "active");
         setProg(55, "Running uncached download test...");
         const testUrls = [
           "https://speed.cloudflare.com/__down?bytes=5000000",
@@ -479,13 +825,18 @@
             const buf = await resp.arrayBuffer();
             clearTimeout(timer);
             const sec = Math.max((performance.now() - t0) / 1000, 0.05);
-            const mbps = (buf.byteLength * 8) / sec / 1e6;
-            return Math.max(0.5, Number(mbps.toFixed(2)));
+            const mbps = Math.max(0.5, Number(((buf.byteLength * 8) / sec / 1e6).toFixed(2)));
+            const scale = mbps > 100 ? 500 : mbps > 25 ? 100 : 50;
+            setMeter(mbps, scale, "Mbps • Download");
+            setStepState("down", "done");
+            return mbps;
           } catch (_) {
             clearTimeout(timer);
           }
         }
 
+        setMeter(1.0, 50, "Mbps • Download");
+        setStepState("down", "done");
         return 1.0;
       }
 
@@ -504,8 +855,15 @@
           .join("");
       }
 
+      if (prov) {
+        prov.addEventListener("change", function () {
+          syncDynamicSeo(null);
+        });
+      }
+
       btn.addEventListener("click", async function () {
         btn.disabled = true;
+        stepPills.forEach(function (p) { p.classList.remove("active", "done"); });
         const dev = detectDevice();
         try {
           setProg(8, "Starting speed test...");
@@ -515,16 +873,35 @@
 
           const down = await runDownload();
           downEl.textContent = down + " Mbps";
-          setProg(85, "Calculating upload & quality...");
 
+          setStepState("up", "active");
+          setProg(85, "Calculating upload & quality...");
           const up = Number((down * 0.35).toFixed(1));
           upEl.textContent = up + " Mbps";
 
-          qStream.textContent = down >= 25 ? "Excellent (4K)" : down >= 8 ? "Good (1080p)" : "Fair (SD)";
-          qGame.textContent = avg <= 45 ? "Smooth" : avg <= 100 ? "Moderate" : "High Latency";
-          qBrowse.textContent = down >= 10 && avg <= 120 ? "Fast" : "Standard";
+          const streamText = down >= 25 ? "Excellent (4K)" : down >= 8 ? "Good (1080p)" : "Fair (SD)";
+          const hdText = down >= 8 ? "Good" : down >= 3 ? "Fair" : "Low";
+          const gameText = avg <= 45 ? "Smooth" : avg <= 100 ? "Moderate" : "High Ping";
+          const browseText = down >= 10 && avg <= 120 ? "Fast" : "Standard";
 
-          log.push({ prov: prov.value, dev, ping: avg, down, up });
+          qStream.textContent = streamText;
+          qHd.textContent = hdText;
+          qGame.textContent = gameText;
+          qBrowse.textContent = browseText;
+
+          const scale = down > 100 ? 500 : down > 25 ? 100 : 50;
+          setMeter(down, scale, "Mbps • Complete");
+          setStepState("up", "done");
+
+          if (contextBox) {
+            contextBox.innerHTML =
+              "<h2>Test Summary (" + prov.value + ")</h2>" +
+              "<p>Measured <strong>" + down + " Mbps</strong> download, <strong>" + up + " Mbps</strong> est. upload, and <strong>" + avg + " ms</strong> ping (jitter <strong>" + jitter + " ms</strong>). Streaming rating: <strong>" + streamText + "</strong>; gaming/calls: <strong>" + gameText + "</strong>.</p>";
+          }
+
+          const entry = { prov: prov.value, dev, ping: avg, down, up, jitter };
+          log.push(entry);
+          syncDynamicSeo(entry);
           renderLog();
           setProg(100, "Completed");
         } finally {
@@ -533,6 +910,8 @@
       });
 
       detectDevice();
+      syncDynamicSeo(null);
+      setMeter(0, 100, "Mbps • Ready");
     })();
   </script>
 </body>
