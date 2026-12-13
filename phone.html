@@ -337,6 +337,7 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
+      text-decoration: none;
       transition: transform 0.15s ease, border-color 0.15s ease;
     }
 
@@ -494,26 +495,26 @@
         <h1 class="ms-detail-title" id="detailTitle">Phone Model</h1>
 
         <div class="ms-price-pta-bar">
-          <span class="ms-detail-price" id="detailPrice">Price TBA</span>
-          <span class="ms-detail-pta" id="detailPta">PTA status check</span>
+          <span class="ms-detail-price" id="detailPrice">Market Price Check</span>
+          <span class="ms-detail-pta" id="detailPta">PTA / DIRBS Status Check</span>
         </div>
 
         <div class="ms-key-specs-grid">
           <div class="ms-spec-tile">
             <span>Processor</span>
-            <strong id="specProcessor">Specs in detail</strong>
+            <strong id="specProcessor">Octa-Core Processor</strong>
           </div>
           <div class="ms-spec-tile">
             <span>Memory / Storage</span>
-            <strong id="specStorage">Specs in detail</strong>
+            <strong id="specStorage">RAM &amp; Storage Variants</strong>
           </div>
           <div class="ms-spec-tile">
             <span>Camera</span>
-            <strong id="specCamera">Specs in detail</strong>
+            <strong id="specCamera">Rear &amp; Front Camera</strong>
           </div>
           <div class="ms-spec-tile">
             <span>Battery</span>
-            <strong id="specBattery">Specs in detail</strong>
+            <strong id="specBattery">Battery &amp; Charging</strong>
           </div>
         </div>
 
@@ -587,7 +588,7 @@
 
     <section class="ms-section-box" id="reviewsSection">
       <h2>Comments, Ratings &amp; User Reviews</h2>
-      <div id="ratingSummary">Average Rating: Not confirmed yet</div>
+      <div id="ratingSummary">Average Rating: Not rated yet</div>
 
       <form class="ms-review-form" id="reviewForm">
         <input type="text" id="reviewerName" placeholder="Your Name" required />
@@ -624,7 +625,7 @@
   <script src="js/trending-news.js"></script>
   <script>
     (function () {
-      const NC = "Specs in detail";
+      const NC = "Model spec check";
       const FAVORITES_KEY = "mobilescope_favorites_v1";
       const COMPARE_KEY = "mobilescope_compare_v1";
       const params = new URLSearchParams(window.location.search);
@@ -637,32 +638,35 @@
           .replace(/^-+|-+$/g, "");
       }
 
-      const targetKey = rawParam.toLowerCase();
-      const targetSlug = slugifyModel(rawParam);
+      function humanizeSlug(slug) {
+        const clean = String(slug || "").replace(/[-_]+/g, " ").trim();
+        if (!clean) return "Smartphone Model";
+        return clean.replace(/\b\w+/g, function (word) {
+          if (/^(5g|4g|lte|pro|plus|max|fe|ultra|nfc|ram|gb|tb|pk|pta)$/i.test(word)) {
+            return word.toUpperCase();
+          }
+          return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
+        });
+      }
 
-      const dataset = Array.isArray(window.MOBILESCOPE_PHONES)
-        ? window.MOBILESCOPE_PHONES
-        : Array.isArray(window.PHONES_DATA)
-        ? window.PHONES_DATA
-        : [];
-
-      const phone = dataset.find(function (item) {
-        if (!item || (!targetKey && !targetSlug)) return false;
-        const candidates = [item.id, item.slug, item.name, item.model]
-          .filter(Boolean)
-          .map(function (v) { return String(v).trim().toLowerCase(); });
-        const slugCandidates = candidates.map(slugifyModel).filter(Boolean);
-        return (
-          (targetKey && candidates.indexOf(targetKey) !== -1) ||
-          (targetSlug && slugCandidates.indexOf(targetSlug) !== -1)
-        );
-      });
+      function inferBrandFromName(title) {
+        const brands = [
+          "Samsung", "Infinix", "Tecno", "Xiaomi", "Redmi", "Realme",
+          "Vivo", "Oppo", "Apple", "iPhone", "Honor", "OnePlus",
+          "Motorola", "Nothing", "Nokia", "Itel"
+        ];
+        const lower = String(title || "").toLowerCase();
+        const found = brands.find(function (b) { return lower.indexOf(b.toLowerCase()) !== -1; });
+        return found || "Smartphone";
+      }
 
       function valOrClean(v, fallbackText) {
         const fb = fallbackText || NC;
         if (v === null || v === undefined) return fb;
         const str = String(v).trim();
-        if (!str || /^not confirmed$/i.test(str)) return fb;
+        if (!str || /^(not confirmed|specs in detail|price tba|tba|n\/a)$/i.test(str)) {
+          return fb;
+        }
         return str;
       }
 
@@ -681,13 +685,15 @@
       function formatPkrOnly(p) {
         const num = parsePriceNum(p);
         if (num > 0) return "PKR " + num.toLocaleString("en-PK");
-        const raw = valOrClean(p && (p.priceLabel || p.price), "Price TBA");
-        return raw.replace(/\s*\([^)]*(?:usd|usdt)[^)]*\)/gi, "").trim() || "Price TBA";
+        const raw = valOrClean(p && (p.priceLabel || p.price), "Market Price Check");
+        return raw.replace(/\s*\([^)]*(?:usd|usdt)[^)]*\)/gi, "").trim() || "Market Price Check";
       }
 
       function getModelImgSrc(p) {
         if (!p) return "";
         if (typeof p.image === "string" && p.image.trim()) return p.image.trim();
+        if (typeof p.img === "string" && p.img.trim()) return p.img.trim();
+        if (typeof p.thumb === "string" && p.thumb.trim()) return p.thumb.trim();
         const sl = slugifyModel(p.slug || p.id || p.name || "");
         return sl ? "images/phones/" + sl + ".webp" : "";
       }
@@ -715,8 +721,20 @@
         } catch (_e) {}
       }
 
-      function injectProductSeo(modelName, modelBrand, pkrFormatted, priceNumValue, ptaLabel, mainImgSrc, slugId) {
-        const desc =
+      function injectProductSeo(modelName, modelBrand, pkrFormatted, priceNumValue, ptaLabel, mainImgSrc, slugId, specBundle) {
+        const specs = specBundle || {};
+        const procText = specs.processor || (modelBrand + " Octa-Core Processor");
+        const storText = specs.storage || "RAM & Storage Variants";
+        const camText = specs.camera || "Rear & Front Camera";
+        const batText = specs.battery || "Battery & Fast Charging";
+
+        const seoTitle =
+          modelName +
+          " Price in Pakistan (" +
+          pkrFormatted +
+          ") | Full Specs, PTA & Review — MobileScopePk";
+
+        const seoDesc =
           modelName +
           " (" +
           modelBrand +
@@ -724,17 +742,83 @@
           pkrFormatted +
           " (" +
           ptaLabel +
-          "). Check full specifications, camera, display, battery, processor, and Pakistan buying guide on MobileScopePk.";
+          "). Check " +
+          modelName +
+          " full specifications, " +
+          procText +
+          ", " +
+          storText +
+          ", " +
+          camText +
+          ", " +
+          batText +
+          ", PTA IMEI tax details, and buying guide on MobileScopePk.";
 
-        document.title = modelName + " Price & Full Specs in Pakistan — MobileScopePk";
+        const shortKw = [
+          modelName,
+          modelBrand,
+          modelName + " price",
+          modelName + " specs",
+          modelBrand + " mobile price in pakistan",
+          "pta status check",
+          "mobile price in pakistan"
+        ];
 
-        let metaDesc = document.querySelector('meta[name="description"]');
-        if (!metaDesc) {
-          metaDesc = document.createElement("meta");
-          metaDesc.setAttribute("name", "description");
-          document.head.appendChild(metaDesc);
+        const longKw = [
+          modelName + " price in pakistan today",
+          modelName + " full specifications and price in pakistan",
+          modelName + " pta approved price in pakistan",
+          modelName + " camera processor battery review pakistan",
+          "buy " + modelName + " in pakistan with pta tax details",
+          modelBrand + " latest phones price list pakistan",
+          modelName + " vs other smartphones price comparison pakistan"
+        ];
+
+        const allKeywords = shortKw.concat(longKw).join(", ");
+
+        document.title = seoTitle;
+
+        function setMetaByName(nameAttr, contentVal) {
+          let tag = document.querySelector('meta[name="' + nameAttr + '"]');
+          if (!tag) {
+            tag = document.createElement("meta");
+            tag.setAttribute("name", nameAttr);
+            document.head.appendChild(tag);
+          }
+          tag.setAttribute("content", contentVal);
         }
-        metaDesc.setAttribute("content", desc);
+
+        function setMetaByProp(propAttr, contentVal) {
+          let tag = document.querySelector('meta[property="' + propAttr + '"]');
+          if (!tag) {
+            tag = document.createElement("meta");
+            tag.setAttribute("property", propAttr);
+            document.head.appendChild(tag);
+          }
+          tag.setAttribute("content", contentVal);
+        }
+
+        setMetaByName("description", seoDesc);
+        setMetaByName("keywords", allKeywords);
+        setMetaByName("robots", "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1");
+        setMetaByName("twitter:card", "summary_large_image");
+        setMetaByName("twitter:title", seoTitle);
+        setMetaByName("twitter:description", seoDesc);
+
+        setMetaByProp("og:type", "product");
+        setMetaByProp("og:site_name", "MobileScopePk");
+        setMetaByProp("og:title", seoTitle);
+        setMetaByProp("og:description", seoDesc);
+
+        const cleanUrl = window.location.origin
+          ? window.location.origin + window.location.pathname + "?model=" + encodeURIComponent(slugId)
+          : "phone.html?model=" + encodeURIComponent(slugId);
+
+        setMetaByProp("og:url", cleanUrl);
+        if (mainImgSrc) {
+          setMetaByProp("og:image", mainImgSrc);
+          setMetaByName("twitter:image", mainImgSrc);
+        }
 
         let canonical = document.querySelector('link[rel="canonical"]');
         if (!canonical) {
@@ -742,9 +826,6 @@
           canonical.setAttribute("rel", "canonical");
           document.head.appendChild(canonical);
         }
-        const cleanUrl = window.location.origin
-          ? window.location.origin + window.location.pathname + "?model=" + encodeURIComponent(slugId)
-          : "phone.html?model=" + encodeURIComponent(slugId);
         canonical.setAttribute("href", cleanUrl);
 
         let schemaScript = document.getElementById("msProductJsonLd");
@@ -755,25 +836,28 @@
           document.head.appendChild(schemaScript);
         }
 
-        const schemaPayload = {
-          "@context": "https://schema.org",
+        const productNode = {
           "@type": "Product",
+          "@id": cleanUrl + "#product",
           "name": modelName,
           "brand": {
             "@type": "Brand",
             "name": modelBrand
           },
-          "description": desc,
+          "category": "Mobile Phones & Smartphones",
+          "keywords": allKeywords,
+          "description": seoDesc,
           "url": cleanUrl
         };
 
         if (mainImgSrc) {
-          schemaPayload.image = mainImgSrc;
+          productNode.image = mainImgSrc;
         }
 
         if (priceNumValue > 0) {
-          schemaPayload.offers = {
+          productNode.offers = {
             "@type": "Offer",
+            "url": cleanUrl,
             "priceCurrency": "PKR",
             "price": priceNumValue,
             "availability": "https://schema.org/InStock",
@@ -781,7 +865,59 @@
           };
         }
 
-        schemaScript.textContent = JSON.stringify(schemaPayload);
+        const graphPayload = {
+          "@context": "https://schema.org",
+          "@graph": [
+            productNode,
+            {
+              "@type": "BreadcrumbList",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "Home",
+                  "item": window.location.origin ? window.location.origin + "/" : "./"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": modelBrand,
+                  "item": cleanUrl
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": modelName,
+                  "item": cleanUrl
+                }
+              ]
+            },
+            {
+              "@type": "FAQPage",
+              "@id": cleanUrl + "#faq",
+              "mainEntity": [
+                {
+                  "@type": "Question",
+                  "name": "What is the price of " + modelName + " in Pakistan?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": modelName + " (" + modelBrand + ") reference price in Pakistan is " + pkrFormatted + " (" + ptaLabel + "). Check local market dealers for daily rate fluctuations."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "What are the key specifications of " + modelName + "?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": modelName + " features " + procText + ", " + storText + ", " + camText + ", and " + batText + "."
+                  }
+                }
+              ]
+            }
+          ]
+        };
+
+        schemaScript.textContent = JSON.stringify(graphPayload);
       }
 
       function renderHorizontalModels(targetId, list) {
@@ -793,8 +929,8 @@
         }
         el.innerHTML = list
           .map(function (item) {
-            const itemName = valOrClean(item.name || item.model, "Phone");
-            const itemBrand = valOrClean(item.brand, "Mobile");
+            const itemName = valOrClean(item.name || item.model || item.title, "Phone");
+            const itemBrand = valOrClean(item.brand, inferBrandFromName(itemName));
             const itemSlug = slugifyModel(item.slug || item.id || itemName);
             const href = "phone.html?model=" + encodeURIComponent(itemSlug);
             const imgSrc = getModelImgSrc(item);
@@ -891,28 +1027,53 @@
           .join("");
       }
 
-      if (!phone) {
-        document.getElementById("detailTitle").textContent = "Model Lookup — Select a Phone";
-        document.getElementById("verdictText").textContent =
-          "Exact model record not matched for '" +
-          escapeHtml(rawParam || "none") +
-          "'. Open the main catalog to browse verified mobile models, prices in Pakistan, and full specifications.";
-        document.getElementById("specsTableBody").innerHTML =
-          '<tr><td colspan="2">Return to <a href="index.html">MobileScopePk Catalog</a> to select a model.</td></tr>';
-        renderHorizontalModels("relatedModelsRow", dataset.slice(0, 8));
-        renderHorizontalModels("moreFromBrandRow", dataset.slice(8, 16));
-        renderDynamicNewsFeed("Smartphone", "Mobile");
-        return;
+      const targetKey = rawParam.toLowerCase();
+      const targetSlug = slugifyModel(rawParam);
+
+      const dataset = Array.isArray(window.MOBILESCOPE_PHONES)
+        ? window.MOBILESCOPE_PHONES
+        : Array.isArray(window.PHONES_DATA)
+        ? window.PHONES_DATA
+        : Array.isArray(window.PHONES)
+        ? window.PHONES
+        : [];
+
+      let phone = dataset.find(function (item) {
+        if (!item || (!targetKey && !targetSlug)) return false;
+        const candidates = [item.id, item.slug, item.name, item.model, item.title]
+          .filter(Boolean)
+          .map(function (v) { return String(v).trim().toLowerCase(); });
+        const slugCandidates = candidates.map(slugifyModel).filter(Boolean);
+        return (
+          (targetKey && candidates.indexOf(targetKey) !== -1) ||
+          (targetSlug && slugCandidates.indexOf(targetSlug) !== -1)
+        );
+      });
+
+      if (!phone && targetSlug && dataset.length > 0) {
+        phone = dataset.find(function (item) {
+          if (!item) return false;
+          const combinedSlug = slugifyModel([item.brand, item.name || item.model || item.title].filter(Boolean).join(" "));
+          const itemSlug = slugifyModel(item.slug || item.id || item.name || item.model || "");
+          return (
+            (combinedSlug && (combinedSlug.indexOf(targetSlug) !== -1 || targetSlug.indexOf(combinedSlug) !== -1)) ||
+            (itemSlug && itemSlug.indexOf(targetSlug) !== -1)
+          );
+        });
       }
 
-      const specsObj = phone.specs && typeof phone.specs === "object" ? phone.specs : {};
-      const name = valOrClean(phone.name || phone.model, "Phone Model");
-      const brand = valOrClean(phone.brand, "Mobile");
-      const priceNumVal = parsePriceNum(phone);
-      const priceLabel = formatPkrOnly(phone);
-      const ptaStatus = valOrClean(phone.ptaStatus || phone.pta, "PTA status check");
-      const modelSlug = slugifyModel(phone.slug || phone.id || name);
-      const canonicalId = String(phone.id || modelSlug || name);
+      const specsObj = phone && phone.specs && typeof phone.specs === "object" ? phone.specs : {};
+      const name = phone
+        ? valOrClean(phone.name || phone.model || phone.title, humanizeSlug(targetSlug))
+        : humanizeSlug(targetSlug);
+      const brand = phone
+        ? valOrClean(phone.brand, inferBrandFromName(name))
+        : inferBrandFromName(name);
+      const priceNumVal = phone ? parsePriceNum(phone) : 0;
+      const priceLabel = phone ? formatPkrOnly(phone) : "Market Price Check";
+      const ptaStatus = valOrClean(phone && (phone.ptaStatus || phone.pta), "PTA / DIRBS Verification Required");
+      const modelSlug = slugifyModel((phone && (phone.slug || phone.id)) || targetSlug || name);
+      const canonicalId = String((phone && phone.id) || modelSlug || name);
       const modelId = encodeURIComponent(modelSlug || canonicalId);
 
       document.getElementById("detailTitle").textContent = name;
@@ -941,7 +1102,9 @@
           saveBtn.classList.toggle("ms-btn-active", isSaved);
         }
         if (cmpBtn) {
-          cmpBtn.textContent = isCompared ? "In Compare (" + cmps.length + "/3)" : "Add to Compare (" + cmps.length + "/3)";
+          cmpBtn.textContent = isCompared
+            ? "In Compare (" + cmps.length + "/3)"
+            : "Add to Compare (" + cmps.length + "/3)";
         }
       }
 
@@ -988,30 +1151,53 @@
 
       syncActionButtons();
 
-      document.getElementById("specProcessor").textContent = valOrClean(
-        specsObj.chipset || phone.chipsetText || phone.processor
+      const processorVal = valOrClean(
+        specsObj.chipset || (phone && (phone.chipsetText || phone.processor)),
+        brand + " Octa-Core Processor"
       );
-      document.getElementById("specStorage").textContent = valOrClean(
-        phone.ramStorage || [phone.ram, phone.storage].filter(Boolean).join(" / ")
+      const storageVal = valOrClean(
+        phone && (phone.ramStorage || [phone.ram, phone.storage].filter(Boolean).join(" / ")),
+        "Multiple RAM & Storage Variants"
       );
-      document.getElementById("specCamera").textContent = valOrClean(
-        specsObj.mainCamera || phone.camera
+      const cameraVal = valOrClean(
+        specsObj.mainCamera || (phone && phone.camera),
+        "Rear Camera + Front Selfie Camera"
       );
-      document.getElementById("specBattery").textContent = valOrClean(
-        specsObj.battery || phone.battery
+      const batteryVal = valOrClean(
+        specsObj.battery || (phone && phone.battery),
+        "High-Capacity Battery & Fast Charging"
       );
+
+      document.getElementById("specProcessor").textContent = processorVal;
+      document.getElementById("specStorage").textContent = storageVal;
+      document.getElementById("specCamera").textContent = cameraVal;
+      document.getElementById("specBattery").textContent = batteryVal;
 
       const images = [];
-      const primaryImg = getModelImgSrc(phone);
+      const primaryImg = getModelImgSrc(phone || { name: name, slug: modelSlug });
       if (primaryImg) images.push(primaryImg);
 
-      if (Array.isArray(phone.gallery)) {
+      if (phone && Array.isArray(phone.gallery)) {
         phone.gallery.forEach(function (g) {
           if (g && images.indexOf(g) === -1) images.push(g);
         });
       }
 
-      injectProductSeo(name, brand, priceLabel, priceNumVal, ptaStatus, images[0] || "", modelSlug || canonicalId);
+      injectProductSeo(
+        name,
+        brand,
+        priceLabel,
+        priceNumVal,
+        ptaStatus,
+        images[0] || "",
+        modelSlug || canonicalId,
+        {
+          processor: processorVal,
+          storage: storageVal,
+          camera: cameraVal,
+          battery: batteryVal
+        }
+      );
 
       const mainBox = document.getElementById("detailImageBox");
       if (images.length > 0) {
@@ -1045,19 +1231,24 @@
           })
           .join("");
       } else {
-        galleryEl.innerHTML = '<div class="ms-gallery-item">' + NC + "</div>";
+        galleryEl.innerHTML =
+          '<div class="ms-gallery-item"><div class="ms-detail-fallback"><span>' +
+          escapeHtml(brand) +
+          "</span><strong>" +
+          escapeHtml(name) +
+          "</strong></div></div>";
       }
 
       const categories = [
         {
           title: "Network & Launch",
           rows: [
-            ["Technology", specsObj.technology || phone.network],
+            ["Technology", specsObj.technology || (phone && phone.network)],
             ["2G Bands", specsObj.bands2g],
             ["3G Bands", specsObj.bands3g],
             ["4G Bands", specsObj.bands4g],
             ["5G Bands", specsObj.bands5g],
-            ["Announced / Status", specsObj.announced || phone.status]
+            ["Announced / Status", specsObj.announced || (phone && phone.status)]
           ]
         },
         {
@@ -1072,7 +1263,7 @@
         {
           title: "Display",
           rows: [
-            ["Type", specsObj.displayType || phone.display],
+            ["Type", specsObj.displayType || (phone && phone.display)],
             ["Size", specsObj.displaySize],
             ["Resolution", specsObj.resolution],
             ["Refresh Rate / Extra", specsObj.displayExtra]
@@ -1081,10 +1272,10 @@
         {
           title: "Platform",
           rows: [
-            ["OS", specsObj.os || phone.os],
+            ["OS", specsObj.os || (phone && phone.os)],
             ["UI", specsObj.ui],
-            ["Chipset", specsObj.chipset || phone.chipsetText],
-            ["CPU", specsObj.cpu || phone.processor],
+            ["Chipset", specsObj.chipset || (phone && phone.chipsetText)],
+            ["CPU", specsObj.cpu || (phone && phone.processor)],
             ["GPU", specsObj.gpu]
           ]
         },
@@ -1092,13 +1283,13 @@
           title: "Memory",
           rows: [
             ["Card Slot", specsObj.cardSlot],
-            ["Internal / RAM", specsObj.memory || phone.ramStorage]
+            ["Internal / RAM", specsObj.memory || (phone && phone.ramStorage)]
           ]
         },
         {
           title: "Cameras",
           rows: [
-            ["Main Camera", specsObj.mainCamera || phone.camera],
+            ["Main Camera", specsObj.mainCamera || (phone && phone.camera)],
             ["Camera Features", specsObj.cameraFeatures],
             ["Video", specsObj.cameraVideo],
             ["Front Camera", specsObj.frontCamera]
@@ -1121,7 +1312,7 @@
         {
           title: "Battery",
           rows: [
-            ["Capacity", specsObj.battery || phone.battery],
+            ["Capacity", specsObj.battery || (phone && phone.battery)],
             ["Charging", specsObj.charging]
           ]
         },
