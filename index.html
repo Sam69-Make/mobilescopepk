@@ -503,7 +503,6 @@
     .ms-badge-expected { background: linear-gradient(135deg, #f59e0b 0%, #b45309 100%); }
     .ms-badge-old { background: linear-gradient(135deg, #64748b 0%, #334155 100%); }
 
-    /* WhatMobile-style clean white studio photo frame with upright shadow & hover zoom */
     .ms-card-img-box {
       height: 185px;
       border-radius: 10px;
@@ -1915,7 +1914,7 @@
         const observer = new MutationObserver(function () {
           scheduleMobilePriceRows();
         });
-        observer.observe(targetGrid, { childList: true, subtree: false });
+        observer.observe(targetGrid, { childList: true, subtree: true });
         setTimeout(scheduleMobilePriceRows, 250);
       }
 
