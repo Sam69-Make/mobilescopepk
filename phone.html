@@ -134,16 +134,6 @@
       border-radius: 10px;
     }
 
-    .ms-detail-usd {
-      font-size: 13px;
-      font-weight: 700;
-      color: #334155;
-      background: #f1f5f9;
-      border: 1px solid #cbd5e1;
-      padding: 6px 10px;
-      border-radius: 10px;
-    }
-
     .ms-detail-pta {
       font-size: 12.5px;
       font-weight: 700;
@@ -326,6 +316,102 @@
       padding-left: 18px;
     }
 
+    /* Horizontal Scrollable Related & More from Brand Rows */
+    .ms-hscroll-row {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scroll-snap-type: x proximity;
+      padding-bottom: 8px;
+    }
+
+    .ms-hscroll-card {
+      flex: 0 0 185px;
+      min-width: 175px;
+      scroll-snap-align: start;
+      border: 1px solid #dce4ef;
+      border-radius: 12px;
+      background: #f8fafc;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .ms-hscroll-card:hover {
+      transform: translateY(-2px);
+      border-color: #2563eb;
+      background: #ffffff;
+    }
+
+    .ms-hscroll-img {
+      height: 112px;
+      border-radius: 8px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .ms-hscroll-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .ms-hscroll-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ms-navy);
+      line-height: 1.3;
+    }
+
+    .ms-hscroll-price {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #047857;
+    }
+
+    .ms-detail-news-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .ms-detail-news-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .ms-detail-news-card strong {
+      font-size: 13.5px;
+      color: var(--ms-navy);
+      line-height: 1.35;
+    }
+
+    .ms-detail-news-card span {
+      font-size: 11.5px;
+      color: #64748b;
+    }
+
+    .ms-detail-news-card a {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ms-royal);
+      margin-top: auto;
+    }
+
     .ms-review-form {
       display: grid;
       gap: 10px;
@@ -409,7 +495,6 @@
 
         <div class="ms-price-pta-bar">
           <span class="ms-detail-price" id="detailPrice">Price TBA</span>
-          <span class="ms-detail-usd" id="detailUsd">USD: Rate pending</span>
           <span class="ms-detail-pta" id="detailPta">PTA status check</span>
         </div>
 
@@ -467,9 +552,9 @@
       <article class="ms-info-card">
         <h2>Key Highlights</h2>
         <ul id="highlightsList">
-          <li>Structured specifications with verified Pakistan pricing &amp; PTA context</li>
-          <li>PKR price with automatic USDT reference conversion</li>
-          <li>Side-by-side comparison and user reviews support</li>
+          <li>Structured specifications with verified Pakistan PKR pricing &amp; PTA context</li>
+          <li>Side-by-side comparison, saved list, and user reviews support</li>
+          <li>Related models and brand lineup comparison across Pakistan</li>
         </ul>
       </article>
 
@@ -483,8 +568,25 @@
       </article>
     </section>
 
+    <!-- RELATED & MORE FROM BRAND HORIZONTAL MODULES -->
+    <section class="ms-section-box" id="relatedModelsSection">
+      <h2>Related Models</h2>
+      <div class="ms-hscroll-row" id="relatedModelsRow"></div>
+    </section>
+
+    <section class="ms-section-box" id="moreFromBrandSection">
+      <h2 id="moreFromBrandHeading">More from Brand</h2>
+      <div class="ms-hscroll-row" id="moreFromBrandRow"></div>
+    </section>
+
+    <!-- DYNAMIC NEWS FEED & COMMENTS / REVIEWS -->
+    <section class="ms-section-box" id="detailNewsSection">
+      <h2>Related News &amp; Pakistan Guides</h2>
+      <div class="ms-detail-news-grid" id="detailNewsGrid"></div>
+    </section>
+
     <section class="ms-section-box" id="reviewsSection">
-      <h2>User Ratings, Comments &amp; Reviews</h2>
+      <h2>Comments, Ratings &amp; User Reviews</h2>
       <div id="ratingSummary">Average Rating: Not confirmed yet</div>
 
       <form class="ms-review-form" id="reviewForm">
@@ -496,8 +598,8 @@
           <option value="2">2 Stars — Below Average</option>
           <option value="1">1 Star — Poor</option>
         </select>
-        <textarea id="reviewerComment" rows="3" placeholder="Share your experience, price feedback, or question..." required></textarea>
-        <button type="submit" class="ms-btn-primary-link">Submit Review</button>
+        <textarea id="reviewerComment" rows="3" placeholder="Share your comment, price feedback, or question..." required></textarea>
+        <button type="submit" class="ms-btn-primary-link">Submit Comment &amp; Review</button>
       </form>
 
       <div class="ms-review-list" id="reviewsList"></div>
@@ -519,10 +621,10 @@
   </footer>
 
   <script src="js/phones-data.js"></script>
+  <script src="js/trending-news.js"></script>
   <script>
     (function () {
       const NC = "Specs in detail";
-      const USD_TO_PKR_RATE = Number(window.MOBILESCOPE_USD_RATE) || 278;
       const FAVORITES_KEY = "mobilescope_favorites_v1";
       const COMPARE_KEY = "mobilescope_compare_v1";
       const params = new URLSearchParams(window.location.search);
@@ -574,6 +676,20 @@
           if (!Number.isNaN(n) && n > 0) return n;
         }
         return 0;
+      }
+
+      function formatPkrOnly(p) {
+        const num = parsePriceNum(p);
+        if (num > 0) return "PKR " + num.toLocaleString("en-PK");
+        const raw = valOrClean(p && (p.priceLabel || p.price), "Price TBA");
+        return raw.replace(/\s*\([^)]*(?:usd|usdt)[^)]*\)/gi, "").trim() || "Price TBA";
+      }
+
+      function getModelImgSrc(p) {
+        if (!p) return "";
+        if (typeof p.image === "string" && p.image.trim()) return p.image.trim();
+        const sl = slugifyModel(p.slug || p.id || p.name || "");
+        return sl ? "images/phones/" + sl + ".webp" : "";
       }
 
       function escapeHtml(str) {
@@ -668,6 +784,113 @@
         schemaScript.textContent = JSON.stringify(schemaPayload);
       }
 
+      function renderHorizontalModels(targetId, list) {
+        const el = document.getElementById(targetId);
+        if (!el) return;
+        if (!list || !list.length) {
+          el.innerHTML = '<div class="ms-hscroll-card"><div class="ms-hscroll-title">More models coming soon</div></div>';
+          return;
+        }
+        el.innerHTML = list
+          .map(function (item) {
+            const itemName = valOrClean(item.name || item.model, "Phone");
+            const itemBrand = valOrClean(item.brand, "Mobile");
+            const itemSlug = slugifyModel(item.slug || item.id || itemName);
+            const href = "phone.html?model=" + encodeURIComponent(itemSlug);
+            const imgSrc = getModelImgSrc(item);
+            const fallback =
+              '<div class="ms-detail-fallback" style="font-size:12px;"><span>' +
+              escapeHtml(itemBrand) +
+              "</span><strong>" +
+              escapeHtml(itemName) +
+              "</strong></div>";
+            const imgTag = imgSrc
+              ? '<img src="' +
+                escapeHtml(imgSrc) +
+                '" alt="' +
+                escapeHtml(itemName + " in Pakistan") +
+                '" loading="lazy" onerror="const d=document.createElement(\'div\');d.className=\'ms-detail-fallback\';d.style.fontSize=\'12px\';d.innerHTML=\'' +
+                escapeHtml(itemBrand) +
+                "<strong>" +
+                escapeHtml(itemName) +
+                "</strong>';this.replaceWith(d);\" />"
+              : fallback;
+
+            return (
+              '<a href="' +
+              href +
+              '" class="ms-hscroll-card">' +
+              '<div class="ms-hscroll-img">' +
+              imgTag +
+              "</div>" +
+              '<div class="ms-hscroll-title">' +
+              escapeHtml(itemName) +
+              "</div>" +
+              '<div class="ms-hscroll-price">' +
+              escapeHtml(formatPkrOnly(item)) +
+              "</div>" +
+              "</a>"
+            );
+          })
+          .join("");
+      }
+
+      function renderDynamicNewsFeed(modelName, modelBrand) {
+        const grid = document.getElementById("detailNewsGrid");
+        if (!grid) return;
+
+        const externalNews = Array.isArray(window.MOBILESCOPE_NEWS) ? window.MOBILESCOPE_NEWS : [];
+        const items =
+          externalNews.length > 0
+            ? externalNews.slice(0, 4).map(function (n) {
+                return {
+                  title: valOrClean(n.title || n.headline, "Pakistan Mobile Market Update"),
+                  meta: valOrClean(n.date || n.category, "MobileScopePk News"),
+                  href: valOrClean(n.url || n.href, "updates.html")
+                };
+              })
+            : [
+                {
+                  title: modelBrand + " & " + modelName + " — Pakistan Price & Market Check",
+                  meta: "Price Updates • Dec 2026",
+                  href: "updates.html"
+                },
+                {
+                  title: "PTA Tax, DIRBS IMEI Check & Used/Kit Phone Guide",
+                  meta: "PTA & IMEI Hub",
+                  href: "pta-imei.html"
+                },
+                {
+                  title: "Jazz, Zong, Ufone & Telenor Bundles + 4G APN Guide",
+                  meta: "SIM & Network Hub",
+                  href: "sim-packages.html"
+                },
+                {
+                  title: "Fix Battery Drain, Slow Charging & Heating Issues",
+                  meta: "Troubleshooting Hub",
+                  href: "troubleshooting.html"
+                }
+              ];
+
+        grid.innerHTML = items
+          .map(function (it) {
+            return (
+              '<article class="ms-detail-news-card">' +
+              "<strong>" +
+              escapeHtml(it.title) +
+              "</strong>" +
+              "<span>" +
+              escapeHtml(it.meta) +
+              "</span>" +
+              '<a href="' +
+              escapeHtml(it.href) +
+              '">Read Guide &rarr;</a>' +
+              "</article>"
+            );
+          })
+          .join("");
+      }
+
       if (!phone) {
         document.getElementById("detailTitle").textContent = "Model Lookup — Select a Phone";
         document.getElementById("verdictText").textContent =
@@ -676,6 +899,9 @@
           "'. Open the main catalog to browse verified mobile models, prices in Pakistan, and full specifications.";
         document.getElementById("specsTableBody").innerHTML =
           '<tr><td colspan="2">Return to <a href="index.html">MobileScopePk Catalog</a> to select a model.</td></tr>';
+        renderHorizontalModels("relatedModelsRow", dataset.slice(0, 8));
+        renderHorizontalModels("moreFromBrandRow", dataset.slice(8, 16));
+        renderDynamicNewsFeed("Smartphone", "Mobile");
         return;
       }
 
@@ -683,16 +909,7 @@
       const name = valOrClean(phone.name || phone.model, "Phone Model");
       const brand = valOrClean(phone.brand, "Mobile");
       const priceNumVal = parsePriceNum(phone);
-      const rawPriceText = valOrClean(phone.priceLabel || phone.price, "Price TBA");
-      const priceLabel = priceNumVal > 0 ? "PKR " + priceNumVal.toLocaleString("en-PK") : rawPriceText;
-
-      const rawUsdText = valOrClean(phone.usdPrice || specsObj.usdPrice, "");
-      const usdPrice = rawUsdText
-        ? rawUsdText
-        : priceNumVal > 0
-        ? "~" + (priceNumVal / USD_TO_PKR_RATE).toFixed(0) + " USDT"
-        : "Rate TBA";
-
+      const priceLabel = formatPkrOnly(phone);
       const ptaStatus = valOrClean(phone.ptaStatus || phone.pta, "PTA status check");
       const modelSlug = slugifyModel(phone.slug || phone.id || name);
       const canonicalId = String(phone.id || modelSlug || name);
@@ -704,10 +921,10 @@
       document.getElementById("fallbackBrand").textContent = brand;
       document.getElementById("fallbackModel").textContent = name;
       document.getElementById("detailPrice").textContent = priceLabel;
-      document.getElementById("detailUsd").textContent = "USD: " + usdPrice;
       document.getElementById("detailPta").textContent = ptaStatus;
       document.getElementById("compareModelLink").setAttribute("href", "compare/index.html?model=" + modelId);
       document.getElementById("fullSpecsHeading").textContent = name + " Detailed Specifications";
+      document.getElementById("moreFromBrandHeading").textContent = "More from " + brand;
 
       const saveBtn = document.getElementById("saveDetailBtn");
       const cmpBtn = document.getElementById("toggleCompareDetailBtn");
@@ -785,12 +1002,7 @@
       );
 
       const images = [];
-      const primaryImg =
-        phone.image && String(phone.image).trim()
-          ? String(phone.image).trim()
-          : modelSlug
-          ? "images/phones/" + modelSlug + ".webp"
-          : "";
+      const primaryImg = getModelImgSrc(phone);
       if (primaryImg) images.push(primaryImg);
 
       if (Array.isArray(phone.gallery)) {
@@ -808,11 +1020,11 @@
           escapeHtml(images[0]) +
           '" alt="' +
           escapeHtml(name + " - " + priceLabel + " in Pakistan") +
-          '" onerror="this.outerHTML=\'<div class=\\\"ms-detail-fallback\\\"><span>' +
+          '" onerror="const d=document.createElement(\'div\');d.className=\'ms-detail-fallback\';d.innerHTML=\'<span>' +
           escapeHtml(brand) +
           "</span><strong>" +
           escapeHtml(name) +
-          '</strong></div>\'" />';
+          '</strong>\';this.replaceWith(d);" />';
       }
 
       const galleryEl = document.getElementById("galleryGrid");
@@ -824,11 +1036,11 @@
               escapeHtml(src) +
               '" alt="' +
               escapeHtml(name + " picture " + (idx + 1) + " in Pakistan") +
-              '" loading="lazy" onerror="this.parentElement.innerHTML=\'<div class=\\\"ms-detail-fallback\\\"><span>' +
+              '" loading="lazy" onerror="const d=document.createElement(\'div\');d.className=\'ms-detail-fallback\';d.innerHTML=\'<span>' +
               escapeHtml(brand) +
               "</span><strong>" +
               escapeHtml(name) +
-              '</strong></div>\'" /></div>'
+              '</strong>\';this.parentElement.replaceChildren(d);" /></div>'
             );
           })
           .join("");
@@ -918,7 +1130,7 @@
           rows: [
             ["Sensors", specsObj.sensors],
             ["Build / Protection", specsObj.buildExtra],
-            ["Pakistan Price", priceLabel + " (" + usdPrice + ")"],
+            ["Pakistan Price", priceLabel],
             ["PTA Status", ptaStatus]
           ]
         }
@@ -947,11 +1159,33 @@
         brand +
         ") is listed with reference price " +
         priceLabel +
-        " (" +
-        usdPrice +
-        ") and PTA status: " +
+        " and PTA status: " +
         ptaStatus +
         ". Review the structured specifications and verify local market pricing and IMEI registration before buying.";
+
+      const otherModels = dataset.filter(function (item) {
+        if (!item) return false;
+        const itemSlug = slugifyModel(item.slug || item.id || item.name || "");
+        return itemSlug !== modelSlug;
+      });
+
+      const brandModels = otherModels.filter(function (item) {
+        return String(item.brand || "").trim().toLowerCase() === brand.toLowerCase();
+      });
+
+      const relatedModels = otherModels
+        .slice()
+        .sort(function (a, b) {
+          const pa = parsePriceNum(a);
+          const pb = parsePriceNum(b);
+          if (priceNumVal <= 0) return 0;
+          return Math.abs(pa - priceNumVal) - Math.abs(pb - priceNumVal);
+        })
+        .slice(0, 8);
+
+      renderHorizontalModels("relatedModelsRow", relatedModels);
+      renderHorizontalModels("moreFromBrandRow", brandModels.slice(0, 8));
+      renderDynamicNewsFeed(name, brand);
 
       const storageKey = "ms_reviews_" + canonicalId;
       const summaryEl = document.getElementById("ratingSummary");
@@ -971,7 +1205,7 @@
         const items = loadReviews();
         if (items.length === 0) {
           summaryEl.textContent = "Average Rating: Not rated yet (0 user reviews)";
-          listEl.innerHTML = '<div class="ms-review-item">No reviews submitted yet. Be the first to share feedback.</div>';
+          listEl.innerHTML = '<div class="ms-review-item">No comments or reviews submitted yet. Be the first to share feedback.</div>';
           return;
         }
         const sum = items.reduce(function (acc, item) { return acc + Number(item.rating || 0); }, 0);
