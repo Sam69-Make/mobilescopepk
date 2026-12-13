@@ -1181,9 +1181,10 @@
         const imgSrc = getPhoneImageSrc(p);
         const imgAlt = buildPhoneAltText(p);
 
+        const fallbackText = `${escapeAttr(p.brand || "Mobile")}<span>${escapeAttr(p.name)}</span>`;
         const imgHtml = imgSrc
-          ? `<img src="${escapeAttr(imgSrc)}" alt="${escapeAttr(imgAlt)}" loading="lazy" decoding="async" onerror="this.outerHTML='<div class=\\'ms-card-img-fallback\\'>${escapeAttr(p.brand || "Mobile")}<span>${escapeAttr(p.name)}</span></div>';" />`
-          : `<div class="ms-card-img-fallback">${escapeAttr(p.brand || "Mobile")}<span>${escapeAttr(p.name)}</span></div>`;
+          ? `<img src="${escapeAttr(imgSrc)}" alt="${escapeAttr(imgAlt)}" loading="lazy" decoding="async" onerror="const d=document.createElement('div');d.className='ms-card-img-fallback';d.innerHTML='${fallbackText}';this.replaceWith(d);" />`
+          : `<div class="ms-card-img-fallback">${fallbackText}</div>`;
 
         const shortSpecs = [
           p.ramStorage || "",
