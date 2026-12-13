@@ -1,6 +1,5 @@
 (function () {
   const PHONE_DATA = Array.isArray(window.MOBILESCOPE_PHONES) ? window.MOBILESCOPE_PHONES : [];
-  const USD_TO_PKR_RATE = Number(window.MOBILESCOPE_USD_RATE) || 278;
   const PAGE_SIZE = 48;
 
   const KNOWN_BRANDS = new Set([
@@ -86,9 +85,7 @@
     const rawLabel = String((phone && phone.priceLabel) || "").trim();
 
     if (pkrVal > 0) {
-      const formattedPkr = `PKR ${pkrVal.toLocaleString("en-PK")}`;
-      const usdtVal = (pkrVal / USD_TO_PKR_RATE).toFixed(0);
-      return `${formattedPkr} (~${usdtVal} USDT)`;
+      return `PKR ${pkrVal.toLocaleString("en-PK")}`;
     }
 
     if (options.comingSoonFallback) {
@@ -286,6 +283,21 @@
       ".ms-load-more-meta {" +
       "  font-size: 12px;" +
       "  color: #64748b;" +
+      "}" +
+      "@media (max-width: 900px) {" +
+      "  #msSavedDashboardBtn, #msAccountDashboardBtn {" +
+      "    top: auto !important;" +
+      "    bottom: 12px !important;" +
+      "    z-index: 980 !important;" +
+      "    padding: 6px 10px !important;" +
+      "    font-size: 11px !important;" +
+      "  }" +
+      "  #msAccountDashboardBtn { right: 10px !important; }" +
+      "  #msSavedDashboardBtn { right: 86px !important; }" +
+      "  body.ms-has-compare-bar #msSavedDashboardBtn," +
+      "  body.ms-has-compare-bar #msAccountDashboardBtn {" +
+      "    bottom: 66px !important;" +
+      "  }" +
       "}";
     document.head.appendChild(style);
   }
@@ -650,7 +662,7 @@
     if (queryText) {
       titleParts.unshift(queryText);
     }
-    titleParts.push("Mobile Prices in Pakistan, Specs, PTA & USDT Rates");
+    titleParts.push("Mobile Prices in Pakistan, Specs & PTA Status");
 
     document.title = titleParts.join(" — ");
 
@@ -670,7 +682,7 @@
 
     metaDesc.setAttribute(
       "content",
-      `Compare ${focusLabel} in Pakistan (${count} models) on MobileScopePk with PKR & USDT prices, PTA approved status, RAM/storage, chipset, camera, battery specs, and buying guides.`
+      `Compare ${focusLabel} in Pakistan (${count} models) on MobileScopePk with PKR prices, PTA approved status, RAM/storage, chipset, camera, battery specs, and buying guides.`
     );
 
     let canonical = document.querySelector('link[rel="canonical"]');
@@ -736,7 +748,7 @@
       btn.id = "msSavedDashboardBtn";
       btn.type = "button";
       btn.style.cssText =
-        "position:fixed;top:76px;right:118px;z-index:9985;padding:8px 13px;border-radius:999px;border:1px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:12px;font-weight:600;cursor:pointer;box-shadow:0 6px 18px rgba(15,23,42,0.12);";
+        "position:fixed;top:76px;right:118px;z-index:980;padding:8px 13px;border-radius:999px;border:1px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:12px;font-weight:600;cursor:pointer;box-shadow:0 6px 18px rgba(15,23,42,0.12);";
       btn.addEventListener("click", openSavedDashboardModal);
       document.body.appendChild(btn);
     }
@@ -750,7 +762,7 @@
       btn.id = "msAccountDashboardBtn";
       btn.type = "button";
       btn.style.cssText =
-        "position:fixed;top:76px;right:14px;z-index:9985;padding:8px 12px;border-radius:999px;border:1px solid #1d4ed8;background:#1d4ed8;color:#ffffff;font-size:12px;font-weight:600;cursor:pointer;box-shadow:0 6px 18px rgba(29,78,216,0.22);";
+        "position:fixed;top:76px;right:14px;z-index:980;padding:8px 12px;border-radius:999px;border:1px solid #1d4ed8;background:#1d4ed8;color:#ffffff;font-size:12px;font-weight:600;cursor:pointer;box-shadow:0 6px 18px rgba(29,78,216,0.22);";
       btn.addEventListener("click", openAccountDashboardModal);
       document.body.appendChild(btn);
     }
@@ -1034,7 +1046,7 @@
     if (existing) existing.remove();
 
     const rows = [
-      { label: "Price (PKR / USDT)", getVal: (p) => formatPkrAndUsdt(p) },
+      { label: "Price (PKR)", getVal: (p) => formatPkrAndUsdt(p) },
       { label: "PTA Status", getVal: (p) => p.ptaStatus || "PTA status check" },
       { label: "RAM / Storage", getVal: (p) => p.ramStorage || "Specs in detail" },
       { label: "Processor / Chipset", getVal: (p) => p.chipsetText || p.processor || "Specs in detail" },
@@ -1092,15 +1104,18 @@
       .filter(Boolean);
 
     if (selectedPhones.length === 0) {
+      document.body.classList.remove("ms-has-compare-bar");
       if (bar) bar.remove();
       return;
     }
+
+    document.body.classList.add("ms-has-compare-bar");
 
     if (!bar) {
       bar = document.createElement("div");
       bar.id = "msCompareBar";
       bar.style.cssText =
-        "position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:#0f172a;color:#ffffff;padding:10px 14px;border-radius:12px;display:flex;flex-wrap:wrap;align-items:center;gap:10px;z-index:9990;box-shadow:0 10px 25px rgba(0,0,0,0.3);max-width:95vw;";
+        "position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:#0f172a;color:#ffffff;padding:10px 14px;border-radius:12px;display:flex;flex-wrap:wrap;align-items:center;gap:10px;z-index:990;box-shadow:0 10px 25px rgba(0,0,0,0.3);max-width:95vw;";
       document.body.appendChild(bar);
     }
 
@@ -1323,7 +1338,7 @@
 
   function toggleDrawerPill(pill) {
     if (!pill) return;
-    const parentGroup = pill.closest(".filter-group, .ms-filter-group, [data-filter-group]");
+    const parentGroup = pill.closest(".ms-inline-group, .filter-group, .ms-filter-group, [data-filter-group]");
     const isSingleSelect =
       pill.hasAttribute("data-wm-network") ||
       pill.hasAttribute("data-wm-price-all") ||
