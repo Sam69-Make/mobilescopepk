@@ -3,10 +3,83 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PTA &amp; DIRBS IMEI Verification Guide (Pakistan) — MobileScopePk</title>
-  <meta name="description" content="Verify whether a box-pack, used, or imported kit smartphone is PTA-approved, Non-PTA, or compliant in Pakistan using *#06#, 8484 SMS, or DIRBS." />
+  <title>IMEI Check Pakistan — PTA &amp; DIRBS IMEI Verification, 8484 SMS &amp; Device Lookup | MobileScopePk</title>
+  <meta name="description" content="Free IMEI check and PTA DIRBS verification guide in Pakistan. Check 15-digit IMEI via *#06#, 8484 SMS, or DIRBS for smartphones, kit phones, tablets, and 4G devices on MobileScopePk." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="MobileScopePk" />
+  <meta property="og:title" content="IMEI Check Pakistan — PTA &amp; DIRBS Verification &amp; Device Lookup | MobileScopePk" />
+  <meta property="og:description" content="Check 15-digit IMEI numbers, verify PTA DIRBS or 8484 SMS status, and inspect matched device details for smartphones and broadband devices in Pakistan." />
+  <link rel="canonical" href="pta-imei.html" />
   <link rel="stylesheet" href="css/tokens.css" />
   <link rel="stylesheet" href="css/base.css" />
+
+  <script type="application/ld+json" id="msPtaSeoJsonLd">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "pta-imei.html#webpage",
+          "url": "pta-imei.html",
+          "name": "IMEI Check Pakistan — PTA & DIRBS IMEI Verification & Device Lookup",
+          "description": "Verify 15-digit IMEI numbers, check PTA DIRBS and 8484 SMS status, and inspect device details for mobile phones and cellular devices in Pakistan.",
+          "isPartOf": {
+            "@type": "WebSite",
+            "name": "MobileScopePk"
+          },
+          "inLanguage": "en"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "./"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "IMEI Check & PTA Verification",
+              "item": "pta-imei.html"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How do I check my 15-digit IMEI number on a phone or device?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Dial *#06# on a mobile phone keypad to see IMEI 1 and IMEI 2, or check the device sticker, SIM tray, or settings menu for cellular devices and modems."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How do I check PTA IMEI status in Pakistan?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Send the 15-digit IMEI via SMS to 8484 from a Pakistani network, or verify through the official PTA DIRBS portal or PTA DVS app."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Why should I check IMEI before buying a used or kit phone in Pakistan?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Checking IMEI helps verify whether the device is PTA compliant, valid unregistered, or cloned/blocked, and ensures the IMEI on screen matches the box and SIM slot."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  </script>
+
   <style>
     :root {
       --ms-navy: #0c1d37;
@@ -161,10 +234,95 @@
     }
 
     .ms-validator-result {
-      margin-top: 10px;
-      font-size: 13px;
+      margin-top: 12px;
+      font-size: 13.5px;
+      color: #1e293b;
+    }
+
+    .ms-imei-detail-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      background: #f8fafc;
+      padding: 14px 16px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .ms-imei-detail-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .ms-imei-detail-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 8px;
+    }
+
+    .ms-imei-kv {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+
+    .ms-imei-kv span {
+      display: block;
+      font-size: 11px;
       font-weight: 700;
-      color: #047857;
+      color: #64748b;
+      text-transform: uppercase;
+    }
+
+    .ms-imei-kv strong {
+      font-size: 13px;
+      color: var(--ms-navy);
+    }
+
+    .ms-imei-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .ms-imei-link-btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+    }
+
+    .ms-seo-guide-box {
+      margin-top: 20px;
+      background: #ffffff;
+      border: 1px solid var(--ms-border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+    }
+
+    .ms-seo-guide-box h2 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ms-navy);
+    }
+
+    .ms-seo-guide-box p {
+      margin: 0 0 10px;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: #334155;
     }
 
     @media (max-width: 900px) {
@@ -246,22 +404,22 @@
 
   <main class="container page-content">
     <section class="ms-pta-hero">
-      <h1>PTA &amp; DIRBS IMEI Verification Guide (Pakistan)</h1>
-      <p>Verify whether a box-pack, used, or imported kit smartphone is PTA-approved, Non-PTA, or compliant before paying in local markets.</p>
+      <h1>IMEI Check Pakistan — PTA &amp; DIRBS IMEI Verification &amp; Device Lookup</h1>
+      <p>Check 15-digit IMEI numbers, view matched brand/model or TAC details, and verify PTA approved or Non-PTA status via *#06#, 8484 SMS, and DIRBS in Pakistan.</p>
     </section>
 
     <section class="ms-pta-grid" aria-label="IMEI and PTA Verification Steps">
       <article class="ms-pta-card">
-        <h2>1. Check 15-Digit IMEI Number</h2>
+        <h2>1. Check 15-Digit IMEI Number (*#06#)</h2>
         <ul>
           <li>Dial <code>*#06#</code> on the phone keypad to view IMEI 1 and IMEI 2.</li>
-          <li>For Dual-SIM or eSIM phones, verify both IMEI numbers separately.</li>
+          <li>For Dual-SIM, eSIM, or 4G Wingle/Modem devices, check every IMEI carefully.</li>
           <li>Match on-screen IMEI with the box sticker and SIM tray where printed.</li>
         </ul>
       </article>
 
       <article class="ms-pta-card">
-        <h2>2. Official PTA DIRBS Verification</h2>
+        <h2>2. Official PTA DIRBS &amp; 8484 Verification</h2>
         <ul>
           <li><strong>SMS Method:</strong> Send the 15-digit IMEI to <code>8484</code> from any Pakistani SIM.</li>
           <li><strong>Web Portal:</strong> Visit <code>dirbs.pta.gov.pk</code> and check the IMEI status.</li>
@@ -270,7 +428,7 @@
       </article>
 
       <article class="ms-pta-card">
-        <h2>3. Status Meanings Explained</h2>
+        <h2>3. PTA &amp; Kit IMEI Status Guide</h2>
         <ul>
           <li><strong>Compliant / Approved:</strong> Valid and approved for Pakistani mobile networks.</li>
           <li><strong>Valid (Not Registered):</strong> Genuine IMEI; works during the grace window before PTA tax registration.</li>
@@ -279,14 +437,20 @@
       </article>
     </section>
 
-    <section class="ms-validator-box" aria-label="Quick 15-Digit IMEI Format Validator">
-      <h2>Quick 15-Digit IMEI Format Validator</h2>
-      <p>Checks 15-digit Luhn checksum locally before you verify via SMS 8484 or DIRBS.</p>
+    <section class="ms-validator-box" id="imeiCheckerSection" aria-label="IMEI Lookup & Format Checker">
+      <h2>IMEI Device Lookup &amp; 15-Digit Check</h2>
+      <p>Enter a 15-digit IMEI for any phone, kit model, or broadband device to check Luhn checksum, TAC prefix, matched device details, and 8484 / DIRBS actions.</p>
       <div class="ms-validator-row">
-        <input type="text" id="imeiInput" class="ms-validator-input" maxlength="15" inputmode="numeric" placeholder="Enter 15-digit IMEI..." aria-label="Enter 15-digit IMEI" />
-        <button type="button" id="validateImeiBtn" class="ms-validator-btn">Validate Format</button>
+        <input type="text" id="imeiInput" class="ms-validator-input" maxlength="15" inputmode="numeric" placeholder="Enter 15-digit IMEI (e.g. 866280028297803)..." aria-label="Enter 15-digit IMEI" />
+        <button type="button" id="validateImeiBtn" class="ms-validator-btn">Check IMEI Details</button>
       </div>
       <div id="imeiResult" class="ms-validator-result" aria-live="polite"></div>
+    </section>
+
+    <section class="ms-seo-guide-box" aria-label="IMEI Check Guide for Mobile Phones and Devices in Pakistan">
+      <h2>Complete IMEI Check Guide for Phones, Kit Models &amp; Devices in Pakistan</h2>
+      <p>Whether you are checking a new box-pack smartphone, a used/kit phone (such as Samsung, Google Pixel, iPhone, Xiaomi, Infinix, Vivo, or Realme), or a 4G/LTE cellular device, always start with the 15-digit IMEI number. After checking TAC and checksum here, confirm live network compliance via <strong>8484</strong> or <strong>PTA DIRBS</strong>.</p>
+      <p>Browse <a href="./">MobileScopePk Phone Prices in Pakistan</a>, <a href="compare/">Compare Phones Side by Side</a>, or read <a href="updates.html">Latest Mobile Market News</a>.</p>
     </section>
   </main>
 
@@ -304,12 +468,31 @@
     </div>
   </footer>
 
+  <script src="js/phones-data.js"></script>
   <script>
     (function () {
       const btn = document.getElementById("validateImeiBtn");
       const input = document.getElementById("imeiInput");
       const out = document.getElementById("imeiResult");
       if (!btn || !input || !out) return;
+
+      const KNOWN_TAC = {
+        "86628002": {
+          brand: "Huawei",
+          model: "E8372H-608",
+          deviceType: "4G LTE USB Modem / Wingle",
+          category: "Wireless Broadband Device",
+          note: "Confirm SIM lock / PTA status via 8484 or DIRBS before purchase."
+        }
+      };
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
 
       function isValidLuhn(digits) {
         let sum = 0;
@@ -324,20 +507,107 @@
         return sum % 10 === 0;
       }
 
+      function findMatchedProduct(cleanImei, tac) {
+        if (KNOWN_TAC[tac]) {
+          return {
+            source: "TAC Registry",
+            brand: KNOWN_TAC[tac].brand,
+            model: KNOWN_TAC[tac].model,
+            deviceType: KNOWN_TAC[tac].deviceType,
+            extra: KNOWN_TAC[tac].note
+          };
+        }
+
+        const list = Array.isArray(window.MOBILESCOPE_PHONES) ? window.MOBILESCOPE_PHONES : [];
+        const matchedPhone = list.find(function (p) {
+          if (!p) return false;
+          const imeis = Array.isArray(p.imeis) ? p.imeis.map(String) : [];
+          const tacs = Array.isArray(p.tacs) ? p.tacs.map(String) : [];
+          return (
+            String(p.imei || "") === cleanImei ||
+            imeis.indexOf(cleanImei) !== -1 ||
+            String(p.tac || "") === tac ||
+            tacs.indexOf(tac) !== -1
+          );
+        });
+
+        if (matchedPhone) {
+          return {
+            source: "MobileScopePk Catalog",
+            brand: matchedPhone.brand || "Mobile",
+            model: matchedPhone.name || "Smartphone",
+            deviceType: matchedPhone.deviceType || "Smartphone",
+            extra: matchedPhone.ptaStatus || "Verify live DIRBS / 8484 status"
+          };
+        }
+
+        return null;
+      }
+
+      function updateDynamicSeo(cleanImei, product) {
+        const label = product
+          ? product.brand + " " + product.model + " IMEI " + cleanImei
+          : "IMEI " + cleanImei;
+        document.title = label + " Check & PTA DIRBS Guide — MobileScopePk";
+        const metaDesc = document.querySelector('meta[name="description"]');
+        if (metaDesc) {
+          metaDesc.setAttribute(
+            "content",
+            label + " details, TAC breakdown, and PTA DIRBS / 8484 verification guide in Pakistan on MobileScopePk."
+          );
+        }
+      }
+
       btn.addEventListener("click", function () {
         const clean = (input.value || "").replace(/\D/g, "");
         if (clean.length !== 15) {
-          out.style.color = "#b91c1c";
-          out.textContent = "Please enter exactly 15 numeric digits.";
+          out.innerHTML =
+            '<div class="ms-imei-detail-card" style="border-color:#fecaca;background:#fef2f2;color:#991b1b;">' +
+            "<strong>Invalid Length:</strong> Please enter exactly 15 numeric digits." +
+            "</div>";
           return;
         }
-        if (isValidLuhn(clean)) {
-          out.style.color = "#047857";
-          out.textContent = "Valid 15-digit IMEI format (Luhn check passed). Now verify live status via 8484 or DIRBS.";
-        } else {
-          out.style.color = "#b91c1c";
-          out.textContent = "Invalid IMEI checksum — verify digits carefully.";
-        }
+
+        const luhnOk = isValidLuhn(clean);
+        const tac = clean.slice(0, 8);
+        const snr = clean.slice(8, 14);
+        const checkDigit = clean.slice(14);
+        const product = findMatchedProduct(clean, tac);
+        updateDynamicSeo(clean, product);
+
+        const productSectionHtml = product
+          ? '<div class="ms-imei-detail-grid">' +
+            '<div class="ms-imei-kv"><span>Matched Brand</span><strong>' + escapeHtml(product.brand) + "</strong></div>" +
+            '<div class="ms-imei-kv"><span>Model / Product</span><strong>' + escapeHtml(product.model) + "</strong></div>" +
+            '<div class="ms-imei-kv"><span>Device Type</span><strong>' + escapeHtml(product.deviceType) + "</strong></div>" +
+            '<div class="ms-imei-kv"><span>Market Note</span><strong>' + escapeHtml(product.extra) + "</strong></div>" +
+            "</div>"
+          : '<div style="font-size:13px;color:#334155;background:#ffffff;border:1px dashed #cbd5e1;border-radius:10px;padding:10px 12px;">' +
+            "<strong>Product / Model Lookup:</strong> Is IMEI/TAC (<code>" + escapeHtml(tac) + "</code>) ka full manufacturer model record local browser database mein maujood nahi hai. Live model/PTA status ke liye neeche <strong>DIRBS</strong> portal ya <strong>8484 SMS</strong> se verify karein." +
+            "</div>";
+
+        out.innerHTML =
+          '<div class="ms-imei-detail-card">' +
+          '<div class="ms-imei-detail-head">' +
+          "<strong>IMEI: " + escapeHtml(clean) + "</strong>" +
+          '<span style="font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:' +
+          (luhnOk ? "#ecfdf5;color:#047857;border:1px solid #a7f3d0;" : "#fef2f2;color:#b91c1c;border:1px solid #fecaca;") +
+          '">' +
+          (luhnOk ? "Checksum Valid (Luhn Passed)" : "Checksum Failed") +
+          "</span>" +
+          "</div>" +
+          productSectionHtml +
+          '<div class="ms-imei-detail-grid">' +
+          '<div class="ms-imei-kv"><span>TAC (8 Digits)</span><strong>' + escapeHtml(tac) + "</strong></div>" +
+          '<div class="ms-imei-kv"><span>Serial / SNR</span><strong>' + escapeHtml(snr) + "</strong></div>" +
+          '<div class="ms-imei-kv"><span>Check Digit</span><strong>' + escapeHtml(checkDigit) + "</strong></div>" +
+          '<div class="ms-imei-kv"><span>PTA SMS Code</span><strong>Send to 8484</strong></div>' +
+          "</div>" +
+          '<div class="ms-imei-actions">' +
+          '<a href="https://dirbs.pta.gov.pk/" target="_blank" rel="noopener noreferrer" class="ms-imei-link-btn">Open PTA DIRBS Portal &rarr;</a>' +
+          '<a href="sms:8484?body=' + encodeURIComponent(clean) + '" class="ms-imei-link-btn">SMS ' + escapeHtml(clean) + " to 8484</a>" +
+          "</div>" +
+          "</div>";
       });
     })();
   </script>
