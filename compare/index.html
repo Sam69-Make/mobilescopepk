@@ -3,693 +3,418 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MobileScopePk 2.0 — Admin Verification Dashboard</title>
+  <title>Compare Phones Side by Side — MobileScopePk</title>
+  <meta name="description" content="Compare 2 to 4 smartphones side by side in Pakistan with PKR price brackets, PTA status, processor, RAM/storage, camera, and battery specs." />
+  <link rel="stylesheet" href="../css/tokens.css" />
+  <link rel="stylesheet" href="../css/base.css" />
   <style>
     :root {
-      --bg: #0f172a;
-      --panel: #1e293b;
-      --panel-2: #0b1220;
-      --border: #334155;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --ok: #22c55e;
-      --warn: #eab308;
-      --info: #60a5fa;
-      --bad: #ef4444;
+      --ms-navy: #0c1d37;
+      --ms-royal: #1d4ed8;
+      --ms-cyan: #0ea5e9;
+      --ms-emerald: #059669;
+      --ms-bg: #f4f7fb;
+      --ms-card: #ffffff;
+      --ms-border: #dce4ef;
     }
 
-    * { box-sizing: border-box; }
     body {
-      margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.45;
+      background: linear-gradient(180deg, #eef4ff 0%, var(--ms-bg) 260px, var(--ms-bg) 100%);
+      color: var(--ms-navy);
+      overflow-x: hidden;
     }
 
-    header {
-      padding: 16px 20px;
-      border-bottom: 1px solid var(--border);
-      background: var(--panel-2);
+    .site-header {
+      background: linear-gradient(90deg, #09162b 0%, #102a54 55%, #163a70 100%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .brand-mark {
+      background: linear-gradient(135deg, #38bdf8 0%, #2563eb 100%);
+      color: #ffffff;
+      font-weight: 800;
+    }
+
+    .main-nav {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
-      justify-content: space-between;
       align-items: center;
+      gap: 6px;
     }
 
-    h1 { font-size: 1.15rem; margin: 0; }
-    .sub { font-size: 0.82rem; color: var(--muted); }
-
-    .container {
-      max-width: 1360px;
-      margin: 0 auto;
-      padding: 16px 20px 40px;
-      display: grid;
-      gap: 16px;
-    }
-
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 10px;
-    }
-
-    .stat-card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-    }
-
-    .stat-label { font-size: 0.78rem; color: var(--muted); }
-    .stat-val { font-size: 1.35rem; font-weight: 700; margin-top: 2px; }
-
-    .toolbar {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 10px;
-      align-items: center;
-    }
-
-    input, select, textarea, button {
-      font: inherit;
-      color: var(--text);
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 10px;
-    }
-
-    button {
-      cursor: pointer;
+    .main-nav a {
+      font-size: 13px;
       font-weight: 600;
-      transition: opacity 0.15s ease;
-    }
-    button:hover { opacity: 0.9; }
-    button.primary { background: #0284c7; border-color: #0284c7; }
-    button.ok { background: #15803d; border-color: #15803d; }
-    button.warn { background: #a16207; border-color: #a16207; }
-    button.bad { background: #b91c1c; border-color: #b91c1c; }
-
-    .workspace {
-      display: grid;
-      grid-template-columns: 1.35fr 1fr;
-      gap: 16px;
-      align-items: start;
-    }
-
-    @media (max-width: 960px) {
-      .workspace { grid-template-columns: 1fr; }
-    }
-
-    .panel {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px;
-    }
-
-    .queue-item {
-      border: 1px solid var(--border);
-      background: var(--panel-2);
+      padding: 6px 9px;
       border-radius: 8px;
-      padding: 10px 12px;
-      margin-bottom: 8px;
+      white-space: nowrap;
+    }
+
+    .ms-compare-hero {
+      margin-top: 18px;
+      background: linear-gradient(135deg, #0c1f3d 0%, #1e1b4b 55%, #1b4d8f 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 22px 20px;
+      box-shadow: 0 12px 28px rgba(12, 31, 61, 0.14);
+    }
+
+    .ms-compare-hero h1 {
+      margin: 0 0 6px;
+      font-size: 25px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .ms-compare-hero p {
+      margin: 0;
+      font-size: 13.5px;
+      color: #e2e8f0;
+    }
+
+    .ms-compare-panel {
+      margin-top: 18px;
+      background: #ffffff;
+      border: 1px solid var(--ms-border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+    }
+
+    .ms-slot-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .ms-slot-btn {
+      padding: 8px 13px;
+      border-radius: 9px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: var(--ms-navy);
+      font-size: 12.5px;
+      font-weight: 700;
       cursor: pointer;
     }
-    .queue-item.active { border-color: var(--accent); outline: 1px solid var(--accent); }
 
-    .row-top {
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-      align-items: center;
-      flex-wrap: wrap;
+    .ms-slot-btn.primary {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      color: #ffffff;
+      border-color: transparent;
     }
 
-    .badge {
-      display: inline-block;
-      font-size: 0.72rem;
-      padding: 2px 8px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      margin-right: 4px;
-      margin-top: 4px;
-    }
-    .b-pending { color: #fde047; border-color: #854d0e; background: rgba(234, 179, 8, 0.12); }
-    .b-review { color: #93c5fd; border-color: #1d4ed8; background: rgba(59, 130, 246, 0.14); }
-    .b-approved { color: #86efac; border-color: #15803d; background: rgba(34, 197, 94, 0.14); }
-    .b-rejected { color: #fca5a5; border-color: #b91c1c; background: rgba(239, 68, 68, 0.14); }
-    .b-flag { color: #cbd5e1; background: rgba(148, 163, 184, 0.12); }
-
-    .form-grid {
+    .ms-slots-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
     }
-    .form-grid .full { grid-column: 1 / -1; }
-    label { display: block; font-size: 0.76rem; color: var(--muted); margin-bottom: 4px; }
-    .check-row { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; margin-top: 6px; }
-    .check-row input { width: auto; }
 
-    .actions {
+    .ms-slot-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px;
       display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 12px;
+      flex-direction: column;
+      gap: 6px;
     }
 
-    .msg {
-      margin-top: 10px;
+    .ms-slot-card label {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #475569;
+      text-transform: uppercase;
+    }
+
+    .ms-slot-card select {
+      width: 100%;
       padding: 8px 10px;
       border-radius: 8px;
-      font-size: 0.84rem;
-      display: none;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--ms-navy);
+      font-size: 13px;
+      font-weight: 600;
     }
-    .msg.error { display: block; background: rgba(239, 68, 68, 0.16); border: 1px solid #ef4444; color: #fecaca; }
-    .msg.success { display: block; background: rgba(34, 197, 94, 0.16); border: 1px solid #22c55e; color: #bbf7d0; }
 
-    textarea.io-box {
+    .ms-compare-table-wrap {
+      margin-top: 18px;
+      background: #ffffff;
+      border: 1px solid var(--ms-border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+      overflow-x: auto;
+    }
+
+    .ms-compare-table {
       width: 100%;
-      min-height: 140px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.78rem;
-      margin-top: 8px;
+      border-collapse: collapse;
+      min-width: 540px;
+    }
+
+    .ms-compare-table th,
+    .ms-compare-table td {
+      padding: 11px 12px;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: left;
+      font-size: 13.5px;
+      vertical-align: top;
+    }
+
+    .ms-compare-table th {
+      background: #f8fafc;
+      font-weight: 800;
+      color: var(--ms-navy);
+      width: 180px;
+    }
+
+    .ms-compare-table thead th {
+      background: #eff6ff;
+      color: var(--ms-navy);
+      font-size: 14.5px;
     }
   </style>
 </head>
 <body>
-  <header>
-    <div>
-      <h1>MobileScopePk 2.0 — Admin Verification Queue</h1>
-      <div class="sub" id="sourceStatus">Source: Built-in sample records (window.MOBILESCOPE_PHONES check ready)</div>
-    </div>
-    <div style="display:flex; gap:8px; flex-wrap:wrap;">
-      <button onclick="reloadFromWindow()">Load window.MOBILESCOPE_PHONES</button>
-      <button class="primary" onclick="exportApprovedJson()">Export Approved JSON</button>
-      <button onclick="exportAllJson()">Export All Records JSON</button>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../" class="brand" aria-label="MobileScopePk Home">
+        <span class="brand-mark">MS</span>
+        <span>MobileScopePk</span>
+      </a>
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="../">Phones</a>
+        <a href="./" aria-current="page">Compare</a>
+        <a href="../updates.html">News</a>
+        <a href="../pta-imei.html">PTA &amp; IMEI</a>
+        <a href="../sim-packages.html">SIM Packages</a>
+        <a href="../troubleshooting.html">Troubleshooting</a>
+      </nav>
     </div>
   </header>
 
-  <div class="container">
-    <section class="stats" id="statsBar"></section>
-
-    <section class="toolbar">
-      <input id="searchInput" type="text" placeholder="Search name, id, brand..." oninput="render()" />
-      <select id="statusFilter" onchange="render()">
-        <option value="all">Approval: All</option>
-        <option value="pending">pending</option>
-        <option value="review">review</option>
-        <option value="approved">approved</option>
-        <option value="rejected">rejected</option>
-      </select>
-      <select id="categoryFilter" onchange="render()">
-        <option value="all">Market Category: All</option>
-        <option value="Launched">Launched</option>
-        <option value="Latest">Latest</option>
-        <option value="Coming Soon">Coming Soon</option>
-        <option value="Old">Old</option>
-      </select>
-      <select id="deviceFilter" onchange="render()">
-        <option value="all">Device Type: All</option>
-        <option value="Smartphone">Smartphone</option>
-        <option value="Feature Phone">Feature Phone</option>
-        <option value="Tablet">Tablet</option>
-      </select>
-      <select id="auditFilter" onchange="render()">
-        <option value="all">Audit Flags: All</option>
-        <option value="missingImage">Missing Image / White-BG Unverified</option>
-        <option value="tbaSpecs">Has TBA / Empty Specs</option>
-        <option value="missingSource">Missing Source URL</option>
-      </select>
+  <main class="container page-content">
+    <section class="ms-compare-hero">
+      <h1>Compare Phones Side by Side (2–4 Models)</h1>
+      <p>Select 2 to 4 phone slots below to compare pricing brackets, PTA/market status, processors, RAM/storage, cameras, and battery specs in Pakistan.</p>
     </section>
 
-    <section class="workspace">
-      <div class="panel">
-        <div class="row-top" style="margin-bottom:10px;">
-          <strong>Review Queue</strong>
-          <span class="sub" id="queueCount"></span>
-        </div>
-        <div id="queueList"></div>
+    <section class="ms-compare-panel" aria-label="Comparison Slots">
+      <div class="ms-slot-toolbar">
+        <button type="button" class="ms-slot-btn primary" id="addSlotBtn">+ Add Slot (Up to 4)</button>
+        <button type="button" class="ms-slot-btn" id="removeSlotBtn">Remove Last Slot</button>
+        <button type="button" class="ms-slot-btn" id="resetSlotsBtn">Reset Slots</button>
       </div>
-
-      <div class="panel" id="inspectorPanel">
-        <div class="row-top" style="margin-bottom:10px;">
-          <strong>Record Inspector & Approval</strong>
-          <span class="sub" id="selectedIdLabel">Select a model</span>
-        </div>
-        <div id="inspectorForm" class="form-grid"></div>
-        <div class="actions" id="actionButtons"></div>
-        <div id="feedbackMsg" class="msg"></div>
-      </div>
+      <div class="ms-slots-grid" id="compareSlotsGrid"></div>
     </section>
 
-    <section class="panel">
-      <div class="row-top">
-        <strong>Import / Export JSON Box</strong>
-        <div style="display:flex; gap:8px;">
-          <button class="primary" onclick="importJsonFromBox()">Load JSON Into Queue</button>
-          <button onclick="resetToSample()">Reset Sample</button>
-        </div>
-      </div>
-      <div class="sub">Paste a JSON array of phone records to load into the queue, or click Export to copy JSON output.</div>
-      <textarea id="exportBox" class="io-box" placeholder='Paste JSON array here, e.g. [{"id":"...","name":"...","brand":"..."}]'></textarea>
+    <section class="ms-compare-table-wrap" aria-label="Specification Comparison Table">
+      <table class="ms-compare-table" id="compareSpecTable">
+        <thead>
+          <tr id="compareHeaderRow">
+            <th>Specification</th>
+            <th>Phone 1</th>
+            <th>Phone 2</th>
+          </tr>
+        </thead>
+        <tbody id="compareBodyRows"></tbody>
+      </table>
     </section>
-  </div>
+  </main>
 
-  <!-- Phone data scripts (exclude non-phone files like watches-data.js) -->
-  <script src="../js/nothing-data.js"></script>
-  <script src="../js/gright-data.js"></script>
-  <script src="../js/alcatel-data.js"></script>
+  <footer class="site-footer">
+    <div class="container">
+      <nav class="footer-links" aria-label="Legal and Info Links">
+        <a href="../legal/about.html">About Us</a>
+        <a href="../legal/contact.html">Contact</a>
+        <a href="../legal/privacy-policy.html">Privacy Policy</a>
+        <a href="../legal/terms.html">Terms &amp; Conditions</a>
+        <a href="../legal/disclaimer.html">Disclaimer</a>
+        <a href="../legal/editorial-policy.html">Editorial Policy</a>
+      </nav>
+      <p style="margin:0;">&copy; 2026 MobileScopePk. Independent mobile specs, prices, and technology guides for Pakistan.</p>
+    </div>
+  </footer>
 
+  <script src="../js/phones-data.js"></script>
   <script>
-    const SEED_RECORDS = [
-      {
-        id: "nothing-phone-4a-pro",
-        name: "Nothing Phone 4a Pro",
-        brand: "Nothing",
-        category: "Mobile Phones",
-        marketCategory: "Latest",
-        deviceType: "Smartphone",
-        priceNum: 244999,
-        priceLabel: "Rs. 244,999",
-        ptaStatus: "PTA Approved",
-        isLatest: true,
-        isComingSoon: false,
-        status: "Latest",
-        updated: "Dec 2026",
-        ramStorage: "Variant TBA",
-        chipsetText: "Chipset TBA",
-        camera: "Camera TBA",
-        battery: "",
-        image: "",
-        verification: {
-          approvalStatus: "pending",
-          sourceUrl: "",
-          imageWhiteBgVerified: false,
-          noGuessingConfirmed: false,
-          notes: ""
-        }
-      },
-      {
-        id: "gright-inspire-a380",
-        name: "GRight Inspire A380",
-        brand: "GRight",
-        category: "Mobile Phones",
-        marketCategory: "Latest",
-        deviceType: "Smartphone",
-        priceNum: 14500,
-        priceLabel: "Rs. 14,500",
-        ptaStatus: "PTA Approved",
-        isLatest: true,
-        isComingSoon: false,
-        status: "Latest",
-        updated: "Dec 2026",
-        ramStorage: "1GB, 4GB",
-        chipsetText: "ARMv7",
-        camera: "8MP",
-        battery: "2200mAh",
-        image: "",
-        verification: {
-          approvalStatus: "review",
-          sourceUrl: "",
-          imageWhiteBgVerified: false,
-          noGuessingConfirmed: false,
-          notes: "Specs present; white-background image and official source URL pending."
+    (function () {
+      const COMPARE_KEY = "mobilescope_compare_v1";
+      const fallbackModels = [
+        { id: "galaxy-a15-4g", name: "Samsung Galaxy A15 (4G)", priceBracket: "30k - 50k PKR", pta: "PTA Approved / Box Pack", processor: "MediaTek Helio G99", storage: "6GB / 128GB", camera: "50MP Triple Camera", battery: "5000mAh (25W)" },
+        { id: "infinix-hot-40i", name: "Infinix Hot 40i", priceBracket: "Under 30,000 PKR", pta: "PTA Approved / Box Pack", processor: "Unisoc T606", storage: "8GB / 128GB", camera: "50MP AI Dual Camera", battery: "5000mAh (18W)" },
+        { id: "galaxy-a08-6gb", name: "Samsung Galaxy A08 6GB", priceBracket: "Rs. 78,999", pta: "PTA Approved", processor: "Octa-Core", storage: "6GB / 128GB", camera: "50MP Dual", battery: "5000mAh" },
+        { id: "galaxy-s26-fe", name: "Samsung Galaxy S26 FE", priceBracket: "Rs. 249,999", pta: "PTA Approved", processor: "Flagship Octa-Core", storage: "8GB / 256GB", camera: "50MP Triple", battery: "4700mAh+" }
+      ];
+
+      const rawData =
+        Array.isArray(window.MOBILESCOPE_PHONES) && window.MOBILESCOPE_PHONES.length
+          ? window.MOBILESCOPE_PHONES
+          : Array.isArray(window.PHONES_DATA) && window.PHONES_DATA.length
+          ? window.PHONES_DATA
+          : fallbackModels;
+
+      const models = rawData.map(function (m, idx) {
+        const fb = fallbackModels[idx % fallbackModels.length];
+        const specsObj = m.specs && typeof m.specs === "object" ? m.specs : {};
+        return {
+          id: String(m.id || m.slug || m.name || idx),
+          name: m.name || m.model || fb.name,
+          priceBracket: m.priceLabel || m.price || m.priceBracket || fb.priceBracket,
+          pta: m.ptaStatus || m.pta || fb.pta,
+          processor: specsObj.chipset || m.chipsetText || m.processor || fb.processor,
+          storage: m.ramStorage || [m.ram, m.storage].filter(Boolean).join(" / ") || m.storage || fb.storage,
+          camera: specsObj.mainCamera || m.camera || fb.camera,
+          battery: specsObj.battery || m.battery || fb.battery
+        };
+      });
+
+      function loadSavedCompareIds() {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(COMPARE_KEY) || "[]");
+          return Array.isArray(parsed) ? parsed.map(String) : [];
+        } catch (_e) {
+          return [];
         }
       }
-    ];
 
-    function normalizeRecord(raw) {
-      const rec = structuredClone(raw || {});
-      rec.verification = {
-        approvalStatus: rec.verification?.approvalStatus || "pending",
-        sourceUrl: rec.verification?.sourceUrl || "",
-        imageWhiteBgVerified: Boolean(rec.verification?.imageWhiteBgVerified),
-        noGuessingConfirmed: Boolean(rec.verification?.noGuessingConfirmed),
-        notes: rec.verification?.notes || ""
-      };
-      return rec;
-    }
-
-    function getInitialRecords() {
-      if (Array.isArray(window.MOBILESCOPE_PHONES) && window.MOBILESCOPE_PHONES.length > 0) {
-        document.getElementById("sourceStatus").textContent =
-          `Source: window.MOBILESCOPE_PHONES (${window.MOBILESCOPE_PHONES.length} loaded)`;
-        return window.MOBILESCOPE_PHONES.map(normalizeRecord);
+      function saveCompareIds(indices) {
+        try {
+          const ids = indices
+            .slice(0, slotCount)
+            .map(function (idx) { return models[idx % models.length].id; });
+          localStorage.setItem(COMPARE_KEY, JSON.stringify(ids.slice(0, 3)));
+        } catch (_e) {}
       }
-      document.getElementById("sourceStatus").textContent =
-        "Source: Built-in sample records (no window.MOBILESCOPE_PHONES global found)";
-      return SEED_RECORDS.map(normalizeRecord);
-    }
 
-    let records = getInitialRecords();
-    let selectedId = records[0]?.id || null;
+      const params = new URLSearchParams(window.location.search);
+      const queryModel = String(params.get("model") || "").trim().toLowerCase();
+      const savedIds = loadSavedCompareIds();
 
-    function reloadFromWindow() {
-      records = getInitialRecords();
-      selectedId = records[0]?.id || null;
-      showMsg("success", `Loaded ${records.length} record(s).`);
-      render();
-    }
-
-    function resetToSample() {
-      records = SEED_RECORDS.map(normalizeRecord);
-      selectedId = records[0]?.id || null;
-      document.getElementById("sourceStatus").textContent = "Source: Built-in sample records";
-      showMsg("success", "Reset to sample records.");
-      render();
-    }
-
-    function importJsonFromBox() {
-      const rawText = document.getElementById("exportBox").value.trim();
-      if (!rawText) {
-        return showMsg("error", "Paste a JSON array in the box first.");
+      const initialIndices = [];
+      if (queryModel) {
+        const qIdx = models.findIndex(function (m) {
+          return m.id.toLowerCase() === queryModel || m.name.toLowerCase() === queryModel;
+        });
+        if (qIdx !== -1) initialIndices.push(qIdx);
       }
-      try {
-        const parsed = JSON.parse(rawText);
-        if (!Array.isArray(parsed) || parsed.length === 0) {
-          return showMsg("error", "JSON must be a non-empty array of phone records.");
+
+      savedIds.forEach(function (sid) {
+        const sIdx = models.findIndex(function (m) { return m.id === sid; });
+        if (sIdx !== -1 && initialIndices.indexOf(sIdx) === -1) {
+          initialIndices.push(sIdx);
         }
-        records = parsed.map(normalizeRecord);
-        selectedId = records[0]?.id || null;
-        document.getElementById("sourceStatus").textContent =
-          `Source: Imported JSON (${records.length} records)`;
-        showMsg("success", `Imported ${records.length} record(s) into queue.`);
+      });
+
+      for (let i = 0; initialIndices.length < 4 && i < models.length; i++) {
+        if (initialIndices.indexOf(i) === -1) initialIndices.push(i);
+      }
+
+      let slotCount = Math.min(4, Math.max(2, savedIds.length || 2));
+      let selectedIndices = initialIndices.slice(0, 4);
+
+      const slotsGrid = document.getElementById("compareSlotsGrid");
+      const headerRow = document.getElementById("compareHeaderRow");
+      const bodyRows = document.getElementById("compareBodyRows");
+
+      const fields = [
+        { key: "priceBracket", label: "PKR Price Bracket" },
+        { key: "pta", label: "PTA / Market Status" },
+        { key: "processor", label: "Processor (Chipset)" },
+        { key: "storage", label: "RAM & Storage" },
+        { key: "camera", label: "Main Camera" },
+        { key: "battery", label: "Battery & Charging" }
+      ];
+
+      function render() {
+        slotsGrid.innerHTML = "";
+        headerRow.innerHTML = "<th>Specification</th>";
+
+        for (let i = 0; i < slotCount; i++) {
+          const card = document.createElement("div");
+          card.className = "ms-slot-card";
+          const label = document.createElement("label");
+          label.textContent = "Phone Slot " + (i + 1);
+
+          const select = document.createElement("select");
+          models.forEach(function (item, idx) {
+            const opt = document.createElement("option");
+            opt.value = String(idx);
+            opt.textContent = item.name;
+            if (selectedIndices[i] === idx) opt.selected = true;
+            select.appendChild(opt);
+          });
+
+          select.addEventListener("change", function () {
+            selectedIndices[i] = parseInt(select.value, 10) || 0;
+            saveCompareIds(selectedIndices);
+            renderTableOnly();
+          });
+
+          card.appendChild(label);
+          card.appendChild(select);
+          slotsGrid.appendChild(card);
+
+          const th = document.createElement("th");
+          th.textContent = models[selectedIndices[i] % models.length].name;
+          headerRow.appendChild(th);
+        }
+
+        saveCompareIds(selectedIndices);
+        renderTableOnly();
+      }
+
+      function renderTableOnly() {
+        headerRow.innerHTML = "<th>Specification</th>";
+        for (let i = 0; i < slotCount; i++) {
+          const th = document.createElement("th");
+          th.textContent = models[selectedIndices[i] % models.length].name;
+          headerRow.appendChild(th);
+        }
+
+        bodyRows.innerHTML = "";
+        fields.forEach(function (f) {
+          const tr = document.createElement("tr");
+          const th = document.createElement("th");
+          th.textContent = f.label;
+          tr.appendChild(th);
+
+          for (let i = 0; i < slotCount; i++) {
+            const td = document.createElement("td");
+            const m = models[selectedIndices[i] % models.length];
+            td.textContent = m[f.key] || "—";
+            tr.appendChild(td);
+          }
+          bodyRows.appendChild(tr);
+        });
+      }
+
+      document.getElementById("addSlotBtn").addEventListener("click", function () {
+        if (slotCount < 4) {
+          slotCount += 1;
+          render();
+        }
+      });
+
+      document.getElementById("removeSlotBtn").addEventListener("click", function () {
+        if (slotCount > 2) {
+          slotCount -= 1;
+          render();
+        }
+      });
+
+      document.getElementById("resetSlotsBtn").addEventListener("click", function () {
+        slotCount = 2;
+        selectedIndices = [0, 1, 2, 3];
         render();
-      } catch (err) {
-        showMsg("error", `Invalid JSON: ${err.message}`);
-      }
-    }
-
-    function hasTbaOrEmptySpecs(rec) {
-      const fields = [rec.ramStorage, rec.chipsetText, rec.camera, rec.battery];
-      return fields.some((v) => {
-        const s = String(v ?? "").trim().toLowerCase();
-        return !s || s.includes("tba");
       });
-    }
 
-    function hasImageGap(rec) {
-      const hasUrl = Boolean(String(rec.image || "").trim());
-      return !hasUrl || !rec.verification?.imageWhiteBgVerified;
-    }
-
-    function hasMissingSource(rec) {
-      return !Boolean(String(rec.verification?.sourceUrl || "").trim());
-    }
-
-    function getFilteredRecords() {
-      const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      const status = document.getElementById("statusFilter").value;
-      const cat = document.getElementById("categoryFilter").value;
-      const dev = document.getElementById("deviceFilter").value;
-      const audit = document.getElementById("auditFilter").value;
-
-      return records.filter((r) => {
-        const approval = r.verification?.approvalStatus || "pending";
-        if (status !== "all" && approval !== status) return false;
-        if (cat !== "all" && (r.marketCategory || "") !== cat) return false;
-        if (dev !== "all" && (r.deviceType || "") !== dev) return false;
-        if (audit === "missingImage" && !hasImageGap(r)) return false;
-        if (audit === "tbaSpecs" && !hasTbaOrEmptySpecs(r)) return false;
-        if (audit === "missingSource" && !hasMissingSource(r)) return false;
-
-        if (q) {
-          const hay = `${r.id || ""} ${r.name || ""} ${r.brand || ""}`.toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
-        return true;
-      });
-    }
-
-    function renderStats() {
-      const total = records.length;
-      const counts = { pending: 0, review: 0, approved: 0, rejected: 0 };
-      let imgGaps = 0;
-      let tbaGaps = 0;
-
-      for (const r of records) {
-        const st = r.verification?.approvalStatus || "pending";
-        counts[st] = (counts[st] || 0) + 1;
-        if (hasImageGap(r)) imgGaps++;
-        if (hasTbaOrEmptySpecs(r)) tbaGaps++;
-      }
-
-      document.getElementById("statsBar").innerHTML = `
-        <div class="stat-card"><div class="stat-label">Total Loaded</div><div class="stat-val">${total}</div></div>
-        <div class="stat-card"><div class="stat-label">Pending</div><div class="stat-val">${counts.pending}</div></div>
-        <div class="stat-card"><div class="stat-label">In Review</div><div class="stat-val">${counts.review}</div></div>
-        <div class="stat-card"><div class="stat-label">Approved</div><div class="stat-val">${counts.approved}</div></div>
-        <div class="stat-card"><div class="stat-label">Rejected</div><div class="stat-val">${counts.rejected}</div></div>
-        <div class="stat-card"><div class="stat-label">Image / TBA Flags</div><div class="stat-val">${imgGaps} / ${tbaGaps}</div></div>
-      `;
-    }
-
-    function renderQueue() {
-      const filtered = getFilteredRecords();
-      document.getElementById("queueCount").textContent = `${filtered.length} shown`;
-      const listEl = document.getElementById("queueList");
-
-      if (!filtered.length) {
-        listEl.innerHTML = `<div class="sub">No matching records found.</div>`;
-        return;
-      }
-
-      if (!filtered.some((r) => r.id === selectedId)) {
-        selectedId = filtered[0].id;
-      }
-
-      listEl.innerHTML = filtered
-        .map((r) => {
-          const st = r.verification?.approvalStatus || "pending";
-          const flags = [];
-          if (hasTbaOrEmptySpecs(r)) flags.push(`<span class="badge b-flag">TBA/Empty Specs</span>`);
-          if (hasImageGap(r)) flags.push(`<span class="badge b-flag">White-BG Image Pending</span>`);
-          if (hasMissingSource(r)) flags.push(`<span class="badge b-flag">No Source URL</span>`);
-
-          return `
-            <div class="queue-item ${r.id === selectedId ? "active" : ""}" onclick="selectRecord('${escapeAttr(r.id)}')">
-              <div class="row-top">
-                <div>
-                  <strong>${escapeAttr(r.name)}</strong>
-                  <span class="sub">(${escapeAttr(r.brand)} • ${escapeAttr(r.deviceType || "Unset")})</span>
-                </div>
-                <div><strong>${escapeAttr(r.priceLabel || "Price TBA")}</strong></div>
-              </div>
-              <div class="sub">${escapeAttr(r.id)} • ${escapeAttr(r.marketCategory || "Category Unset")} • Updated: ${escapeAttr(r.updated || "-")}</div>
-              <div>
-                <span class="badge b-${st}">${st}</span>
-                ${flags.join("")}
-              </div>
-            </div>
-          `;
-        })
-        .join("");
-    }
-
-    function renderInspector() {
-      const rec = records.find((r) => r.id === selectedId);
-      const formEl = document.getElementById("inspectorForm");
-      const actionsEl = document.getElementById("actionButtons");
-      const idLabel = document.getElementById("selectedIdLabel");
-
-      if (!rec) {
-        idLabel.textContent = "No record selected";
-        formEl.innerHTML = "";
-        actionsEl.innerHTML = "";
-        return;
-      }
-
-      rec.verification = normalizeRecord(rec).verification;
-      idLabel.textContent = `${rec.id} (${rec.verification.approvalStatus})`;
-
-      formEl.innerHTML = `
-        <div>
-          <label>Name</label>
-          <input id="f_name" value="${escapeAttr(rec.name)}" />
-        </div>
-        <div>
-          <label>Brand</label>
-          <input id="f_brand" value="${escapeAttr(rec.brand)}" />
-        </div>
-        <div>
-          <label>Market Category</label>
-          <select id="f_marketCategory">
-            ${["Launched", "Latest", "Coming Soon", "Old"]
-              .map((opt) => `<option value="${opt}" ${rec.marketCategory === opt ? "selected" : ""}>${opt}</option>`)
-              .join("")}
-          </select>
-        </div>
-        <div>
-          <label>Device Type</label>
-          <select id="f_deviceType">
-            ${["Smartphone", "Feature Phone", "Tablet"]
-              .map((opt) => `<option value="${opt}" ${rec.deviceType === opt ? "selected" : ""}>${opt}</option>`)
-              .join("")}
-          </select>
-        </div>
-        <div>
-          <label>Price Label</label>
-          <input id="f_priceLabel" value="${escapeAttr(rec.priceLabel || "")}" />
-        </div>
-        <div>
-          <label>Price Number (PKR)</label>
-          <input id="f_priceNum" type="number" value="${rec.priceNum ?? ""}" />
-        </div>
-        <div>
-          <label>RAM / Storage</label>
-          <input id="f_ramStorage" value="${escapeAttr(rec.ramStorage || "")}" />
-        </div>
-        <div>
-          <label>Chipset</label>
-          <input id="f_chipsetText" value="${escapeAttr(rec.chipsetText || "")}" />
-        </div>
-        <div>
-          <label>Camera</label>
-          <input id="f_camera" value="${escapeAttr(rec.camera || "")}" />
-        </div>
-        <div>
-          <label>Battery</label>
-          <input id="f_battery" value="${escapeAttr(rec.battery || "")}" />
-        </div>
-        <div class="full">
-          <label>Official Manufacturer Source URL</label>
-          <input id="f_sourceUrl" value="${escapeAttr(rec.verification.sourceUrl || "")}" placeholder="https://..." />
-        </div>
-        <div class="full">
-          <label>Clean White-Background Image URL</label>
-          <input id="f_image" value="${escapeAttr(rec.image || "")}" placeholder="Leave empty if not verified" />
-        </div>
-        <div class="full">
-          <label class="check-row">
-            <input id="f_noGuessing" type="checkbox" ${rec.verification.noGuessingConfirmed ? "checked" : ""} />
-            <span>No-Guessing Confirmed (all entered specs match official sources; unconfirmed items kept blank/TBA)</span>
-          </label>
-          <label class="check-row">
-            <input id="f_whiteBg" type="checkbox" ${rec.verification.imageWhiteBgVerified ? "checked" : ""} />
-            <span>Clean White-Background Image Verified for exact model</span>
-          </label>
-        </div>
-        <div class="full">
-          <label>Verification / Rejection Notes</label>
-          <textarea id="f_notes" rows="2">${escapeAttr(rec.verification.notes || "")}</textarea>
-        </div>
-      `;
-
-      actionsEl.innerHTML = `
-        <button class="warn" onclick="setStatus('review')">Move to Review</button>
-        <button onclick="setStatus(null)">Save Draft</button>
-        <button class="ok" onclick="setStatus('approved')">Approve</button>
-        <button class="bad" onclick="setStatus('rejected')">Reject</button>
-        <button onclick="setStatus('pending')">Reset to Pending</button>
-      `;
-    }
-
-    function setStatus(targetStatus) {
-      const rec = records.find((r) => r.id === selectedId);
-      if (!rec) return;
-
-      const name = document.getElementById("f_name").value.trim();
-      const brand = document.getElementById("f_brand").value.trim();
-      const marketCategory = document.getElementById("f_marketCategory").value;
-      const deviceType = document.getElementById("f_deviceType").value;
-      const priceLabel = document.getElementById("f_priceLabel").value.trim();
-      const priceNumRaw = document.getElementById("f_priceNum").value.trim();
-      const ramStorage = document.getElementById("f_ramStorage").value.trim();
-      const chipsetText = document.getElementById("f_chipsetText").value.trim();
-      const camera = document.getElementById("f_camera").value.trim();
-      const battery = document.getElementById("f_battery").value.trim();
-      const sourceUrl = document.getElementById("f_sourceUrl").value.trim();
-      const image = document.getElementById("f_image").value.trim();
-      const noGuessingConfirmed = document.getElementById("f_noGuessing").checked;
-      const imageWhiteBgVerified = document.getElementById("f_whiteBg").checked;
-      const notes = document.getElementById("f_notes").value.trim();
-
-      const nextStatus = targetStatus || rec.verification.approvalStatus || "pending";
-
-      if (nextStatus === "approved") {
-        if (!name || !brand || !deviceType) {
-          return showMsg("error", "Cannot approve: name, brand, and deviceType are required.");
-        }
-        if (!noGuessingConfirmed) {
-          return showMsg("error", "Cannot approve: confirm the No-Guessing policy first.");
-        }
-        if (!sourceUrl) {
-          return showMsg("error", "Cannot approve: official manufacturer sourceUrl is required.");
-        }
-      }
-
-      if (nextStatus === "rejected" && !notes) {
-        return showMsg("error", "Please enter a reason in Verification / Rejection Notes before rejecting.");
-      }
-
-      rec.name = name;
-      rec.brand = brand;
-      rec.marketCategory = marketCategory;
-      rec.deviceType = deviceType;
-      rec.priceLabel = priceLabel;
-      rec.priceNum = priceNumRaw === "" ? null : Number(priceNumRaw);
-      rec.ramStorage = ramStorage;
-      rec.chipsetText = chipsetText;
-      rec.camera = camera;
-      rec.battery = battery;
-      rec.image = image;
-      rec.updated = "Dec 2026";
-      rec.verification = {
-        approvalStatus: nextStatus,
-        sourceUrl,
-        imageWhiteBgVerified,
-        noGuessingConfirmed,
-        notes
-      };
-
-      showMsg("success", `Saved "${rec.name}" with status: ${nextStatus}.`);
       render();
-    }
-
-    function showMsg(type, text) {
-      const el = document.getElementById("feedbackMsg");
-      el.className = `msg ${type}`;
-      el.textContent = text;
-    }
-
-    function selectRecord(id) {
-      selectedId = id;
-      document.getElementById("feedbackMsg").className = "msg";
-      render();
-    }
-
-    function exportApprovedJson() {
-      const approved = records.filter((r) => r.verification?.approvalStatus === "approved");
-      document.getElementById("exportBox").value = JSON.stringify(approved, null, 2);
-    }
-
-    function exportAllJson() {
-      document.getElementById("exportBox").value = JSON.stringify(records, null, 2);
-    }
-
-    function escapeAttr(val) {
-      return String(val ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/"/g, "&quot;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;");
-    }
-
-    function render() {
-      renderStats();
-      renderQueue();
-      renderInspector();
-    }
-
-    render();
+    })();
   </script>
 </body>
 </html>
+
