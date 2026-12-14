@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MobileScopePk Phone Record",
+  "type": "object",
+  "required": ["id", "name", "brand", "specs", "verification"],
+  "properties": {
+    "id": { "type": "string", "minLength": 2 },
+    "slug": { "type": "string" },
+    "name": { "type": "string", "minLength": 2 },
+    "brand": { "type": "string", "minLength": 2 },
+    "status": {
+      "type": "string",
+      "enum": ["launched", "latest", "coming-soon", "old", "unknown"]
+    },
+    "marketCondition": {
+      "type": "string",
+      "enum": ["new", "used", "kit", "unknown"]
+    },
+    "pricePkr": { "type": ["number", "null"] },
+    "ptaStatus": { "type": "string" },
+    "image": { "type": "string" },
+    "gallery": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "specs": {
+      "type": "object",
+      "properties": {
+        "network": { "type": "string" },
+        "body": { "type": "string" },
+        "display": { "type": "string" },
+        "platform": { "type": "string" },
+        "memory": { "type": "string" },
+        "camera": { "type": "string" },
+        "sound": { "type": "string" },
+        "connectivity": { "type": "string" },
+        "battery": { "type": "string" },
+        "sensors": { "type": "string" }
+      }
+    },
+    "verification": {
+      "type": "object",
+      "required": ["status", "lastVerified", "sources"],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["pending", "verified", "needs-review"]
+        },
+        "lastVerified": { "type": ["string", "null"] },
+        "sources": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    }
+  }
+}
