@@ -175,9 +175,9 @@
     .msg.error { display: block; background: rgba(239, 68, 68, 0.16); border: 1px solid #ef4444; color: #fecaca; }
     .msg.success { display: block; background: rgba(34, 197, 94, 0.16); border: 1px solid #22c55e; color: #bbf7d0; }
 
-    textarea.export-box {
+    textarea.io-box {
       width: 100%;
-      min-height: 150px;
+      min-height: 140px;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 0.78rem;
       margin-top: 8px;
@@ -188,9 +188,10 @@
   <header>
     <div>
       <h1>MobileScopePk 2.0 — Admin Verification Queue</h1>
-      <div class="sub">Branch: feature/mobilescopepk-v2 • Policy: No Guessing • Lifecycle: pending → review → approved / rejected</div>
+      <div class="sub" id="sourceStatus">Source: Built-in sample records (window.MOBILESCOPE_PHONES check ready)</div>
     </div>
     <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <button onclick="reloadFromWindow()">Load window.MOBILESCOPE_PHONES</button>
       <button class="primary" onclick="exportApprovedJson()">Export Approved JSON</button>
       <button onclick="exportAllJson()">Export All Records JSON</button>
     </div>
@@ -250,9 +251,15 @@
     </section>
 
     <section class="panel">
-      <strong>Exported JSON Output</strong>
-      <div class="sub">Copy this output into your review/export pipeline without touching main until approved.</div>
-      <textarea id="exportBox" class="export-box" readonly></textarea>
+      <div class="row-top">
+        <strong>Import / Export JSON Box</strong>
+        <div style="display:flex; gap:8px;">
+          <button class="primary" onclick="importJsonFromBox()">Load JSON Into Queue</button>
+          <button onclick="resetToSample()">Reset Sample</button>
+        </div>
+      </div>
+      <div class="sub">Paste a JSON array of phone records to load into the queue, or click Export to copy JSON output.</div>
+      <textarea id="exportBox" class="io-box" placeholder='Paste JSON array here, e.g. [{"id":"...","name":"...","brand":"..."}]'></textarea>
     </section>
   </div>
 
@@ -271,33 +278,6 @@
         isLatest: true,
         isComingSoon: false,
         status: "Latest",
-        updated: "Dec 2026",
-        ramStorage: "Variant TBA",
-        chipsetText: "Chipset TBA",
-        camera: "Camera TBA",
-        battery: "",
-        image: "",
-        verification: {
-          approvalStatus: "pending",
-          sourceUrl: "",
-          imageWhiteBgVerified: false,
-          noGuessingConfirmed: false,
-          notes: ""
-        }
-      },
-      {
-        id: "nothing-phone-4b",
-        name: "Nothing Phone 4b",
-        brand: "Nothing",
-        category: "Mobile Phones",
-        marketCategory: "Coming Soon",
-        deviceType: "Smartphone",
-        priceNum: 78999,
-        priceLabel: "Rs. 78,999",
-        ptaStatus: "PTA Approved",
-        isLatest: false,
-        isComingSoon: true,
-        status: "Coming Soon",
         updated: "Dec 2026",
         ramStorage: "Variant TBA",
         chipsetText: "Chipset TBA",
@@ -338,38 +318,70 @@
           noGuessingConfirmed: false,
           notes: "Specs present; white-background image and official source URL pending."
         }
-      },
-      {
-        id: "gright-g555",
-        name: "GRight G555",
-        brand: "GRight",
-        category: "Mobile Phones",
-        marketCategory: "Latest",
-        deviceType: "Feature Phone",
-        priceNum: 1744,
-        priceLabel: "Rs. 1,744",
-        ptaStatus: "PTA Approved",
-        isLatest: true,
-        isComingSoon: false,
-        status: "Latest",
-        updated: "Dec 2026",
-        ramStorage: "Variant TBA",
-        chipsetText: "Chipset TBA",
-        camera: "Camera TBA",
-        battery: "",
-        image: "",
-        verification: {
-          approvalStatus: "pending",
-          sourceUrl: "",
-          imageWhiteBgVerified: false,
-          noGuessingConfirmed: false,
-          notes: "Feature phone; do not guess unconfirmed specs."
-        }
       }
     ];
 
-    let records = structuredClone(SEED_RECORDS);
+    function normalizeRecord(raw) {
+      const rec = structuredClone(raw || {});
+      rec.verification = {
+        approvalStatus: rec.verification?.approvalStatus || "pending",
+        sourceUrl: rec.verification?.sourceUrl || "",
+        imageWhiteBgVerified: Boolean(rec.verification?.imageWhiteBgVerified),
+        noGuessingConfirmed: Boolean(rec.verification?.noGuessingConfirmed),
+        notes: rec.verification?.notes || ""
+      };
+      return rec;
+    }
+
+    function getInitialRecords() {
+      if (Array.isArray(window.MOBILESCOPE_PHONES) && window.MOBILESCOPE_PHONES.length > 0) {
+        document.getElementById("sourceStatus").textContent =
+          `Source: window.MOBILESCOPE_PHONES (${window.MOBILESCOPE_PHONES.length} loaded)`;
+        return window.MOBILESCOPE_PHONES.map(normalizeRecord);
+      }
+      document.getElementById("sourceStatus").textContent =
+        "Source: Built-in sample records (no window.MOBILESCOPE_PHONES global found)";
+      return SEED_RECORDS.map(normalizeRecord);
+    }
+
+    let records = getInitialRecords();
     let selectedId = records[0]?.id || null;
+
+    function reloadFromWindow() {
+      records = getInitialRecords();
+      selectedId = records[0]?.id || null;
+      showMsg("success", `Loaded ${records.length} record(s).`);
+      render();
+    }
+
+    function resetToSample() {
+      records = SEED_RECORDS.map(normalizeRecord);
+      selectedId = records[0]?.id || null;
+      document.getElementById("sourceStatus").textContent = "Source: Built-in sample records";
+      showMsg("success", "Reset to sample records.");
+      render();
+    }
+
+    function importJsonFromBox() {
+      const rawText = document.getElementById("exportBox").value.trim();
+      if (!rawText) {
+        return showMsg("error", "Paste a JSON array in the box first.");
+      }
+      try {
+        const parsed = JSON.parse(rawText);
+        if (!Array.isArray(parsed) || parsed.length === 0) {
+          return showMsg("error", "JSON must be a non-empty array of phone records.");
+        }
+        records = parsed.map(normalizeRecord);
+        selectedId = records[0]?.id || null;
+        document.getElementById("sourceStatus").textContent =
+          `Source: Imported JSON (${records.length} records)`;
+        showMsg("success", `Imported ${records.length} record(s) into queue.`);
+        render();
+      } catch (err) {
+        showMsg("error", `Invalid JSON: ${err.message}`);
+      }
+    }
 
     function hasTbaOrEmptySpecs(rec) {
       const fields = [rec.ramStorage, rec.chipsetText, rec.camera, rec.battery];
@@ -405,7 +417,7 @@
         if (audit === "missingSource" && !hasMissingSource(r)) return false;
 
         if (q) {
-          const hay = `${r.id} ${r.name} ${r.brand}`.toLowerCase();
+          const hay = `${r.id || ""} ${r.name || ""} ${r.brand || ""}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -458,15 +470,15 @@
           if (hasMissingSource(r)) flags.push(`<span class="badge b-flag">No Source URL</span>`);
 
           return `
-            <div class="queue-item ${r.id === selectedId ? "active" : ""}" onclick="selectRecord('${r.id}')">
+            <div class="queue-item ${r.id === selectedId ? "active" : ""}" onclick="selectRecord('${escapeAttr(r.id)}')">
               <div class="row-top">
                 <div>
-                  <strong>${r.name}</strong>
-                  <span class="sub">(${r.brand} • ${r.deviceType || "Unset"})</span>
+                  <strong>${escapeAttr(r.name)}</strong>
+                  <span class="sub">(${escapeAttr(r.brand)} • ${escapeAttr(r.deviceType || "Unset")})</span>
                 </div>
-                <div><strong>${r.priceLabel || "Price TBA"}</strong></div>
+                <div><strong>${escapeAttr(r.priceLabel || "Price TBA")}</strong></div>
               </div>
-              <div class="sub">${r.id} • ${r.marketCategory || "Category Unset"} • Updated: ${r.updated || "-"}</div>
+              <div class="sub">${escapeAttr(r.id)} • ${escapeAttr(r.marketCategory || "Category Unset")} • Updated: ${escapeAttr(r.updated || "-")}</div>
               <div>
                 <span class="badge b-${st}">${st}</span>
                 ${flags.join("")}
@@ -490,14 +502,7 @@
         return;
       }
 
-      rec.verification = rec.verification || {
-        approvalStatus: "pending",
-        sourceUrl: "",
-        imageWhiteBgVerified: false,
-        noGuessingConfirmed: false,
-        notes: ""
-      };
-
+      rec.verification = normalizeRecord(rec).verification;
       idLabel.textContent = `${rec.id} (${rec.verification.approvalStatus})`;
 
       formEl.innerHTML = `
