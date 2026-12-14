@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MobileScopePk 2.0 — Admin Verification Dashboard</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --panel-2: #0b1220;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --ok: #22c55e;
+      --warn: #eab308;
+      --info: #60a5fa;
+      --bad: #ef4444;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      background: var(--panel-2);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    h1 { font-size: 1.15rem; margin: 0; }
+    .sub { font-size: 0.82rem; color: var(--muted); }
+
+    .container {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 16px 20px 40px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+    }
+
+    .stat-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .stat-label { font-size: 0.78rem; color: var(--muted); }
+    .stat-val { font-size: 1.35rem; font-weight: 700; margin-top: 2px; }
+
+    .toolbar {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 10px;
+      align-items: center;
+    }
+
+    input, select, textarea, button {
+      font: inherit;
+      color: var(--text);
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+
+    button {
+      cursor: pointer;
+      font-weight: 600;
+      transition: opacity 0.15s ease;
+    }
+    button:hover { opacity: 0.9; }
+    button.primary { background: #0284c7; border-color: #0284c7; }
+    button.ok { background: #15803d; border-color: #15803d; }
+    button.warn { background: #a16207; border-color: #a16207; }
+    button.bad { background: #b91c1c; border-color: #b91c1c; }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .workspace { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .queue-item {
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+    .queue-item.active { border-color: var(--accent); outline: 1px solid var(--accent); }
+
+    .row-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      margin-right: 4px;
+      margin-top: 4px;
+    }
+    .b-pending { color: #fde047; border-color: #854d0e; background: rgba(234, 179, 8, 0.12); }
+    .b-review { color: #93c5fd; border-color: #1d4ed8; background: rgba(59, 130, 246, 0.14); }
+    .b-approved { color: #86efac; border-color: #15803d; background: rgba(34, 197, 94, 0.14); }
+    .b-rejected { color: #fca5a5; border-color: #b91c1c; background: rgba(239, 68, 68, 0.14); }
+    .b-flag { color: #cbd5e1; background: rgba(148, 163, 184, 0.12); }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .form-grid .full { grid-column: 1 / -1; }
+    label { display: block; font-size: 0.76rem; color: var(--muted); margin-bottom: 4px; }
+    .check-row { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; margin-top: 6px; }
+    .check-row input { width: auto; }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .msg {
+      margin-top: 10px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      display: none;
+    }
+    .msg.error { display: block; background: rgba(239, 68, 68, 0.16); border: 1px solid #ef4444; color: #fecaca; }
+    .msg.success { display: block; background: rgba(34, 197, 94, 0.16); border: 1px solid #22c55e; color: #bbf7d0; }
+
+    textarea.export-box {
+      width: 100%;
+      min-height: 150px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>MobileScopePk 2.0 — Admin Verification Queue</h1>
+      <div class="sub">Branch: feature/mobilescopepk-v2 • Policy: No Guessing • Lifecycle: pending → review → approved / rejected</div>
+    </div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <button class="primary" onclick="exportApprovedJson()">Export Approved JSON</button>
+      <button onclick="exportAllJson()">Export All Records JSON</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <section class="stats" id="statsBar"></section>
+
+    <section class="toolbar">
+      <input id="searchInput" type="text" placeholder="Search name, id, brand..." oninput="render()" />
+      <select id="statusFilter" onchange="render()">
+        <option value="all">Approval: All</option>
+        <option value="pending">pending</option>
+        <option value="review">review</option>
+        <option value="approved">approved</option>
+        <option value="rejected">rejected</option>
+      </select>
+      <select id="categoryFilter" onchange="render()">
+        <option value="all">Market Category: All</option>
+        <option value="Launched">Launched</option>
+        <option value="Latest">Latest</option>
+        <option value="Coming Soon">Coming Soon</option>
+        <option value="Old">Old</option>
+      </select>
+      <select id="deviceFilter" onchange="render()">
+        <option value="all">Device Type: All</option>
+        <option value="Smartphone">Smartphone</option>
+        <option value="Feature Phone">Feature Phone</option>
+        <option value="Tablet">Tablet</option>
+      </select>
+      <select id="auditFilter" onchange="render()">
+        <option value="all">Audit Flags: All</option>
+        <option value="missingImage">Missing Image / White-BG Unverified</option>
+        <option value="tbaSpecs">Has TBA / Empty Specs</option>
+        <option value="missingSource">Missing Source URL</option>
+      </select>
+    </section>
+
+    <section class="workspace">
+      <div class="panel">
+        <div class="row-top" style="margin-bottom:10px;">
+          <strong>Review Queue</strong>
+          <span class="sub" id="queueCount"></span>
+        </div>
+        <div id="queueList"></div>
+      </div>
+
+      <div class="panel" id="inspectorPanel">
+        <div class="row-top" style="margin-bottom:10px;">
+          <strong>Record Inspector & Approval</strong>
+          <span class="sub" id="selectedIdLabel">Select a model</span>
+        </div>
+        <div id="inspectorForm" class="form-grid"></div>
+        <div class="actions" id="actionButtons"></div>
+        <div id="feedbackMsg" class="msg"></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <strong>Exported JSON Output</strong>
+      <div class="sub">Copy this output into your review/export pipeline without touching main until approved.</div>
+      <textarea id="exportBox" class="export-box" readonly></textarea>
+    </section>
+  </div>
+
+  <script>
+    const SEED_RECORDS = [
+      {
+        id: "nothing-phone-4a-pro",
+        name: "Nothing Phone 4a Pro",
+        brand: "Nothing",
+        category: "Mobile Phones",
+        marketCategory: "Latest",
+        deviceType: "Smartphone",
+        priceNum: 244999,
+        priceLabel: "Rs. 244,999",
+        ptaStatus: "PTA Approved",
+        isLatest: true,
+        isComingSoon: false,
+        status: "Latest",
+        updated: "Dec 2026",
+        ramStorage: "Variant TBA",
+        chipsetText: "Chipset TBA",
+        camera: "Camera TBA",
+        battery: "",
+        image: "",
+        verification: {
+          approvalStatus: "pending",
+          sourceUrl: "",
+          imageWhiteBgVerified: false,
+          noGuessingConfirmed: false,
+          notes: ""
+        }
+      },
+      {
+        id: "nothing-phone-4b",
+        name: "Nothing Phone 4b",
+        brand: "Nothing",
+        category: "Mobile Phones",
+        marketCategory: "Coming Soon",
+        deviceType: "Smartphone",
+        priceNum: 78999,
+        priceLabel: "Rs. 78,999",
+        ptaStatus: "PTA Approved",
+        isLatest: false,
+        isComingSoon: true,
+        status: "Coming Soon",
+        updated: "Dec 2026",
+        ramStorage: "Variant TBA",
+        chipsetText: "Chipset TBA",
+        camera: "Camera TBA",
+        battery: "",
+        image: "",
+        verification: {
+          approvalStatus: "pending",
+          sourceUrl: "",
+          imageWhiteBgVerified: false,
+          noGuessingConfirmed: false,
+          notes: ""
+        }
+      },
+      {
+        id: "gright-inspire-a380",
+        name: "GRight Inspire A380",
+        brand: "GRight",
+        category: "Mobile Phones",
+        marketCategory: "Latest",
+        deviceType: "Smartphone",
+        priceNum: 14500,
+        priceLabel: "Rs. 14,500",
+        ptaStatus: "PTA Approved",
+        isLatest: true,
+        isComingSoon: false,
+        status: "Latest",
+        updated: "Dec 2026",
+        ramStorage: "1GB, 4GB",
+        chipsetText: "ARMv7",
+        camera: "8MP",
+        battery: "2200mAh",
+        image: "",
+        verification: {
+          approvalStatus: "review",
+          sourceUrl: "",
+          imageWhiteBgVerified: false,
+          noGuessingConfirmed: false,
+          notes: "Specs present; white-background image and official source URL pending."
+        }
+      },
+      {
+        id: "gright-g555",
+        name: "GRight G555",
+        brand: "GRight",
+        category: "Mobile Phones",
+        marketCategory: "Latest",
+        deviceType: "Feature Phone",
+        priceNum: 1744,
+        priceLabel: "Rs. 1,744",
+        ptaStatus: "PTA Approved",
+        isLatest: true,
+        isComingSoon: false,
+        status: "Latest",
+        updated: "Dec 2026",
+        ramStorage: "Variant TBA",
+        chipsetText: "Chipset TBA",
+        camera: "Camera TBA",
+        battery: "",
+        image: "",
+        verification: {
+          approvalStatus: "pending",
+          sourceUrl: "",
+          imageWhiteBgVerified: false,
+          noGuessingConfirmed: false,
+          notes: "Feature phone; do not guess unconfirmed specs."
+        }
+      }
+    ];
+
+    let records = structuredClone(SEED_RECORDS);
+    let selectedId = records[0]?.id || null;
+
+    function hasTbaOrEmptySpecs(rec) {
+      const fields = [rec.ramStorage, rec.chipsetText, rec.camera, rec.battery];
+      return fields.some((v) => {
+        const s = String(v ?? "").trim().toLowerCase();
+        return !s || s.includes("tba");
+      });
+    }
+
+    function hasImageGap(rec) {
+      const hasUrl = Boolean(String(rec.image || "").trim());
+      return !hasUrl || !rec.verification?.imageWhiteBgVerified;
+    }
+
+    function hasMissingSource(rec) {
+      return !Boolean(String(rec.verification?.sourceUrl || "").trim());
+    }
+
+    function getFilteredRecords() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const status = document.getElementById("statusFilter").value;
+      const cat = document.getElementById("categoryFilter").value;
+      const dev = document.getElementById("deviceFilter").value;
+      const audit = document.getElementById("auditFilter").value;
+
+      return records.filter((r) => {
+        const approval = r.verification?.approvalStatus || "pending";
+        if (status !== "all" && approval !== status) return false;
+        if (cat !== "all" && (r.marketCategory || "") !== cat) return false;
+        if (dev !== "all" && (r.deviceType || "") !== dev) return false;
+        if (audit === "missingImage" && !hasImageGap(r)) return false;
+        if (audit === "tbaSpecs" && !hasTbaOrEmptySpecs(r)) return false;
+        if (audit === "missingSource" && !hasMissingSource(r)) return false;
+
+        if (q) {
+          const hay = `${r.id} ${r.name} ${r.brand}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderStats() {
+      const total = records.length;
+      const counts = { pending: 0, review: 0, approved: 0, rejected: 0 };
+      let imgGaps = 0;
+      let tbaGaps = 0;
+
+      for (const r of records) {
+        const st = r.verification?.approvalStatus || "pending";
+        counts[st] = (counts[st] || 0) + 1;
+        if (hasImageGap(r)) imgGaps++;
+        if (hasTbaOrEmptySpecs(r)) tbaGaps++;
+      }
+
+      document.getElementById("statsBar").innerHTML = `
+        <div class="stat-card"><div class="stat-label">Total Loaded</div><div class="stat-val">${total}</div></div>
+        <div class="stat-card"><div class="stat-label">Pending</div><div class="stat-val">${counts.pending}</div></div>
+        <div class="stat-card"><div class="stat-label">In Review</div><div class="stat-val">${counts.review}</div></div>
+        <div class="stat-card"><div class="stat-label">Approved</div><div class="stat-val">${counts.approved}</div></div>
+        <div class="stat-card"><div class="stat-label">Rejected</div><div class="stat-val">${counts.rejected}</div></div>
+        <div class="stat-card"><div class="stat-label">Image / TBA Flags</div><div class="stat-val">${imgGaps} / ${tbaGaps}</div></div>
+      `;
+    }
+
+    function renderQueue() {
+      const filtered = getFilteredRecords();
+      document.getElementById("queueCount").textContent = `${filtered.length} shown`;
+      const listEl = document.getElementById("queueList");
+
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="sub">No matching records found.</div>`;
+        return;
+      }
+
+      if (!filtered.some((r) => r.id === selectedId)) {
+        selectedId = filtered[0].id;
+      }
+
+      listEl.innerHTML = filtered
+        .map((r) => {
+          const st = r.verification?.approvalStatus || "pending";
+          const flags = [];
+          if (hasTbaOrEmptySpecs(r)) flags.push(`<span class="badge b-flag">TBA/Empty Specs</span>`);
+          if (hasImageGap(r)) flags.push(`<span class="badge b-flag">White-BG Image Pending</span>`);
+          if (hasMissingSource(r)) flags.push(`<span class="badge b-flag">No Source URL</span>`);
+
+          return `
+            <div class="queue-item ${r.id === selectedId ? "active" : ""}" onclick="selectRecord('${r.id}')">
+              <div class="row-top">
+                <div>
+                  <strong>${r.name}</strong>
+                  <span class="sub">(${r.brand} • ${r.deviceType || "Unset"})</span>
+                </div>
+                <div><strong>${r.priceLabel || "Price TBA"}</strong></div>
+              </div>
+              <div class="sub">${r.id} • ${r.marketCategory || "Category Unset"} • Updated: ${r.updated || "-"}</div>
+              <div>
+                <span class="badge b-${st}">${st}</span>
+                ${flags.join("")}
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function renderInspector() {
+      const rec = records.find((r) => r.id === selectedId);
+      const formEl = document.getElementById("inspectorForm");
+      const actionsEl = document.getElementById("actionButtons");
+      const idLabel = document.getElementById("selectedIdLabel");
+
+      if (!rec) {
+        idLabel.textContent = "No record selected";
+        formEl.innerHTML = "";
+        actionsEl.innerHTML = "";
+        return;
+      }
+
+      rec.verification = rec.verification || {
+        approvalStatus: "pending",
+        sourceUrl: "",
+        imageWhiteBgVerified: false,
+        noGuessingConfirmed: false,
+        notes: ""
+      };
+
+      idLabel.textContent = `${rec.id} (${rec.verification.approvalStatus})`;
+
+      formEl.innerHTML = `
+        <div>
+          <label>Name</label>
+          <input id="f_name" value="${escapeAttr(rec.name)}" />
+        </div>
+        <div>
+          <label>Brand</label>
+          <input id="f_brand" value="${escapeAttr(rec.brand)}" />
+        </div>
+        <div>
+          <label>Market Category</label>
+          <select id="f_marketCategory">
+            ${["Launched", "Latest", "Coming Soon", "Old"]
+              .map((opt) => `<option value="${opt}" ${rec.marketCategory === opt ? "selected" : ""}>${opt}</option>`)
+              .join("")}
+          </select>
+        </div>
+        <div>
+          <label>Device Type</label>
+          <select id="f_deviceType">
+            ${["Smartphone", "Feature Phone", "Tablet"]
+              .map((opt) => `<option value="${opt}" ${rec.deviceType === opt ? "selected" : ""}>${opt}</option>`)
+              .join("")}
+          </select>
+        </div>
+        <div>
+          <label>Price Label</label>
+          <input id="f_priceLabel" value="${escapeAttr(rec.priceLabel || "")}" />
+        </div>
+        <div>
+          <label>Price Number (PKR)</label>
+          <input id="f_priceNum" type="number" value="${rec.priceNum ?? ""}" />
+        </div>
+        <div>
+          <label>RAM / Storage</label>
+          <input id="f_ramStorage" value="${escapeAttr(rec.ramStorage || "")}" />
+        </div>
+        <div>
+          <label>Chipset</label>
+          <input id="f_chipsetText" value="${escapeAttr(rec.chipsetText || "")}" />
+        </div>
+        <div>
+          <label>Camera</label>
+          <input id="f_camera" value="${escapeAttr(rec.camera || "")}" />
+        </div>
+        <div>
+          <label>Battery</label>
+          <input id="f_battery" value="${escapeAttr(rec.battery || "")}" />
+        </div>
+        <div class="full">
+          <label>Official Manufacturer Source URL</label>
+          <input id="f_sourceUrl" value="${escapeAttr(rec.verification.sourceUrl || "")}" placeholder="https://..." />
+        </div>
+        <div class="full">
+          <label>Clean White-Background Image URL</label>
+          <input id="f_image" value="${escapeAttr(rec.image || "")}" placeholder="Leave empty if not verified" />
+        </div>
+        <div class="full">
+          <label class="check-row">
+            <input id="f_noGuessing" type="checkbox" ${rec.verification.noGuessingConfirmed ? "checked" : ""} />
+            <span>No-Guessing Confirmed (all entered specs match official sources; unconfirmed items kept blank/TBA)</span>
+          </label>
+          <label class="check-row">
+            <input id="f_whiteBg" type="checkbox" ${rec.verification.imageWhiteBgVerified ? "checked" : ""} />
+            <span>Clean White-Background Image Verified for exact model</span>
+          </label>
+        </div>
+        <div class="full">
+          <label>Verification / Rejection Notes</label>
+          <textarea id="f_notes" rows="2">${escapeAttr(rec.verification.notes || "")}</textarea>
+        </div>
+      `;
+
+      actionsEl.innerHTML = `
+        <button class="warn" onclick="setStatus('review')">Move to Review</button>
+        <button onclick="setStatus(null)">Save Draft</button>
+        <button class="ok" onclick="setStatus('approved')">Approve</button>
+        <button class="bad" onclick="setStatus('rejected')">Reject</button>
+        <button onclick="setStatus('pending')">Reset to Pending</button>
+      `;
+    }
+
+    function setStatus(targetStatus) {
+      const rec = records.find((r) => r.id === selectedId);
+      if (!rec) return;
+
+      const name = document.getElementById("f_name").value.trim();
+      const brand = document.getElementById("f_brand").value.trim();
+      const marketCategory = document.getElementById("f_marketCategory").value;
+      const deviceType = document.getElementById("f_deviceType").value;
+      const priceLabel = document.getElementById("f_priceLabel").value.trim();
+      const priceNumRaw = document.getElementById("f_priceNum").value.trim();
+      const ramStorage = document.getElementById("f_ramStorage").value.trim();
+      const chipsetText = document.getElementById("f_chipsetText").value.trim();
+      const camera = document.getElementById("f_camera").value.trim();
+      const battery = document.getElementById("f_battery").value.trim();
+      const sourceUrl = document.getElementById("f_sourceUrl").value.trim();
+      const image = document.getElementById("f_image").value.trim();
+      const noGuessingConfirmed = document.getElementById("f_noGuessing").checked;
+      const imageWhiteBgVerified = document.getElementById("f_whiteBg").checked;
+      const notes = document.getElementById("f_notes").value.trim();
+
+      const nextStatus = targetStatus || rec.verification.approvalStatus || "pending";
+
+      if (nextStatus === "approved") {
+        if (!name || !brand || !deviceType) {
+          return showMsg("error", "Cannot approve: name, brand, and deviceType are required.");
+        }
+        if (!noGuessingConfirmed) {
+          return showMsg("error", "Cannot approve: confirm the No-Guessing policy first.");
+        }
+        if (!sourceUrl) {
+          return showMsg("error", "Cannot approve: official manufacturer sourceUrl is required.");
+        }
+      }
+
+      if (nextStatus === "rejected" && !notes) {
+        return showMsg("error", "Please enter a reason in Verification / Rejection Notes before rejecting.");
+      }
+
+      rec.name = name;
+      rec.brand = brand;
+      rec.marketCategory = marketCategory;
+      rec.deviceType = deviceType;
+      rec.priceLabel = priceLabel;
+      rec.priceNum = priceNumRaw === "" ? null : Number(priceNumRaw);
+      rec.ramStorage = ramStorage;
+      rec.chipsetText = chipsetText;
+      rec.camera = camera;
+      rec.battery = battery;
+      rec.image = image;
+      rec.updated = "Dec 2026";
+      rec.verification = {
+        approvalStatus: nextStatus,
+        sourceUrl,
+        imageWhiteBgVerified,
+        noGuessingConfirmed,
+        notes
+      };
+
+      showMsg("success", `Saved "${rec.name}" with status: ${nextStatus}.`);
+      render();
+    }
+
+    function showMsg(type, text) {
+      const el = document.getElementById("feedbackMsg");
+      el.className = `msg ${type}`;
+      el.textContent = text;
+    }
+
+    function selectRecord(id) {
+      selectedId = id;
+      document.getElementById("feedbackMsg").className = "msg";
+      render();
+    }
+
+    function exportApprovedJson() {
+      const approved = records.filter((r) => r.verification?.approvalStatus === "approved");
+      document.getElementById("exportBox").value = JSON.stringify(approved, null, 2);
+    }
+
+    function exportAllJson() {
+      document.getElementById("exportBox").value = JSON.stringify(records, null, 2);
+    }
+
+    function escapeAttr(val) {
+      return String(val ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/"/g, "&quot;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    function render() {
+      renderStats();
+      renderQueue();
+      renderInspector();
+    }
+
+    render();
+  </script>
+</body>
+</html>
