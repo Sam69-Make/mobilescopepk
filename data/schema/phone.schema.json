@@ -1,57 +1,144 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mobilescopepk.pages.dev/schemas/phone.schema.json",
   "title": "MobileScopePk Phone Record",
   "type": "object",
-  "required": ["id", "name", "brand", "specs", "verification"],
+  "required": [
+    "id",
+    "name",
+    "brand",
+    "deviceType",
+    "status",
+    "updated"
+  ],
   "properties": {
-    "id": { "type": "string", "minLength": 2 },
-    "slug": { "type": "string" },
-    "name": { "type": "string", "minLength": 2 },
-    "brand": { "type": "string", "minLength": 2 },
+    "id": {
+      "type": "string",
+      "minLength": 2,
+      "pattern": "^[a-z0-9-]+$",
+      "description": "Unique kebab-case identifier, e.g. nothing-phone-3a"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 2,
+      "description": "Official model display name"
+    },
+    "brand": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Manufacturer or brand name, e.g. Nothing, GRight"
+    },
+    "category": {
+      "type": "string",
+      "description": "Existing catalog grouping, e.g. Mobile Phones"
+    },
+    "marketCategory": {
+      "type": "string",
+      "enum": [
+        "Launched",
+        "Latest",
+        "Coming Soon",
+        "Old"
+      ],
+      "description": "MobileScopePk 2.0 release and lifecycle category"
+    },
+    "deviceType": {
+      "type": "string",
+      "enum": [
+        "Smartphone",
+        "Feature Phone",
+        "Tablet"
+      ]
+    },
+    "priceNum": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "description": "Numeric PKR price or null if unconfirmed"
+    },
+    "priceLabel": {
+      "type": "string",
+      "description": "Formatted PKR price label, e.g. Rs. 14,500"
+    },
+    "ptaStatus": {
+      "type": "string",
+      "enum": [
+        "PTA Approved",
+        "PTA Tax Applicable",
+        "Unverified",
+        ""
+      ]
+    },
+    "isLatest": {
+      "type": "boolean"
+    },
+    "isComingSoon": {
+      "type": "boolean"
+    },
     "status": {
       "type": "string",
-      "enum": ["launched", "latest", "coming-soon", "old", "unknown"]
+      "description": "Display status such as Latest or Coming Soon"
     },
-    "marketCondition": {
+    "updated": {
       "type": "string",
-      "enum": ["new", "used", "kit", "unknown"]
+      "description": "Last update month/year, e.g. Dec 2026"
     },
-    "pricePkr": { "type": ["number", "null"] },
-    "ptaStatus": { "type": "string" },
-    "image": { "type": "string" },
-    "gallery": {
-      "type": "array",
-      "items": { "type": "string" }
+    "ramStorage": {
+      "type": "string",
+      "description": "Confirmed RAM/storage variants or Variant TBA / unconfirmed"
     },
-    "specs": {
-      "type": "object",
-      "properties": {
-        "network": { "type": "string" },
-        "body": { "type": "string" },
-        "display": { "type": "string" },
-        "platform": { "type": "string" },
-        "memory": { "type": "string" },
-        "camera": { "type": "string" },
-        "sound": { "type": "string" },
-        "connectivity": { "type": "string" },
-        "battery": { "type": "string" },
-        "sensors": { "type": "string" }
-      }
+    "chipsetText": {
+      "type": "string",
+      "description": "Confirmed processor/chipset or Chipset TBA / unconfirmed"
+    },
+    "camera": {
+      "type": "string",
+      "description": "Confirmed camera spec or Camera TBA / unconfirmed"
+    },
+    "battery": {
+      "type": "string",
+      "description": "Confirmed battery capacity or empty string if unconfirmed"
+    },
+    "image": {
+      "type": "string",
+      "description": "Model-specific clean white-background image URL or empty string if pending"
     },
     "verification": {
       "type": "object",
-      "required": ["status", "lastVerified", "sources"],
+      "required": [
+        "approvalStatus"
+      ],
       "properties": {
-        "status": {
+        "approvalStatus": {
           "type": "string",
-          "enum": ["pending", "verified", "needs-review"]
+          "enum": [
+            "pending",
+            "review",
+            "approved",
+            "rejected"
+          ],
+          "default": "pending"
         },
-        "lastVerified": { "type": ["string", "null"] },
-        "sources": {
-          "type": "array",
-          "items": { "type": "string" }
+        "sourceUrl": {
+          "type": "string",
+          "description": "Official manufacturer source URL used to verify specs"
+        },
+        "imageWhiteBgVerified": {
+          "type": "boolean",
+          "default": false
+        },
+        "noGuessingConfirmed": {
+          "type": "boolean",
+          "default": false
+        },
+        "notes": {
+          "type": "string"
         }
-      }
+      },
+      "additionalProperties": true
     }
-  }
+  },
+  "additionalProperties": true
 }
