@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "mobilescopepk",
+  "name": "feature-mobilescopepk-v2",
   "compatibility_date": "2026-12-16",
   "observability": {
     "enabled": true
