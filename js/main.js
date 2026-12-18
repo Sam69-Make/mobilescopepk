@@ -72,15 +72,16 @@
     return `phone.html?model=${encodeURIComponent(slug)}`;
   }
 
-  function getPhoneImageSrc(phone) {
+function getPhoneImageSrc(phone) {
     if (!phone) return "";
-    if (typeof phone.image === "string" && phone.image.trim()) {
-      return phone.image.trim();
+    const raw = typeof phone.image === "string" ? phone.image.trim() : "";
+    if (raw && !/-\d+gb-\d+\.webp$/i.test(raw)) {
+      return raw;
     }
-    const slug = getPhoneSlug(phone);
-    return slug ? `images/phones/${slug}.webp` : "";
+    const baseSlug = slugifyModel(phone.slug || phone.name || phone.id || "")
+      .replace(/-(?:\d+gb-)?\d{4,}$/i, "");
+    return baseSlug ? `images/phones/${baseSlug}.webp` : "";
   }
-
   function parsePriceNumber(phone) {
     const direct = Number(phone && phone.priceNum);
     if (!Number.isNaN(direct) && direct > 0) return direct;
