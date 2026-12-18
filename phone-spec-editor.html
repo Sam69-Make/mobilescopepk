@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MobileScope PK — Model Spec & Image Editor</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #0f172a; color: #e2e8f0; margin: 0; padding: 20px; }
+    .wrap { max-width: 1100px; margin: 0 auto; }
+    .top { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 16px; }
+    select, input, textarea, button { padding: 8px 10px; border-radius: 6px; border: 1px solid #334155; background: #1e293b; color: #f8fafc; font-size: 14px; }
+    button { cursor: pointer; background: #2563eb; border-color: #2563eb; font-weight: 600; }
+    button.secondary { background: #334155; border-color: #475569; }
+    button.success { background: #16a34a; border-color: #16a34a; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    label { font-size: 12px; color: #94a3b8; }
+    textarea.code-out { width: 100%; height: 260px; font-family: monospace; font-size: 12px; background: #020617; }
+    .msg { color: #4ade80; font-size: 13px; margin-left: 8px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h2>MobileScope PK — Live Model Editor</h2>
+    <div class="top">
+      <select id="modelSelect"></select>
+      <button id="saveModelBtn" class="success">Save Model Edits</button>
+      <button id="exportCodeBtn">Generate Full JS Code</button>
+      <button id="copyCodeBtn" class="secondary">Copy Code</button>
+      <button id="downloadJsBtn" class="secondary">Download .js</button>
+      <span id="statusMsg" class="msg"></span>
+    </div>
+
+    <h3>Basic & Image Info</h3>
+    <div class="grid" id="basicGrid"></div>
+
+    <h3>Detailed Specs</h3>
+    <div class="grid" id="specsGrid"></div>
+
+    <h3>Generated Code Output</h3>
+    <textarea id="codeOutput" class="code-out" readonly></textarea>
+  </div>
+
+  <script src="./phones-data.js"></script>
+  <script>
+    const phones = Array.isArray(window.MOBILESCOPE_PHONES) ? window.MOBILESCOPE_PHONES : [];
+    const modelSelect = document.getElementById("modelSelect");
+    const basicGrid = document.getElementById("basicGrid");
+    const specsGrid = document.getElementById("specsGrid");
+    const codeOutput = document.getElementById("codeOutput");
+    const statusMsg = document.getElementById("statusMsg");
+
+    const basicKeys = [
+      "name", "brand", "priceNum", "priceLabel", "usdPrice",
+      "ptaStatus", "status", "chipsetText", "ramStorage", "camera", "battery", "image"
+    ];
+
+    const specKeys = [
+      "technology", "bands2g", "bands3g", "bands4g", "bands5g", "announced",
+      "dimensions", "weight", "sim", "colors", "displayType", "displaySize",
+      "resolution", "displayExtra", "os", "ui", "chipset", "cpu", "gpu",
+      "cardSlot", "memory", "mainCamera", "cameraFeatures", "cameraVideo",
+      "frontCamera", "loudspeaker", "audioJack", "wlan", "bluetooth", "gps",
+      "nfc", "infrared", "radio", "usb", "battery", "charging", "sensors", "buildExtra"
+    ];
+
+    function notify(text) {
+      statusMsg.textContent = text;
+      setTimeout(() => { statusMsg.textContent = ""; }, 2500);
+    }
+
+    function renderSelect(selectedIndex = 0) {
+      modelSelect.innerHTML = "";
+      phones.forEach((p, idx) => {
+        const opt = document.createElement("option");
+        opt.value = idx;
+        opt.textContent = `${p.name} (${p.priceLabel})`;
+        if (idx === selectedIndex) opt.selected = true;
+        modelSelect.appendChild(opt);
+      });
+    }
+
+    function makeField(key, val, group) {
+      const div = document.createElement("div");
+      div.className = "field";
+      const lbl = document.createElement("label");
+      lbl.textContent = key;
+      const inp = document.createElement("input");
+      inp.dataset.group = group;
+      inp.dataset.key = key;
+      inp.value = val === undefined || val === null ? "" : String(val);
+      div.append(lbl, inp);
+      return div;
+    }
+
+    function loadModel(idx) {
+      const p = phones[idx];
+      if (!p) return;
+      p.specs = p.specs || {};
+      basicGrid.innerHTML = "";
+      specsGrid.innerHTML = "";
+      basicKeys.forEach((k) => basicGrid.appendChild(makeField(k, p[k], "basic")));
+      specKeys.forEach((k) => specsGrid.appendChild(makeField(k, p.specs[k], "specs")));
+    }
+
+    function saveCurrentModel() {
+      const idx = Number(modelSelect.value);
+      const p = phones[idx];
+      if (!p) return;
+      p.specs = p.specs || {};
+
+      document.querySelectorAll('input[data-group="basic"]').forEach((inp) => {
+        const k = inp.dataset.key;
+        p[k] = k === "priceNum" ? Number(inp.value) || 0 : inp.value;
+      });
+
+      document.querySelectorAll('input[data-group="specs"]').forEach((inp) => {
+        p.specs[inp.dataset.key] = inp.value;
+      });
+
+      p.updated = "Dec 2026";
+      renderSelect(idx);
+      generateCode();
+      notify("Saved changes for " + p.name);
+    }
+
+    function generateCode() {
+      const out = "window.MOBILESCOPE_PHONES = " + JSON.stringify(phones, null, 2) + ";";
+      codeOutput.value = out;
+      return out;
+    }
+
+    modelSelect.addEventListener("change", () => loadModel(Number(modelSelect.value)));
+    document.getElementById("saveModelBtn").addEventListener("click", saveCurrentModel);
+    document.getElementById("exportCodeBtn").addEventListener("click", () => {
+      generateCode();
+      notify("Full JS code generated");
+    });
+    document.getElementById("copyCodeBtn").addEventListener("click", async () => {
+      const text = generateCode();
+      await navigator.clipboard.writeText(text);
+      notify("Copied to clipboard");
+    });
+    document.getElementById("downloadJsBtn").addEventListener("click", () => {
+      const text = generateCode();
+      const blob = new Blob([text], { type: "application/javascript" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "phones-data.js";
+      a.click();
+      URL.revokeObjectURL(url);
+      notify("Downloaded phones-data.js");
+    });
+
+    renderSelect(0);
+    loadModel(0);
+    generateCode();
+  </script>
+</body>
+</html>
