@@ -1,5 +1,10 @@
 (function () {
-  const PHONE_DATA = Array.isArray(window.MOBILESCOPE_PHONES) ? window.MOBILESCOPE_PHONES : [];
+  const RAW_PHONES = Array.isArray(window.MOBILESCOPE_PHONES) ? window.MOBILESCOPE_PHONES : [];
+  const PHONE_DATA =
+    typeof window.getPublicPhones === "function"
+      ? window.getPublicPhones().filter((p) => p && p.isPublicReady !== false)
+      : RAW_PHONES.filter((p) => p && p.isPublicReady !== false);
+
   const PAGE_SIZE = 48;
 
   const KNOWN_BRANDS = new Set([
@@ -40,6 +45,15 @@
   const ACCOUNT_KEY = "mobilescope_account_v1";
   const LEADS_KEY = "mobilescope_leads_v1";
   const EMAIL_COLLECTOR_URL = "https://mobilescope-email-collector.miansameer11000.workers.dev";
+
+  function escapeAttr(val) {
+    return String(val == null ? "" : val)
+      .replace(/&/g, "&amp;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+  }
 
   function slugifyModel(val) {
     return String(val || "")
@@ -113,6 +127,16 @@
       Boolean(phone && phone.isComingSoon) ||
       String((phone && phone.status) || "").toLowerCase().includes("coming")
     );
+  }
+
+  function getPhoneBadge(phone) {
+    if (isComingSoonPhone(phone)) {
+      return { label: "Coming Soon", cssClass: "is-coming" };
+    }
+    if (phone && phone.isLatest) {
+      return { label: "Latest", cssClass: "is-latest" };
+    }
+    return { label: "Listed", cssClass: "is-listed" };
   }
 
   const searchIndexMap = new WeakMap();
@@ -361,294 +385,103 @@
     return camLower.includes(reqLower);
   }
 
-  function isKeypadPhone(phone) {
-    const devType = String((phone && phone.deviceType) || "").toLowerCase().trim();
-    if (devType.includes("feature") || devType.includes("keypad")) return true;
-    if (devType === "smartphone") return false;
-
-    const combined = [
-      phone.name,
-      phone.brand,
-      phone.ramStorage,
-      phone.chipsetText,
-      phone.camera,
-      phone.status,
-      phone.os
-    ]
-      .filter(Boolean)
-      .join(" ")
-      .toLowerCase();
-
-    const pNum = parsePriceNumber(phone);
-    return (
-      combined.includes("keypad") ||
-      combined.includes("feature") ||
-      combined.includes("vga") ||
-      combined.includes("without camera") ||
-      (pNum > 0 && pNum <= 7500)
-    );
-  }
-
-  function matchesWmFilters(phone) {
-    const pVal = parsePriceNumber(phone);
-    const allText = [
-      phone.name,
-      phone.brand,
-      phone.ramStorage,
-      phone.chipsetText,
-      phone.processor,
-      phone.camera,
-      phone.network,
-      phone.display,
-      phone.os,
-      phone.features
-    ]
-      .filter(Boolean)
-      .join(" ")
-      .toLowerCase();
-
-    if (state.wmNetwork === "5g") {
-      const has5g =
-        Boolean(phone.esim) ||
-        allText.includes("5g") ||
-        allText.includes("dimensity");
-      if (!has5g) return false;
-    } else if (state.wmNetwork === "4g") {
-      if (isKeypadPhone(phone) && !allText.includes("4g")) return false;
-    }
-
-    if (state.wmPriceFilter) {
-      const pf = state.wmPriceFilter;
-      if (pf.type === "min" && !(pVal > 0 && pVal >= pf.min)) return false;
-      if (pf.type === "max" && !(pVal > 0 && pVal <= pf.max)) return false;
-      if (pf.type === "range" && !(pVal > 0 && pVal >= pf.min && pVal <= pf.max)) return false;
-    }
-
-    if (state.wmRamFilter) {
-      const ramGb = extractRamGb(phone.ramStorage || allText);
-      const rf = String(state.wmRamFilter).toLowerCase().trim();
-      if (rf === "12gb+" || rf === "12gb") {
-        if (!(ramGb >= 12)) return false;
-      } else {
-        const target = parseInt(rf, 10);
-        if (!Number.isNaN(target) && ramGb !== target) return false;
-      }
-    }
-
-    if (state.wmScreenFilter) {
-      const inch = extractScreenInches(phone.display || allText);
-      const sf = String(state.wmScreenFilter).toLowerCase().replace(/\s+/g, "");
-      if (sf === "under-3" || sf === "lessthan3" || sf === "<3") {
-        if (!(inch > 0 && inch < 3)) return false;
-      } else if (sf === "3-4" || sf === "3.0-4.0") {
-        if (!(inch >= 3 && inch <= 4)) return false;
-      } else if (sf === "4.1-4.9") {
-        if (!(inch >= 4.1 && inch <= 4.9)) return false;
-      } else if (sf === "5-6.9" || sf === "5.0-6.9") {
-        if (!(inch >= 5 && inch <= 6.9)) return false;
-      } else if (sf === "7-8.9" || sf === "7.0-8.9") {
-        if (!(inch >= 7 && inch <= 8.9)) return false;
-      }
-    }
-
-    if (state.wmTypeFilter) {
-      const tf = String(state.wmTypeFilter).toLowerCase().trim();
-      const camLower = String(phone.camera || "").toLowerCase().trim();
-      if (
-        tf === "camera" &&
-        extractMaxMp(phone.camera) === 0 &&
-        (camLower.includes("without camera") || camLower.includes("no camera") || camLower === "none")
-      ) {
-        return false;
-      }
-      if (tf === "video" && !allText.includes("video") && extractMaxMp(phone.camera) === 0) return false;
-      if (tf === "bluetooth" && !allText.includes("bluetooth") && isKeypadPhone(phone)) return false;
-      if (tf === "dual-sim" && !allText.includes("dual") && !allText.includes("sim")) return false;
-      if (tf === "wlan" && !allText.includes("wi-fi") && !allText.includes("wifi") && !allText.includes("wlan")) return false;
-      if (tf === "mp3" && !allText.includes("mp3") && isKeypadPhone(phone)) return false;
-      if (tf === "fm" && !allText.includes("fm")) return false;
-      if (tf === "sd" && !allText.includes("card") && !allText.includes("sd")) return false;
-    }
-
-    if (state.wmOsFilter) {
-      const osf = String(state.wmOsFilter).toLowerCase().trim();
-      if (osf === "feature" && !isKeypadPhone(phone)) return false;
-      if (osf === "windows" && !allText.includes("windows")) return false;
-      if (osf === "android" && (isKeypadPhone(phone) || allText.includes("iphone") || allText.includes("ios"))) {
-        return false;
-      }
-    }
-
-    return true;
-  }
-
-  function matchesSmartSearch(phone, rawQuery) {
-    const terms = String(rawQuery || "")
-      .toLowerCase()
-      .trim()
-      .split(/\s+/)
-      .filter(Boolean);
-
-    if (terms.length === 0) return true;
-    const haystack = getSearchHaystack(phone);
-    return terms.every((term) => haystack.includes(term));
-  }
-
-  function getPhoneBadge(phone) {
-    const statusText = String(phone.status || "").toLowerCase();
-    const updatedText = String(phone.updated || "").toLowerCase();
-
-    if (isComingSoonPhone(phone) || statusText.includes("expected")) {
-      return { label: "EXPECTED", cssClass: "ms-badge-expected" };
-    }
-
-    if (Boolean(phone.isLatest)) {
-      return { label: "LATEST", cssClass: "ms-badge-latest" };
-    }
-
-    if (
-      statusText.includes("new") ||
-      updatedText.includes("dec 2026") ||
-      updatedText.includes("nov 2026")
-    ) {
-      return { label: "NEW", cssClass: "ms-badge-new" };
-    }
-
-    if (
-      statusText.includes("old") ||
-      updatedText.includes("2023") ||
-      updatedText.includes("2024")
-    ) {
-      return { label: "OLD", cssClass: "ms-badge-old" };
-    }
-
-    return { label: "NEW", cssClass: "ms-badge-new" };
-  }
-
-  function escapeAttr(str) {
-    return String(str || "")
-      .replace(/&/g, "&amp;")
-      .replace(/"/g, "&quot;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;");
+  function matchesSmartSearch(phone, query) {
+    const q = String(query || "").trim().toLowerCase();
+    if (!q) return true;
+    const terms = q.split(/\s+/).filter(Boolean);
+    const hay = getSearchHaystack(phone);
+    return terms.every((t) => hay.includes(t));
   }
 
   function matchesViewTab(phone) {
-    if (state.viewTab === "latest") {
-      return Boolean(phone.isLatest);
-    }
+    const hasSearch = Boolean(String(state.search || "").trim());
+    const hasBrandFilter = state.brands.size > 0;
+    const coming = isComingSoonPhone(phone);
+    const price = parsePriceNumber(phone);
+
     if (state.viewTab === "coming-soon") {
-      return isComingSoonPhone(phone);
+      return coming || price === 0;
     }
-    return !isComingSoonPhone(phone);
+    if (state.viewTab === "latest") {
+      return Boolean(phone.isLatest) && !coming;
+    }
+    if (hasSearch || hasBrandFilter) {
+      return price > 0 || coming;
+    }
+    return !coming && price > 0;
   }
 
   function matchesQuickPrice(phone) {
     if (!state.quickMaxPrice) return true;
-    return parsePriceNumber(phone) <= state.quickMaxPrice;
+    const p = parsePriceNumber(phone);
+    return p > 0 && p <= state.quickMaxPrice;
   }
 
   function matchesQuickTag(phone) {
+    if (state.favoritesOnly) {
+      const isFav = favoriteIds.includes(String(phone.id)) || favoriteIds.includes(getPhoneSlug(phone));
+      if (!isFav) return false;
+    }
+    if (state.keypadOnly) {
+      const isKeypad =
+        String(phone.deviceType || "").toLowerCase().includes("keypad") ||
+        String(phone.category || "").toLowerCase().includes("keypad");
+      if (!isKeypad) return false;
+    }
     if (!state.quickTag) return true;
 
-    const pta = String(phone.ptaStatus || "").toLowerCase();
-    const priceLbl = String(phone.priceLabel || "").toLowerCase();
-    const name = String(phone.name || "").toLowerCase();
-    const chip = String(phone.chipsetText || "").toLowerCase();
-    const proc = String(phone.processor || "").toLowerCase();
-    const net = String(phone.network || "").toLowerCase();
-    const esimFlag = Boolean(phone.esim);
-    const pNum = parsePriceNumber(phone);
-
-    if (state.quickTag === "flagship") return pNum >= 120000;
-    if (state.quickTag === "pta") return pta.includes("pta") || pta.includes("approved");
-    if (state.quickTag === "kit") {
-      return (
-        pta.includes("kit") ||
-        pta.includes("used") ||
-        pta.includes("refurb") ||
-        priceLbl.includes("kit") ||
-        priceLbl.includes("used") ||
-        name.includes("kit") ||
-        name.includes("used")
-      );
-    }
-    if (state.quickTag === "5g-esim") {
-      return (
-        esimFlag ||
-        net.includes("5g") ||
-        name.includes("5g") ||
-        chip.includes("5g") ||
-        chip.includes("dimensity") ||
-        proc.includes("dimensity")
-      );
-    }
-
+    const hay = getSearchHaystack(phone);
+    if (state.quickTag === "flagship") return parsePriceNumber(phone) >= 120000 || hay.includes("pro") || hay.includes("ultra");
+    if (state.quickTag === "pta") return String(phone.ptaStatus || "").toLowerCase().includes("approved");
+    if (state.quickTag === "kit") return hay.includes("kit") || hay.includes("used");
+    if (state.quickTag === "5g-esim") return hay.includes("5g") || hay.includes("esim");
     return true;
   }
 
   function matchesDrawerFilters(phone) {
-    if (state.favoritesOnly && !favoriteIds.includes(String(phone.id))) {
-      return false;
-    }
-    if (state.keypadOnly && !isKeypadPhone(phone)) {
-      return false;
-    }
     if (state.brands.size > 0) {
-      const pBrand = String(phone.brand || "").toLowerCase().trim();
-      const bMatch = Array.from(state.brands).some((sel) => {
-        const s = String(sel || "").toLowerCase().trim();
-        if (s === "g'five" || s === "gfive") {
-          return (
-            pBrand === "gfive" ||
-            pBrand === "g'five" ||
-            pBrand.includes("gfive") ||
-            pBrand.includes("g'five")
-          );
-        }
-        if (s === "google" || s === "google pixel") {
-          return (
-            pBrand === "google" ||
-            pBrand === "google pixel" ||
-            pBrand.includes("google") ||
-            pBrand.includes("pixel")
-          );
-        }
-        return pBrand === s;
-      });
-      if (!bMatch) return false;
+      const b = String(phone.brand || "").trim().toLowerCase();
+      if (!state.brands.has(b)) return false;
     }
-    if (state.brackets.size > 0) {
-      const priceVal = parsePriceNumber(phone);
-      const bMatch = Array.from(state.brackets).some((b) => {
-        if (b.includes("under 10k") || b.includes("under 10,000")) return priceVal > 0 && priceVal <= 10000;
-        if (b.includes("under 15k") || b.includes("under 15,000")) return priceVal > 0 && priceVal <= 15000;
-        if (b.includes("15k - 30k") || b.includes("under 30")) return priceVal > 0 && priceVal <= 30000;
-        if (b.includes("30k - 50k") || b.includes("under 50")) return priceVal > 30000 && priceVal <= 50000;
-        if (b.includes("50k - 100k") || b.includes("under 100")) return priceVal > 50000 && priceVal <= 100000;
-        if (b.includes("above 100k")) return priceVal > 100000;
-        return true;
-      });
-      if (!bMatch) return false;
+    if (state.wmNetwork) {
+      const net = String(phone.network || (phone.specs && phone.specs.technology) || "").toLowerCase();
+      if (!net.includes(String(state.wmNetwork).toLowerCase())) return false;
     }
-    if (state.processors.size > 0) {
-      const pMatch = Array.from(state.processors).some((proc) => {
-        const cleanProc = String(proc || "").toLowerCase().trim();
-        const tokens = cleanProc
-          .replace(/\b(qualcomm|mediatek|apple|a-series|series|processor|chipset)\b/g, " ")
-          .split(/\s+/)
-          .filter((t) => t.length >= 2);
-        const hay = `${phone.processor || ""} ${phone.chipsetText || ""}`.toLowerCase();
-        if (hay.includes(cleanProc)) return true;
-        return tokens.length > 0 && tokens.every((tok) => hay.includes(tok));
-      });
-      if (!pMatch) return false;
+    if (state.wmPriceFilter) {
+      const price = parsePriceNumber(phone);
+      const pf = state.wmPriceFilter;
+      if (pf.type === "min" && !(price >= pf.min)) return false;
+      if (pf.type === "max" && !(price > 0 && price <= pf.max)) return false;
+      if (pf.type === "range" && !(price >= pf.min && price <= pf.max)) return false;
+    }
+    if (state.wmRamFilter) {
+      const ram = extractRamGb(phone.ramStorage);
+      const reqRam = parseInt(state.wmRamFilter, 10) || 0;
+      if (reqRam > 0 && ram < reqRam) return false;
+    }
+    if (state.wmScreenFilter) {
+      const inches = extractScreenInches(phone.display);
+      const reqIn = parseFloat(state.wmScreenFilter) || 0;
+      if (reqIn > 0 && inches < reqIn) return false;
+    }
+    if (state.wmTypeFilter) {
+      const t = String(phone.deviceType || "").toLowerCase();
+      if (!t.includes(String(state.wmTypeFilter).toLowerCase())) return false;
+    }
+    if (state.wmOsFilter) {
+      const osText = String(phone.os || (phone.specs && phone.specs.os) || "").toLowerCase();
+      if (!osText.includes(String(state.wmOsFilter).toLowerCase())) return false;
     }
     if (state.cameras.size > 0) {
-      const cMatch = Array.from(state.cameras).some((req) => matchesCameraFilter(phone.camera, req));
-      if (!cMatch) return false;
+      const camMatch = Array.from(state.cameras).some((c) => matchesCameraFilter(phone.camera, c));
+      if (!camMatch) return false;
     }
-    return matchesWmFilters(phone);
+    if (state.processors.size > 0) {
+      const chip = String(phone.chipsetText || phone.processor || "").toLowerCase();
+      const chipMatch = Array.from(state.processors).some((p) => chip.includes(p));
+      if (!chipMatch) return false;
+    }
+    return true;
   }
 
   function updateSeoMeta(count, filteredPhones = []) {
@@ -878,7 +711,6 @@
       `</div>` +
       `<button type="button" id="msCloseAccountModalBtn" style="padding:6px 12px;border-radius:8px;border:1px solid #cbd5e1;background:#f8fafc;cursor:pointer;font-size:12px;">Close</button>` +
       `</div>` +
-
       `<form id="msAccountProfileForm" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;">` +
       `<div>` +
       `<label style="display:block;font-size:12px;font-weight:600;color:#334155;margin-bottom:4px;">Display Name</label>` +
@@ -909,7 +741,6 @@
       `<button type="button" id="msAccResetAllBtn" style="padding:7px 12px;border-radius:8px;border:1px solid #fecaca;background:#fef2f2;color:#b91c1c;font-size:12px;font-weight:600;cursor:pointer;">Reset Saved &amp; Compare</button>` +
       `</div>` +
       `</form>` +
-
       `<div id="msAccountStatusMsg" style="font-size:12px;color:#047857;min-height:16px;"></div>` +
       `</div>`;
 
@@ -1162,10 +993,39 @@
     updateSeoMeta(filtered.length, filtered);
 
     if (filtered.length === 0) {
+      const hasComingSoonMatches =
+        state.viewTab === "prices" &&
+        PHONE_DATA.some(
+          (phone) =>
+            matchesSmartSearch(phone, state.search) &&
+            matchesQuickPrice(phone) &&
+            matchesQuickTag(phone) &&
+            matchesDrawerFilters(phone) &&
+            isComingSoonPhone(phone)
+        );
+
+      const switchHint = hasComingSoonMatches
+        ? ' <button type="button" id="msSwitchToComingSoonBtn" style="margin-left:8px;padding:6px 12px;border-radius:8px;border:1px solid #2563eb;background:#eff6ff;color:#1d4ed8;font-size:12px;font-weight:600;cursor:pointer;">View Coming Soon Models</button>'
+        : "";
+
       container.innerHTML =
         '<div style="grid-column:1/-1;padding:18px;border:1px solid #d5dde8;border-radius:12px;background:#ffffff;">' +
         "<strong>No matching phones found.</strong> Try switching tabs, resetting filters, or searching another model." +
+        switchHint +
         "</div>";
+
+      const switchBtn = document.getElementById("msSwitchToComingSoonBtn");
+      if (switchBtn) {
+        switchBtn.addEventListener("click", function () {
+          state.viewTab = "coming-soon";
+          document.body.setAttribute("data-ms-tab", "coming-soon");
+          document.querySelectorAll("[data-view-tab]").forEach((btn) => {
+            btn.classList.toggle("active", btn.getAttribute("data-view-tab") === "coming-soon");
+          });
+          resetVisibleLimit();
+          renderPhones();
+        });
+      }
       return;
     }
 
@@ -1183,7 +1043,7 @@
 
         const fallbackText = `${escapeAttr(p.brand || "Mobile")}<span>${escapeAttr(p.name)}</span>`;
         const imgHtml = imgSrc
-          ? `<img src="${escapeAttr(imgSrc)}" alt="${escapeAttr(imgAlt)}" loading="lazy" decoding="async" onerror="const d=document.createElement('div');d.className='ms-card-img-fallback';d.innerHTML='${fallbackText}';this.replaceWith(d);" />`
+          ? `<img src="${escapeAttr(imgSrc)}" alt="${escapeAttr(imgAlt)}" loading="lazy" decoding="async" data-brand="${escapeAttr(p.brand || "")}" onerror="if(this.dataset.fallbackApplied==='1')return;this.dataset.fallbackApplied='1';const d=document.createElement('div');d.className='ms-card-img-fallback';d.innerHTML='${fallbackText}';this.replaceWith(d);" />`
           : `<div class="ms-card-img-fallback">${fallbackText}</div>`;
 
         const shortSpecs = [
@@ -1201,7 +1061,7 @@
         const isCmp = compareIds.includes(String(p.id)) || compareIds.includes(getPhoneSlug(p));
 
         return (
-          `<article class="ms-showcase-card" onclick="if(!event.target.closest('a')){window.location.href='${escapeAttr(detailUrl)}';}" style="cursor:pointer;">` +
+          `<article class="ms-showcase-card" data-brand="${escapeAttr(p.brand || "")}" data-phone-id="${escapeAttr(p.id)}" onclick="if(!event.target.closest('a')){window.location.href='${escapeAttr(detailUrl)}';}" style="cursor:pointer;">` +
           `<span class="ms-status-badge ${badge.cssClass}">${badge.label}</span>` +
           `<div class="ms-card-img-box"><a href="${detailUrl}" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;">${imgHtml}</a></div>` +
           `<h3 class="ms-card-title"><a href="${detailUrl}">${escapeAttr(p.name)}</a></h3>` +
