@@ -1,17 +1,80 @@
 (function () {
   window.MOBILESCOPE_PHONES = window.MOBILESCOPE_PHONES || [];
 
-  function makeVerification(notes) {
+  const STUB_MOTOROLA_IDS = new Set([
+    "motorola-one-pro",
+    "motorola-moto-z4-force",
+    "motorola-razr-fold",
+    "motorola-p40-play",
+    "motorola-one-mid"
+  ]);
+
+  function makeVerification(isComplete, notes) {
     return {
-      approvalStatus: "pending",
+      approvalStatus: isComplete ? "pending" : "incomplete",
       sourceUrl: "",
       imageWhiteBgVerified: false,
       noGuessingConfirmed: true,
-      notes: notes || "Expected PTA mapped to Unverified; banned placeholders removed"
+      notes:
+        notes ||
+        (isComplete
+          ? "Expected PTA mapped to Unverified; banned placeholders removed"
+          : "Hidden from public lists until official specs are verified")
     };
   }
 
   function makeModel(item) {
+    const specs = Object.assign(
+      {
+        technology: "",
+        bands2g: "",
+        bands3g: "",
+        bands4g: "",
+        bands5g: "",
+        announced: "",
+        dimensions: "",
+        weight: "",
+        sim: "",
+        colors: "",
+        displayType: "",
+        displaySize: "",
+        resolution: "",
+        displayExtra: "",
+        os: "",
+        ui: "",
+        chipset: "",
+        cpu: "",
+        gpu: "",
+        cardSlot: "",
+        memory: "",
+        mainCamera: "",
+        cameraFeatures: "",
+        cameraVideo: "",
+        frontCamera: "",
+        loudspeaker: "",
+        audioJack: "",
+        wlan: "",
+        bluetooth: "",
+        gps: "",
+        nfc: "",
+        infrared: "",
+        radio: "",
+        usb: "",
+        battery: "",
+        charging: "",
+        sensors: "",
+        buildExtra: ""
+      },
+      item.specs || {}
+    );
+
+    const chipsetText = item.chipsetText || "";
+    const display = item.display || "";
+    const battery = item.battery || "";
+    const isComplete =
+      !STUB_MOTOROLA_IDS.has(item.id) &&
+      Boolean(chipsetText.trim() && display.trim() && battery.trim());
+
     return {
       id: item.id,
       slug: item.slug || item.id,
@@ -30,57 +93,16 @@
       updated: item.updated || "Dec 2026",
       image: item.image || "",
       gallery: Array.isArray(item.gallery) ? item.gallery : [],
-      chipsetText: item.chipsetText || "",
+      chipsetText,
       ramStorage: item.ramStorage || "",
       camera: item.camera || "",
-      display: item.display || "",
-      battery: item.battery || "",
+      display,
+      battery,
       network: item.network || "",
       os: item.os || "",
-      verification: makeVerification(item.notes),
-      specs: Object.assign(
-        {
-          technology: "",
-          bands2g: "",
-          bands3g: "",
-          bands4g: "",
-          bands5g: "",
-          announced: "",
-          dimensions: "",
-          weight: "",
-          sim: "",
-          colors: "",
-          displayType: "",
-          displaySize: "",
-          resolution: "",
-          displayExtra: "",
-          os: "",
-          ui: "",
-          chipset: "",
-          cpu: "",
-          gpu: "",
-          cardSlot: "",
-          memory: "",
-          mainCamera: "",
-          cameraFeatures: "",
-          cameraVideo: "",
-          frontCamera: "",
-          loudspeaker: "",
-          audioJack: "",
-          wlan: "",
-          bluetooth: "",
-          gps: "",
-          nfc: "",
-          infrared: "",
-          radio: "",
-          usb: "",
-          battery: "",
-          charging: "",
-          sensors: "",
-          buildExtra: ""
-        },
-        item.specs || {}
-      )
+      isPublicReady: isComplete,
+      verification: makeVerification(isComplete, item.notes),
+      specs
     };
   }
 
@@ -827,13 +849,7 @@
         buildExtra: "Water-repellent design"
       }
     }),
-    makeModel({
-      id: "motorola-one-pro",
-      name: "Motorola One Pro",
-      priceNum: null,
-      priceLabel: "Coming Soon",
-      specs: { usb: "USB Type-C" }
-    }),
+    makeModel({ id: "motorola-one-pro", name: "Motorola One Pro", priceNum: null, priceLabel: "Coming Soon", specs: { usb: "USB Type-C" } }),
     makeModel({
       id: "motorola-moto-edge",
       name: "Motorola Moto Edge",
@@ -1080,13 +1096,7 @@
     }),
 
     // Batch 3
-    makeModel({
-      id: "motorola-moto-z4-force",
-      name: "Motorola Moto Z4 Force",
-      priceNum: null,
-      priceLabel: "Coming Soon",
-      specs: { usb: "USB Type-C" }
-    }),
+    makeModel({ id: "motorola-moto-z4-force", name: "Motorola Moto Z4 Force", priceNum: null, priceLabel: "Coming Soon", specs: { usb: "USB Type-C" } }),
     makeModel({
       id: "motorola-moto-edge-plus",
       name: "Motorola Moto Edge Plus",
@@ -1186,14 +1196,7 @@
         buildExtra: "Water-repellent design"
       }
     }),
-    makeModel({
-      id: "motorola-razr-fold",
-      name: "Motorola Razr Fold",
-      priceNum: null,
-      priceLabel: "Coming Soon",
-      display: "Foldable Display",
-      specs: { displayType: "Foldable Display", usb: "USB Type-C" }
-    }),
+    makeModel({ id: "motorola-razr-fold", name: "Motorola Razr Fold", priceNum: null, priceLabel: "Coming Soon", display: "Foldable Display", specs: { displayType: "Foldable Display", usb: "USB Type-C" } }),
     makeModel({
       id: "motorola-moto-g8-power-lite",
       name: "Motorola Moto G8 Power Lite",
@@ -1290,20 +1293,8 @@
         buildExtra: "Water-repellent design"
       }
     }),
-    makeModel({
-      id: "motorola-p40-play",
-      name: "Motorola P40 Play",
-      priceNum: null,
-      priceLabel: "Coming Soon",
-      specs: { usb: "USB Type-C" }
-    }),
-    makeModel({
-      id: "motorola-one-mid",
-      name: "Motorola One Mid",
-      priceNum: 44999,
-      priceLabel: "Expected Rs. 44,999",
-      specs: { usb: "USB Type-C" }
-    }),
+    makeModel({ id: "motorola-p40-play", name: "Motorola P40 Play", priceNum: null, priceLabel: "Coming Soon", specs: { usb: "USB Type-C" } }),
+    makeModel({ id: "motorola-one-mid", name: "Motorola One Mid", priceNum: 44999, priceLabel: "Expected Rs. 44,999", specs: { usb: "USB Type-C" } }),
     makeModel({
       id: "motorola-moto-g8-play",
       name: "Motorola Moto G8 Play",
@@ -1895,16 +1886,61 @@
     })
   ];
 
-  const seenIds = new Set(
-    window.MOBILESCOPE_PHONES.map(function (item) {
-      return item && item.id;
-    }).filter(Boolean)
-  );
-
-  for (let i = 0; i < MOTOROLA_MODELS.length; i += 1) {
-    const model = MOTOROLA_MODELS[i];
-    if (!model || !model.id || seenIds.has(model.id)) continue;
-    seenIds.add(model.id);
-    window.MOBILESCOPE_PHONES.push(model);
+  // Merge + deduplicate by id
+  const byId = new Map();
+  for (let i = 0; i < window.MOBILESCOPE_PHONES.length; i += 1) {
+    const p = window.MOBILESCOPE_PHONES[i];
+    if (p && p.id) byId.set(p.id, p);
   }
+  for (let i = 0; i < MOTOROLA_MODELS.length; i += 1) {
+    const m = MOTOROLA_MODELS[i];
+    if (m && m.id && !byId.has(m.id)) {
+      byId.set(m.id, m);
+    }
+  }
+
+  // Normalize any pre-existing Motorola entries in MOBILESCOPE_PHONES
+  const normalized = Array.from(byId.values()).map((item) => {
+    if (!item || item.brand !== "Motorola") return item;
+    item.ptaStatus = item.ptaStatus === "PTA Approved" ? "PTA Approved" : "Unverified";
+    if (item.priceNum === 0) item.priceNum = null;
+    if (item.usdPrice === "Not confirmed") item.usdPrice = "";
+
+    const complete =
+      !STUB_MOTOROLA_IDS.has(item.id) &&
+      Boolean(
+        String(item.chipsetText || "").trim() &&
+          String(item.display || "").trim() &&
+          String(item.battery || "").trim()
+      );
+
+    item.isPublicReady = complete;
+    item.verification = Object.assign(
+      {
+        approvalStatus: complete ? "pending" : "incomplete",
+        sourceUrl: "",
+        imageWhiteBgVerified: false,
+        noGuessingConfirmed: true,
+        notes: complete
+          ? "Motorola entry normalized"
+          : "Hidden from public lists until official specs are verified"
+      },
+      item.verification || {}
+    );
+    if (!complete) {
+      item.verification.approvalStatus = "incomplete";
+    }
+    return item;
+  });
+
+  window.MOBILESCOPE_PHONES.length = 0;
+  window.MOBILESCOPE_PHONES.push(...normalized);
+
+  window.getPublicPhones = function getPublicPhones() {
+    return (window.MOBILESCOPE_PHONES || []).filter((p) => {
+      if (!p) return false;
+      if (p.brand === "Motorola") return p.isPublicReady !== false;
+      return true;
+    });
+  };
 })();
