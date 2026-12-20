@@ -709,12 +709,22 @@
         return 0;
       }
 
-      function formatPkrOnly(p) {
-        const num = parsePriceNum(p);
-        if (num > 0) return "PKR " + num.toLocaleString("en-PK");
-        const raw = valOrClean(p && (p.priceLabel || p.price), "Market Price Check");
-        return raw.replace(/\s*\([^)]*(?:usd|usdt)[^)]*\)/gi, "").trim() || "Market Price Check";
-      }
+     function formatPkrOnly(p) {
+  const raw = String(
+    (p && (p.priceLabel || p.price)) || ""
+  ).trim();
+
+  const isExpected = /^expected\b/i.test(raw);
+  const num = parsePriceNum(p);
+
+  if (num > 0) {
+    const formatted = "PKR " + num.toLocaleString("en-PK");
+    return isExpected ? "Expected " + formatted : formatted;
+  }
+
+  return raw.replace(/\s*\([^)]*(?:usd|usdt)[^)]*\)/gi, "").trim()
+    || "Market Price Check";
+}
 
       function getModelImgSrc(p) {
         if (!p) return "";
