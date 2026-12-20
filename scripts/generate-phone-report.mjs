@@ -16,9 +16,8 @@ fs.mkdirSync(reportDir, { recursive: true });
 
 const dataFiles = fs
   .readdirSync(jsDir)
- .filter((file) => file.endsWith("-data.js") && file !== "watches-data.js")
+  .filter((file) => file.endsWith("-data.js") && file !== "watches-data.js")
   .sort();
-
 const totals = {
   totalPhones: 0,
   approvedCount: 0,
