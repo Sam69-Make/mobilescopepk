@@ -891,7 +891,7 @@
           productNode.image = mainImgSrc;
         }
 
-        if (priceNumValue > 0) {
+        if (priceNumValue > 0 && !/^expected\b/i.test(String(pkrFormatted || "").trim())) {
           productNode.offers = {
             "@type": "Offer",
             "url": cleanUrl,
