@@ -1,0 +1,24 @@
+# Git and development metadata
+/.git/
+/.github/
+/.vscode/
+/.devcontainer/
+
+# Internal project material
+/docs/
+/scripts/
+/data/
+/admin/
+/phone-spec-editor.html
+
+# Development dependencies and configuration
+/node_modules/
+/.wrangler/
+/.gitignore
+/.assetsignore
+/package.json
+/package-lock.json
+/wrangler.jsonc
+/README.md
+/.dev.vars*
+/.env*
