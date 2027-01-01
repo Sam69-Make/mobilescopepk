@@ -23,5 +23,7 @@
 4. **`rejected`:** Record fails verification or contains inaccurate/unconfirmed data; returned for correction or held back from publishing.
 
 ## 5. Branch & Release Isolation
-- All schema drafts, script updates, audit reports, and unapproved data changes stay on `feature/mobilescopepk-v2`.
-- `main` remains protected as the stable/live branch until changes are validated and approved.
+- All schema drafts, script updates, audit reports, and unapproved data changes must stay on the currently designated feature branch. Never assume a historical branch name is still active.
+- The current audit and documentation work is assigned to `feature/mobilescopepk-audit`.
+- Treat `main` as the stable/live branch. Do not commit directly to it or deploy from a feature branch without explicit release approval.
+- Preserve existing branches, including `feature/mobilescopepk-v2` and `feature/mobilescopepk-v3`. Do not delete, overwrite, force-push, or merge them without separate inspection and approval.

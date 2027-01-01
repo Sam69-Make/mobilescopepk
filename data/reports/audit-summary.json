@@ -1,0 +1,298 @@
+{
+  "generatedAt": "2027-01-01T09:37:56.990Z",
+  "project": "MobileScopePk",
+  "reportVersion": 2,
+  "filesScanned": 28,
+  "totalPhones": 2125,
+  "approvedCount": 0,
+  "pendingCount": 155,
+  "reviewCount": 91,
+  "rejectedCount": 0,
+  "unclassifiedCount": 1879,
+  "withImageCount": 0,
+  "withoutImageCount": 2125,
+  "parseErrorCount": 0,
+  "parseErrors": [],
+  "byFile": {
+    "alcatel-data.js": {
+      "total": 31,
+      "approved": 0,
+      "pending": 0,
+      "review": 0,
+      "rejected": 0,
+      "unclassified": 31,
+      "withImage": 0,
+      "withoutImage": 31
+    },
+    "apple-data.js": {
+      "total": 75,
+      "approved": 0,
+      "pending": 9,
+      "review": 66,
+      "rejected": 0,
+      "unclassified": 0,
+      "withImage": 0,
+      "withoutImage": 75
+    },
+    "dcode-data.js": {
+      "total": 20,
+      "approved": 0,
+      "pending": 0,
+      "review": 0,
+      "rejected": 0,
+      "unclassified": 20,
+      "withImage": 0,
+      "withoutImage": 20
+    },
+    "gfive-data.js": {
+      "total": 31,
+      "approved": 0,
+      "pending": 0,
+      "review": 0,
+      "rejected": 0,
+      "unclassified": 31,
+      "withImage": 0,
+      "withoutImage": 31
+    },
+    "google-pixel-data.js": {
+      "total": 33,
+      "approved": 0,
+      "pending": 0,
+      "review": 0,
+      "rejected": 0,
+      "unclassified": 33,
+      "withImage": 0,
+      "withoutImage": 33
+    },
+    "gright-data.js": {
+      "total": 8,
+      "approved": 0,
+      "pending": 0,
+      "review": 0,
+      "rejected": 0,
+      "unclassified": 8,
+      "withImage": 0,
+      "withoutImage": 8
+    },
+    "honor-data.js": {
+      "total": 128,
+      "approved": 0,
+      "pending": 103,
+      "review": 25,
+      "rejected": 0,
+      "unclassified": 0,
+      "withImage": 0,
+      "withoutImage": 128
+    },
+    "htc-data.js": {
+      "total": 42,
+      "approved": 0,
+      "pending": 0,
+      "review": 0,
+      "rejected": 0,
+      "unclassified": 42,
+      "withImage": 0,
+      "withoutImage": 42
+    },
+    "huawei-data.js": {
+      "total": 112,
+      "approved": 0,
+      "pending": 0,
+      "review": 0,
+      "rejected": 0,
+      "unclassified": 112,
+      "withImage": 0,
+      "withoutImage": 112
+    },
+    "infinix-data.js": {
+      "total": 89,
+      "approved": 0,
+      "pending": 0,
+      "review": 0,
+      "rejected": 0,
+      "unclassified": 89,
+      "withImage": 0,
+      "withoutImage": 89
+    },
+    "itel-data.js": {
+      "total": 83,
+      "approved": 0,
+      "pending": 0,
+      "review": 0,
+      "rejected": 0,
+      "unclassified": 83,
+      "withImage": 0,
+      "withoutImage": 83
+    },
+    "lenovo-data.js": {
+      "total": 85,
+      "approved": 0,
+      "pending": 0,
+      "review": 0,
+      "rejected": 0,
+      "unclassified": 85,
+      "withImage": 0,
+      "withoutImage": 85
+    },
+    "motorola-data.js": {
+      "total": 41,
+      "approved": 0,
+      "pending": 36,
+      "review": 0,
+      "rejected": 0,
+      "unclassified": 5,
+      "withImage": 0,
+      "withoutImage": 41
+    },
+    "nokia-data.js": {
+      "total": 123,
+      "approved": 0,
+      "pending": 0,
+      "review": 0,
+      "rejected": 0,
+      "unclassified": 123,
+      "withImage": 0,
+      "withoutImage": 123
+    },
+    "nothing-data.js": {
+      "total": 11,
+      "approved": 0,
+      "pending": 0,
+      "review": 0,
+      "rejected": 0,
+      "unclassified": 11,
+      "withImage": 0,
+      "withoutImage": 11
+    },
+    "oneplus-data.js": {
+      "total": 38,
+      "approved": 0,
+      "pending": 0,
+      "review": 0,
+      "rejected": 0,
+      "unclassified": 38,
+      "withImage": 0,
+      "withoutImage": 38
+    },
+    "oppo-data.js": {
+      "total": 139,
+      "approved": 0,
+      "pending": 0,
+      "review": 0,
+      "rejected": 0,
+      "unclassified": 139,
+      "withImage": 0,
+      "withoutImage": 139
+    },
+    "phones-data.js": {
+      "total": 7,
+      "approved": 0,
+      "pending": 7,
+      "review": 0,
+      "rejected": 0,
+      "unclassified": 0,
+      "withImage": 0,
+      "withoutImage": 7
+    },
+    "qmobile-data.js": {
+      "total": 224,
+      "approved": 0,
+      "pending": 0,
+      "review": 0,
+      "rejected": 0,
+      "unclassified": 224,
+      "withImage": 0,
+      "withoutImage": 224
+    },
+    "realme-data.js": {
+      "total": 156,
+      "approved": 0,
+      "pending": 0,
+      "review": 0,
+      "rejected": 0,
+      "unclassified": 156,
+      "withImage": 0,
+      "withoutImage": 156
+    },
+    "sony-data.js": {
+      "total": 32,
+      "approved": 0,
+      "pending": 0,
+      "review": 0,
+      "rejected": 0,
+      "unclassified": 32,
+      "withImage": 0,
+      "withoutImage": 32
+    },
+    "sparx-data.js": {
+      "total": 30,
+      "approved": 0,
+      "pending": 0,
+      "review": 0,
+      "rejected": 0,
+      "unclassified": 30,
+      "withImage": 0,
+      "withoutImage": 30
+    },
+    "tecno-data.js": {
+      "total": 107,
+      "approved": 0,
+      "pending": 0,
+      "review": 0,
+      "rejected": 0,
+      "unclassified": 107,
+      "withImage": 0,
+      "withoutImage": 107
+    },
+    "telenor-data.js": {
+      "total": 7,
+      "approved": 0,
+      "pending": 0,
+      "review": 0,
+      "rejected": 0,
+      "unclassified": 7,
+      "withImage": 0,
+      "withoutImage": 7
+    },
+    "vgotel-data.js": {
+      "total": 22,
+      "approved": 0,
+      "pending": 0,
+      "review": 0,
+      "rejected": 0,
+      "unclassified": 22,
+      "withImage": 0,
+      "withoutImage": 22
+    },
+    "vivo-data.js": {
+      "total": 237,
+      "approved": 0,
+      "pending": 0,
+      "review": 0,
+      "rejected": 0,
+      "unclassified": 237,
+      "withImage": 0,
+      "withoutImage": 237
+    },
+    "xiaomi-data.js": {
+      "total": 187,
+      "approved": 0,
+      "pending": 0,
+      "review": 0,
+      "rejected": 0,
+      "unclassified": 187,
+      "withImage": 0,
+      "withoutImage": 187
+    },
+    "zte-data.js": {
+      "total": 27,
+      "approved": 0,
+      "pending": 0,
+      "review": 0,
+      "rejected": 0,
+      "unclassified": 27,
+      "withImage": 0,
+      "withoutImage": 27
+    }
+  }
+}
